@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פטולי אימפריה</title>
+<meta name="theme-color" content="#0b2a35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="פטולי אימפריה">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0b2a35;--sea2:#0f3542;--card:#174556;--line:#255a6b;--ink:#f5f0e6;--mute:#9fc0c9;--gold:#ffc94a;--coral:#ff6b57;--ok:#3ddc97;--land:#1d4a47}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--sea)}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+h1,h2,h3{font-family:"Suez One",Rubik,serif;font-weight:400;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 16px;background:var(--card);transition:transform .08s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{background:var(--sea);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;width:100%}
+.main{background:var(--gold);color:#1b1505;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.hide{display:none!important}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90vw;background:var(--gold);color:#1b1505;font-weight:700;padding:12px 20px;border-radius:99px;z-index:20;box-shadow:0 8px 30px #0008;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ מסך פתיחה והגדרות ============ -->
+<style>
+.hero{text-align:center;padding:22px 16px 6px}
+.crest{width:64px;height:64px;margin:0 auto 6px;display:block}
+.hero h1{font-size:clamp(40px,11vw,60px);color:var(--gold);letter-spacing:.01em}
+.hero p{margin:6px 0 0;color:var(--mute)}
+.sec{background:var(--sea2);border-radius:22px;padding:18px;margin-top:16px}
+.sec h2{font-size:24px;margin-bottom:12px}
+.plist{display:grid;gap:8px}
+.plist .row{flex-wrap:nowrap}
+.x{background:transparent;color:var(--mute);min-width:44px;padding:0}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.srcc{background:var(--card);border:2px solid transparent;border-radius:16px;padding:14px;text-align:start;display:block;width:100%}
+.srcc[aria-pressed=true]{border-color:var(--gold)}
+.srcc b{display:block;font-size:18px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--gold);min-height:32px}
+ol{padding-inline-start:20px;margin:8px 0}
+code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:6px;-webkit-user-select:all;user-select:all}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rules label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.seg{display:flex;background:var(--sea);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;background:transparent;min-height:40px;padding:6px 8px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1b1505;font-weight:700}
+.startbar{position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0b2a3500,var(--sea) 35%);display:flex;justify-content:center;z-index:5}
+.startbar button{width:min(520px,100%);font-size:21px;min-height:58px;font-family:"Suez One",Rubik,serif;font-weight:400}
+.install{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;margin-top:12px}
+.install p{margin:0;flex:1;font-size:14px}
+</style>
+<section id="setup">
+  <header class="hero">
+    <svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="24" fill="#111"/><circle cx="32" cy="36" r="18" fill="none" stroke="#2b2b2b" stroke-width="2"/><circle cx="32" cy="36" r="12" fill="none" stroke="#2b2b2b" stroke-width="2"/><circle cx="32" cy="36" r="7" fill="#ffc94a"/><path d="M14 16l6 8 6-10 6 10 6-10 6 10 6-8-3 12H17z" fill="#ffc94a"/></svg>
+    <h1>פטולי אימפריה</h1>
+    <p>כובשים את מפת המוזיקה, שיר אחרי שיר</p>
+  </header>
+  <div class="wrap">
+    <div id="installBox" class="install hide"><p id="installTxt"></p><button id="installBtn" class="main hide">התקנה</button><button id="installX" class="x" aria-label="סגירה">✕</button></div>
+
+    <div class="sec">
+      <h2>השחקנים</h2>
+      <div class="plist" id="plist"></div>
+      <button id="addP" style="margin-top:8px">+ שחקן נוסף</button>
+    </div>
+
+    <!-- ===== המפה ===== -->
+    <style>
+    .mapsec{padding:14px 10px 12px}
+    .mapsec h2{padding:0 8px}
+    #mapSvg{display:block;width:100%;height:auto;max-height:78vh;margin:6px auto 0;touch-action:manipulation}
+    .t{fill:var(--c);fill-opacity:.22;stroke:#0b2a35;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .25s}
+    .t.on{fill-opacity:1}
+    .t:focus-visible{outline:none;stroke:#fff;stroke-width:3}
+    .lbl{pointer-events:none;text-anchor:middle;font:700 13px Rubik,sans-serif;fill:#f5f0e6;paint-order:stroke;stroke:#0b2a35;stroke-width:3.5px;stroke-linejoin:round}
+    .lbl .n{font-weight:400;font-size:11.5px}
+    .on+.lbl{fill:#1b1505;stroke:none}
+    .flag{pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+    .t.on+.lbl+.flag{opacity:1;transform:none}
+    .ban{cursor:pointer}
+    .ban text{font:22px "Suez One",serif;text-anchor:middle;fill:#1b1505}
+    .fog{fill:#0b2a35;fill-opacity:.55;pointer-events:none}
+    .maptally{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 8px 0;font-size:14px;color:var(--mute)}
+    .maptally b{color:var(--gold)}
+    .sheet{position:fixed;inset:auto 0 0 0;background:var(--sea2);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:75vh;overflow:auto;z-index:15;box-shadow:0 -10px 40px #000a}
+    .sheet h3{font-size:22px;margin-bottom:4px}
+    .pls{display:grid;gap:8px;margin:12px 0}
+    .pls button{display:flex;justify-content:space-between;text-align:start;gap:10px;border:2px solid transparent}
+    .pls button[aria-pressed=true]{border-color:#6fe3a5;background:#1d5a4c}
+    .scrim{position:fixed;inset:0;background:#0008;z-index:14}
+    </style>
+    <div class="sec mapsec">
+      <h2>מפת הכיבושים</h2>
+      <p class="small mute" style="margin:-6px 8px 0">לחצו על שטחים כדי לכבוש אותם. לחיצה על שם היבשת כובשת את כולה.</p>
+      <svg id="mapSvg" viewBox="0 0 400 600" role="group" aria-label="מפת ז'אנרים"></svg>
+      <div class="maptally"><span id="tally"></span><button id="clearMap" class="x" style="min-width:auto;font-size:14px">ניקוי המפה</button></div>
+    </div>
+
+    <div class="sec">
+      <h2>מאיפה מגיעה המוזיקה</h2>
+      <div class="src">
+        <button class="srcc" id="srcSp" aria-pressed="false"><b>ספוטיפיי</b><span class="small mute" id="spStatus">לא מחובר</span></button>
+        <button class="srcc" id="srcDz" aria-pressed="false"><b>בלי חשבון</b><span class="small mute">קטעים של 30 שניות מדיזר. עובד מיד, בלי התחברות</span></button>
+      </div>
+      <div id="spBox" class="hide" style="margin-top:12px">
+        <div class="row">
+          <button class="main" id="spLogin">התחברות לספוטיפיי</button>
+          <button id="spCopy" class="hide">העתקת קוד חיבור</button>
+          <button id="spLogout" class="hide">התנתקות</button>
+        </div>
+        <details id="spHelp">
+          <summary>הגדרה חד־פעמית (כ־5 דקות)</summary>
+          <ol class="small">
+            <li>היכנסו ל־developer.spotify.com/dashboard עם חשבון ה־Premium ולחצו Create app.</li>
+            <li>בשדה Redirect URI הדביקו בדיוק את הכתובת: <code id="redir"></code></li>
+            <li>סמנו Web API וגם Web Playback SDK ושמרו.</li>
+            <li>העתיקו את ה־Client ID והדביקו כאן:</li>
+          </ol>
+          <input id="cid" placeholder="Client ID" autocomplete="off" spellcheck="false" dir="ltr">
+        </details>
+        <details id="codeBox">
+          <summary>התחברתם בדפדפן ורוצים להעביר לאפליקציה?</summary>
+          <p class="small mute">באייפון, האפליקציה מהמסך הראשי והדפדפן לא חולקים התחברות. התחברו בספארי, לחצו שם "העתקת קוד חיבור", והדביקו כאן:</p>
+          <div class="row" style="flex-wrap:nowrap"><input id="codeIn" placeholder="קוד חיבור" dir="ltr" autocomplete="off"><button class="main" id="codeGo">חיבור</button></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>חוקי הקרב</h2>
+      <div class="rules">
+        <label>מי עונה ראשון
+          <div class="seg" data-k="order"><button data-v="turns">לפי תורות</button><button data-v="buzz">מי שלוחץ ראשון</button></div>
+        </label>
+        <label>המשחק נגמר
+          <div class="seg" data-k="end"><button data-v="points">בנקודות</button><button data-v="misses">בטעויות</button><button data-v="rounds">בסבבים</button></div>
+        </label>
+        <label id="limLbl"><span id="limTxt">עד כמה נקודות</span><input type="number" id="limit" min="1" max="999" inputmode="numeric"></label>
+        <label>גניבה שווה
+          <div class="seg" data-k="steal"><button data-v="1">ניקוד מלא</button><button data-v="0.5">חצי</button></div>
+        </label>
+        <label>נקודות לזמר<input type="number" id="pA" min="0" max="20" inputmode="numeric"></label>
+        <label>נקודות לשם השיר<input type="number" id="pT" min="0" max="20" inputmode="numeric"></label>
+        <label>נקודות לעשור<input type="number" id="pD" min="0" max="20" inputmode="numeric"></label>
+        <label>פוג: עונש על פספוס של הכל<input type="number" id="pen" min="0" max="20" inputmode="numeric"></label>
+      </div>
+    </div>
+  </div>
+  <div class="startbar"><button class="main" id="start">לקרב!</button></div>
+</section>
+<div id="scrim" class="scrim hide"></div>
+<div id="sheet" class="sheet hide" role="dialog" aria-label="הפלייליסטים שלי">
+  <h3>האי שלי</h3>
+  <p class="small mute" style="margin:0">פלייליסטים שבבעלותכם בספוטיפיי. רוצים פלייליסט של מישהו אחר? העתיקו אותו לפלייליסט חדש משלכם באפליקציית ספוטיפיי.</p>
+  <div class="pls" id="plsList"></div>
+  <button class="main" id="sheetDone" style="width:100%">סיום</button>
+</div>
+
+<!-- ============ המשחק ============ -->
+<style>
+#game{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.board{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--sea2)}
+.pl{flex:1 0 auto;background:var(--card);border-radius:14px;padding:8px 14px;text-align:center;border:2px solid transparent;min-width:92px}
+.pl.on{border-color:var(--gold)}
+.pl.out{opacity:.4;text-decoration:line-through}
+.pl b{display:block;font-size:26px;font-family:"Suez One",serif;line-height:1.1;font-weight:400}
+.pl i{font-style:normal;font-size:12px;color:var(--mute)}
+.stage{flex:1;display:grid;gap:14px;padding:16px;max-width:640px;width:100%;margin:0 auto;align-content:start}
+.cardbox{perspective:1200px;height:min(58vw,300px)}
+.flip{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.flip.open{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.front{background:radial-gradient(circle at 50% 50%,#174556 0 30%,#0f3542 60%);display:grid;place-items:center}
+.vinyl{width:min(46vw,230px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);display:grid;place-items:center;box-shadow:0 10px 40px #0009}
+.vinyl::after{content:"?";width:36%;aspect-ratio:1;border-radius:50%;background:var(--gold);display:grid;place-items:center;font:44px "Suez One",serif;color:#1b1505}
+.spin .vinyl{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.back{transform:rotateY(180deg);background:var(--gold);color:#1b1505;display:grid;grid-template-columns:40% 1fr;gap:14px;padding:14px;align-items:center}
+.back img,.back .noimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#1b150522}
+.back h3,.back .ar{text-align:start}
+.back h3{font-size:clamp(22px,5.5vw,32px)}
+.back .ar{font-size:clamp(17px,4.2vw,22px);font-weight:700;margin-top:4px}
+.back .yr{margin-top:10px;display:inline-block;background:#1b1505;color:var(--gold);border-radius:99px;padding:4px 12px;font-weight:700}
+.back .ed{background:transparent;color:#1b1505;font-size:13px;min-height:32px;padding:4px 0;text-decoration:underline;display:block}
+.plays{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px}
+.plays button{font-weight:700;white-space:nowrap;padding:10px 6px}
+.plays .lit{background:var(--gold);color:#1b1505}
+.hint{background:var(--sea2);border-radius:16px;padding:14px;text-align:center}
+.hint b{color:var(--gold)}
+.buzz{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.buzz button{min-height:72px;background:var(--coral);color:#fff;font-weight:700;font-size:18px}
+.score{display:grid;gap:10px}
+.srow{background:var(--sea2);border-radius:16px;padding:10px 12px}
+.srow h4{margin:0 0 8px;font-weight:500;color:var(--mute);font-size:14px}
+.srow h4 b{color:var(--ink);font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{flex:1 1 auto;min-height:44px;font-size:15px}
+.opts button[aria-pressed=true]{background:var(--ok);color:#0d2a1c;font-weight:700}
+.opts button.none[aria-pressed=true]{background:var(--mute);color:#0b2a35}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{flex:1}
+.edit{display:grid;gap:8px;background:var(--sea2);padding:12px;border-radius:16px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 0}
+.top button{background:transparent;color:var(--mute);font-size:14px;padding:6px 0}
+</style>
+<section id="game" class="hide">
+  <div class="board" id="board"></div>
+  <div class="top"><span class="small mute" id="meta"></span><button id="quit">יציאה</button></div>
+  <div class="stage">
+    <div class="cardbox"><div class="flip" id="flip">
+      <div class="face front" id="front"><div class="vinyl"></div></div>
+      <div class="face back" id="back"></div>
+    </div></div>
+    <div id="editBox" class="edit hide">
+      <input id="eA" placeholder="זמר / להקה"><input id="eT" placeholder="שם השיר"><input id="eY" placeholder="שנה" inputmode="numeric">
+      <div class="acts"><button class="main" id="eSave">שמירת תיקון</button><button id="eCancel">ביטול</button></div>
+    </div>
+    <div id="ui"></div>
+  </div>
+</section>
+
+<!-- ============ סיום ============ -->
+<style>
+#end{min-height:100vh;min-height:100dvh;display:grid;place-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#174556,var(--sea) 70%)}
+#end h1{font-size:clamp(44px,12vw,80px);color:var(--gold)}
+#end ol{list-style:none;padding:0;margin:20px auto;display:grid;gap:8px;width:min(380px,90vw)}
+#end li{background:var(--card);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;font-size:20px}
+#end li:first-child{background:var(--gold);color:#1b1505;font-weight:700}
+</style>
+<section id="end" class="hide">
+  <svg class="crest" viewBox="0 0 64 40" style="width:96px;height:60px" aria-hidden="true"><path d="M4 8l12 14 16-20 16 20 12-14-6 30H10z" fill="#ffc94a"/></svg>
+  <p style="margin:0;color:var(--mute)">שליט/ת האימפריה</p>
+  <h1 id="winner"></h1>
+  <ol id="final"></ol>
+  <div class="row" style="justify-content:center"><button class="main" id="again">עוד קרב</button><button id="toSetup">חזרה למפה</button></div>
+</section>
+
+<div id="toast" class="toast hide" role="status"></div>
+<audio id="aud" preload="auto" playsinline></audio>
+
+<script>
+{
+/* ============ ספריית השירים ============
+   כל שורה: זמר|שם השיר|שנת יציאה מקורית */
+const LIB = {
+  he: { name: 'עברית', subs: {
+    he_6070: { name: 'עד 1979', songs: `
+שושנה דמארי|כלניות|1945
+שולי נתן|ירושלים של זהב|1967
+החלונות הגבוהים|זמר נוגה|1967
+להקת הנח"ל|שיר לשלום|1969
+שלמה ארצי|פתאום עכשיו פתאום היום|1970
+אריק איינשטיין ושלום חנוך|למה לי לקחת ללב|1970
+אריק איינשטיין ושלום חנוך|מה אתה עושה כשאתה קם בבוקר|1970
+אריק איינשטיין|אני ואתה|1971
+שלמה ארצי|בנוף ילדות|1971
+יגאל בשן ולהקת פיקוד צפון|מתוק מתוק|1971
+אריק איינשטיין|שיר של אחרי מלחמה|1972
+שלישיית פיקוד מרכז|היום היום|1972
+להקת הנח"ל|הרעות|1972
+כוורת|ילד מזדקן|1973
+כוורת|המגפיים של ברוך|1973
+כוורת|יו יה|1973
+חוה אלברשטיין|לו יהי|1973
+כוורת|נתתי לה חיי|1974
+אריק איינשטיין|סע לאט|1974
+אריק איינשטיין|אגדת דשא|1974
+כוורת|גוליית|1975
+אריאל זילבר|רוצי שמוליק|1976
+אריק איינשטיין|עטור מצחך|1977
+דוד ברוזה|יהיה טוב|1977
+צביקה פיק|מרי לו|1977
+יזהר כהן והאלפאבטא|אבניבי|1978
+שלמה ארצי|גבר הולך לאיבוד|1978
+גלי עטרי וחלב ודבש|הללויה|1979
+שלמה ארצי|אף פעם לא תדעי|1979
+שלמה ארצי|אחרי הכל את שיר|1979
+שלמה ארצי|צוותא|1979` },
+    he_80s: { name: 'שנות ה־80', songs: `
+שלמה ארצי|לא עוזב את העיר|1981
+שלמה ארצי|יום אחד|1981
+שלמה ארצי|במטוס סילון|1981
+אבי טולדנו|הורה|1982
+גלי עטרי ומני בגר|דואט פרידה|1982
+אריק סיני|אם אתה בסביבה|1982
+ירדנה ארזי|מוזיקה נשארת|1982
+איזולירבנד|מלודי|1982
+אילנית|אל הדרך|1982
+יגאל בשן|האמיני לי|1982
+דויד ברוזה|חיפה חיפה|1982
+אריק איינשטיין|יושב על הגדר|1982
+עפרה חזה|חי|1983
+אריאל זילבר|בחברה להגנת הטבע|1983
+יהודית רביץ|וידוי|1984
+שלמה ארצי|רוב הזמן את אשתי|1984
+שלמה ארצי|תרקוד|1984
+כמו צועני|אנחנו נשארים בארץ|1985
+יהודה פוליקר|עיניים שלי|1985
+ריטה|שביל הבריחה|1986
+אריק איינשטיין|אוהב להיות בבית|1986
+שלמה ארצי|לילה לא שקט|1986
+גידי גוב|שלל שרב|1987
+אריק איינשטיין|עוף גוזל|1987
+יהודה פוליקר|כשתגדל|1988
+יהודה פוליקר|חלון לים התיכון|1988
+שלמה ארצי|חום יולי אוגוסט|1988
+דני רובס|איך הוא שר|1989
+חוה אלברשטיין|חד גדיא|1989` },
+    he_90s: { name: 'שנות ה־90', songs: `
+נוער שוליים|ציירי לך שפם|1990
+דאז|כאן|1991
+יהודית תמיר|רומיאו|1991
+אתי אנקרי|לך תתרגל איתה|1991
+דורי בן זאב|לאה גנוב|1991
+אלונה דניאל|על גגות תל אביב|1991
+מאיר בנאי|אהבה קצרה|1992
+שלמה ארצי|ירח|1992
+אתניקס ויבגני שפובלוב|ג'סיקה|1993
+ללדין|יעקב|1994
+גלי עטרי|השיר שיביא לך אהבה|1994
+רמי קליינשטיין|תפוחים ותמרים|1995
+ריטה|ערב כחול עמוק|1995
+שלמה ארצי|מנגב לך ת'דמעות|1996
+דנה אינטרנשיונל|דיווה|1998
+נמרוד לב ואורלי פרל|זה כל הקסם|1999` },
+    he_00s: { name: 'שנות האלפיים', songs: `
+טיפקס|יושבים בבית קפה|2001
+ארקדי דוכין|היא לא דומה|2001
+ארקדי דוכין|אוהבת לא אוהבת|2001
+יהודה פוליקר|איך קוראים לאהבה שלי|2001
+דוד ד'אור|כל הכוכבים|2001
+עידן רייכל|בואי|2002
+הפרויקט של עידן רייכל|אם תלך|2003
+דודו טסה|אני רץ|2003
+שלום חנוך|אהבת נעוריי|2003
+הדג נחש|שיר הסטיקר|2004
+שירי מימון|השקט שנשאר|2005
+עידן רייכל|ממעמקים|2005
+אביתר בנאי|עד מחר|2009
+דור דניאל|מקום לצידך|2009` },
+    he_10s: { name: '2010 והלאה', songs: `
+קרולינה|אף אחד לא בא לי|2010
+עידן עמדי|כאב של לוחמים|2011
+נתן גושן|כל מה שיש לי|2011
+הפרויקט של עידן רייכל ועידן חביב|אמא, אבא וכל השאר|2011
+לירן דנינו|עדיין ריק|2011
+שלומי שבת|יש לך|2012
+נתן גושן|גבולות ההיגיון|2012
+עברי לידר|מישהו פעם|2012
+אביב גפן ומתי כספי|מסתובב|2015
+שלמה ארצי וישי ריבו|והאמת|2016
+חנן בן ארי|ויקיפדיה|2017
+ישי ריבו ומוטי שטיינמץ|נפשי|2018
+ישי ריבו|אחת ולתמיד|2018
+נטע|Toy|2018
+עידן חביב|שלמים|2020
+אלה לי|זוט עני|2020
+חנן בן ארי|אם תרצי|2021
+ישי ריבו|סיבת הסיבות|2021
+בר צברי|ג'וני|2021
+רביב כנר|רסיסים|2021
+רן דנקר|בית משוגעים|2021
+בניה ברבי|קרן שמש|2023
+נועה קירל|פנתרה|2023
+אגם בוחבוט|קופידון|2023
+נועה קירל|יוניקורן|2023
+אודיה ורואי אדם|האמת|2023
+נס וסטילה|תיק קטן|2023
+נס וסטילה|חרבו דרבו|2024
+איתי לוי|אין לי מקום אחר|2024` },
+    he_rock: { name: 'רוק ישראלי', songs: `
+תיסלם|תנו לי רוקנרול|1980
+תיסלם|רדיו חזק|1982
+בנזין|יום שישי|1982
+בנזין|משמרת לילה|1984
+משינה|רכבת לילה לקהיר|1985
+שלום חנוך|מחכים למשיח|1985
+אהוד בנאי והפליטים|עיר מקלט|1987
+משינה|ריקוד המכונה|1989
+שפיות זמנית|הקיץ האחרון|1991
+שלום חנוך|ככה וככה|1991
+ברי סחרוף|כמה יוסי|1993
+אביב גפן|אהבנו|1995
+אביב גפן והתעויוט|עונות|1996
+מוניקה סקס|איש קש|2001
+כנסיית השכל|תגידי שטוב|2001` },
+    he_med: { name: 'מזרחית וים תיכוני', songs: `
+זוהר ארגוב|בדד|1982
+זוהר ארגוב|הפרח בגני|1982
+שימי תבורי|עוד סיפור אחד של אהבה|1982
+חיים משה|אהבת חיי|1983
+עפרה חזה|אם ננעלו|1984
+אייל גולן|דמעות|1998
+שי עמר|באושר ובעוני|2001
+שרית חדד|יאללה לך הביתה מוטי|2001
+אייל גולן|חלומות|2003
+אייל גולן|לנצח בני|2009
+אייל גולן|כשאחר|2011
+אייל גולן|נולדת בשבילי|2011
+דודו אהרון|אמא יקרה|2011
+דודו אהרון|מילים פשוטות|2011
+משה פרץ|זיקוקים|2012
+אייל גולן|כשאת איתו|2012
+שרית חדד|חיכיתי לו|2015
+פאר טסי|אהבה חולה|2023
+עדן חסון|עד שתבואי עד אליי|2023
+אייל גולן|עם ישראל חי|2023
+אושר כהן|מנגן ושר|2024` }
+  }},
+  rock: { name: 'רוק', subs: {
+    r_classic: { name: 'רוק קלאסי, שנות ה־60 וה־70', songs: `
+The Animals|The House of the Rising Sun|1964
+The Kinks|You Really Got Me|1964
+The Beatles|Help!|1965
+The Rolling Stones|(I Can't Get No) Satisfaction|1965
+Bob Dylan|Like a Rolling Stone|1965
+The Who|My Generation|1965
+Simon & Garfunkel|The Sound of Silence|1965
+The Rolling Stones|Paint It Black|1966
+The Jimi Hendrix Experience|Purple Haze|1967
+The Doors|Light My Fire|1967
+The Beatles|Hey Jude|1968
+The Jimi Hendrix Experience|All Along the Watchtower|1968
+Steppenwolf|Born to Be Wild|1968
+The Beatles|Come Together|1969
+Led Zeppelin|Whole Lotta Love|1969
+Creedence Clearwater Revival|Fortunate Son|1969
+Creedence Clearwater Revival|Bad Moon Rising|1969
+David Bowie|Space Oddity|1969
+The Rolling Stones|Gimme Shelter|1969
+The Beatles|Let It Be|1970
+Santana|Black Magic Woman|1970
+Creedence Clearwater Revival|Have You Ever Seen the Rain|1970
+Led Zeppelin|Stairway to Heaven|1971
+The Who|Baba O'Riley|1971
+The Doors|Riders on the Storm|1971
+David Bowie|Starman|1972
+Elton John|Rocket Man|1972
+Pink Floyd|Money|1973
+Lynyrd Skynyrd|Free Bird|1973
+Lynyrd Skynyrd|Sweet Home Alabama|1974
+Queen|Bohemian Rhapsody|1975
+Pink Floyd|Wish You Were Here|1975
+Bruce Springsteen|Born to Run|1975
+Led Zeppelin|Kashmir|1975
+Eagles|Hotel California|1976
+Boston|More Than a Feeling|1976
+Kansas|Carry On Wayward Son|1976
+Fleetwood Mac|Go Your Own Way|1977
+Fleetwood Mac|Dreams|1977
+David Bowie|Heroes|1977
+Queen|We Will Rock You|1977
+Queen|Don't Stop Me Now|1978
+Dire Straits|Sultans of Swing|1978
+The Police|Roxanne|1978
+Pink Floyd|Another Brick in the Wall, Pt. 2|1979
+Pink Floyd|Comfortably Numb|1979
+The Clash|London Calling|1979` },
+    r_80s: { name: 'רוק של שנות ה־80', songs: `
+Queen|Another One Bites the Dust|1980
+Queen & David Bowie|Under Pressure|1981
+Journey|Don't Stop Believin'|1981
+Joan Jett & the Blackhearts|I Love Rock 'n' Roll|1981
+Survivor|Eye of the Tiger|1982
+Toto|Africa|1982
+The Clash|Should I Stay or Should I Go|1982
+The Police|Every Breath You Take|1983
+U2|Sunday Bloody Sunday|1983
+Van Halen|Jump|1984
+Bruce Springsteen|Born in the U.S.A.|1984
+Bryan Adams|Summer of '69|1984
+Dire Straits|Money for Nothing|1985
+Bon Jovi|Livin' on a Prayer|1986
+Europe|The Final Countdown|1986
+The Smiths|There Is a Light That Never Goes Out|1986
+Guns N' Roses|Sweet Child o' Mine|1987
+Guns N' Roses|Welcome to the Jungle|1987
+Guns N' Roses|Paradise City|1987
+U2|With or Without You|1987
+Def Leppard|Pour Some Sugar on Me|1987
+Whitesnake|Here I Go Again|1987
+The Cure|Just Like Heaven|1987
+Pixies|Where Is My Mind?|1988
+Tom Petty|Free Fallin'|1989
+Scorpions|Wind of Change|1990` },
+    r_metal: { name: 'הארד רוק ומטאל', songs: `
+Black Sabbath|Paranoid|1970
+Black Sabbath|Iron Man|1970
+Deep Purple|Smoke on the Water|1972
+Kiss|Rock and Roll All Nite|1975
+AC/DC|Highway to Hell|1979
+Kiss|I Was Made for Lovin' You|1979
+AC/DC|Back in Black|1980
+Ozzy Osbourne|Crazy Train|1980
+Motörhead|Ace of Spades|1980
+Judas Priest|Breaking the Law|1980
+Iron Maiden|Run to the Hills|1982
+Iron Maiden|The Trooper|1983
+Scorpions|Rock You Like a Hurricane|1984
+Metallica|Master of Puppets|1986
+Metallica|One|1988
+AC/DC|Thunderstruck|1990
+Metallica|Enter Sandman|1991
+Metallica|Nothing Else Matters|1991
+Guns N' Roses|November Rain|1991
+Rage Against the Machine|Killing in the Name|1992
+Iron Maiden|Fear of the Dark|1992
+Pantera|Walk|1992
+Rammstein|Du hast|1997
+Linkin Park|In the End|2000
+System of a Down|Chop Suey!|2001
+System of a Down|Toxicity|2001
+Evanescence|Bring Me to Life|2003
+Linkin Park|Numb|2003
+Slipknot|Duality|2004` },
+    r_90s: { name: 'אלטרנטיב וגראנג׳, שנות ה־90', songs: `
+Alice in Chains|Man in the Box|1990
+Nirvana|Smells Like Teen Spirit|1991
+Nirvana|Come as You Are|1991
+Pearl Jam|Alive|1991
+Pearl Jam|Black|1991
+R.E.M.|Losing My Religion|1991
+Red Hot Chili Peppers|Give It Away|1991
+U2|One|1991
+Red Hot Chili Peppers|Under the Bridge|1992
+Radiohead|Creep|1992
+Stone Temple Pilots|Plush|1992
+Nirvana|Heart-Shaped Box|1993
+Soundgarden|Black Hole Sun|1994
+The Cranberries|Zombie|1994
+Green Day|Basket Case|1994
+The Offspring|Self Esteem|1994
+Weezer|Buddy Holly|1994
+Bush|Glycerine|1994
+Oasis|Wonderwall|1995
+Oasis|Don't Look Back in Anger|1995
+No Doubt|Don't Speak|1995
+The Smashing Pumpkins|Bullet with Butterfly Wings|1995
+The Smashing Pumpkins|1979|1996
+Blur|Song 2|1997
+Radiohead|Karma Police|1997
+Foo Fighters|Everlong|1997
+The Verve|Bitter Sweet Symphony|1997
+The Offspring|The Kids Aren't Alright|1998
+Red Hot Chili Peppers|Californication|1999
+Red Hot Chili Peppers|Scar Tissue|1999
+Blink-182|All the Small Things|1999
+Foo Fighters|Learn to Fly|1999` },
+    r_00s: { name: 'רוק מ־2000 והלאה', songs: `
+Coldplay|Yellow|2000
+U2|Beautiful Day|2000
+Bon Jovi|It's My Life|2000
+The Strokes|Last Nite|2001
+Nickelback|How You Remind Me|2001
+Coldplay|The Scientist|2002
+Red Hot Chili Peppers|Can't Stop|2002
+Queens of the Stone Age|No One Knows|2002
+Audioslave|Like a Stone|2002
+The White Stripes|Seven Nation Army|2003
+The Killers|Mr. Brightside|2003
+Muse|Hysteria|2003
+Green Day|American Idiot|2004
+Green Day|Boulevard of Broken Dreams|2004
+Franz Ferdinand|Take Me Out|2004
+The Killers|Somebody Told Me|2004
+Arctic Monkeys|I Bet You Look Good on the Dancefloor|2005
+Coldplay|Fix You|2005
+Gorillaz|Feel Good Inc.|2005
+Fall Out Boy|Sugar, We're Goin Down|2005
+Muse|Supermassive Black Hole|2006
+My Chemical Romance|Welcome to the Black Parade|2006
+Snow Patrol|Chasing Cars|2006
+Foo Fighters|The Pretender|2007
+Arctic Monkeys|505|2007
+Paramore|Misery Business|2007
+Kings of Leon|Sex on Fire|2008
+Kings of Leon|Use Somebody|2008
+Coldplay|Viva la Vida|2008
+Muse|Uprising|2009
+The Black Keys|Lonely Boy|2011
+Imagine Dragons|Radioactive|2012
+Arctic Monkeys|Do I Wanna Know?|2013
+Imagine Dragons|Believer|2017
+Måneskin|I Wanna Be Your Slave|2021` }
+  }},
+  rap: { name: 'ראפ', subs: {
+    rap_old: { name: 'ראפ קלאסי, שנות ה־80 וה־90', songs: `
+The Sugarhill Gang|Rapper's Delight|1979
+Grandmaster Flash and the Furious Five|The Message|1982
+Run-D.M.C. & Aerosmith|Walk This Way|1986
+Run-D.M.C.|It's Tricky|1986
+Beastie Boys|(You Gotta) Fight for Your Right (To Party!)|1986
+N.W.A|Straight Outta Compton|1988
+Public Enemy|Fight the Power|1989
+Vanilla Ice|Ice Ice Baby|1990
+MC Hammer|U Can't Touch This|1990
+LL Cool J|Mama Said Knock You Out|1990
+House of Pain|Jump Around|1992
+Dr. Dre & Snoop Dogg|Nuthin' but a G Thang|1992
+Cypress Hill|Insane in the Brain|1993
+Wu-Tang Clan|C.R.E.A.M.|1993
+Snoop Dogg|Gin and Juice|1994
+The Notorious B.I.G.|Juicy|1994
+The Notorious B.I.G.|Big Poppa|1994
+Nas|N.Y. State of Mind|1994
+Warren G & Nate Dogg|Regulate|1994
+Beastie Boys|Sabotage|1994
+Coolio|Gangsta's Paradise|1995
+2Pac|California Love|1995
+2Pac|Dear Mama|1995
+Fugees|Killing Me Softly|1996
+Fugees|Ready or Not|1996
+The Notorious B.I.G.|Hypnotize|1997
+Puff Daddy & Faith Evans|I'll Be Missing You|1997
+Will Smith|Gettin' Jiggy wit It|1997
+2Pac|Changes|1998
+Beastie Boys|Intergalactic|1998
+Eminem|My Name Is|1999
+Dr. Dre & Snoop Dogg|Still D.R.E.|1999
+DMX|Party Up|1999` },
+    rap_new: { name: 'ראפ מ־2000 והלאה', songs: `
+Eminem|The Real Slim Shady|2000
+Eminem|Stan|2000
+OutKast|Ms. Jackson|2000
+Missy Elliott|Get Ur Freak On|2001
+Eminem|Lose Yourself|2002
+Eminem|Without Me|2002
+Nelly|Hot in Herre|2002
+Missy Elliott|Work It|2002
+50 Cent|In Da Club|2003
+OutKast|Hey Ya!|2003
+Jay-Z|99 Problems|2003
+DMX|X Gon' Give It to Ya|2003
+Black Eyed Peas|Where Is the Love?|2003
+Snoop Dogg|Drop It Like It's Hot|2004
+Eminem|Mockingbird|2004
+Kanye West|Gold Digger|2005
+50 Cent|Candy Shop|2005
+Kanye West|Stronger|2007
+Flo Rida|Low|2007
+Lil Wayne|Lollipop|2008
+Lil Wayne|A Milli|2008
+T.I.|Whatever You Like|2008
+Jay-Z & Alicia Keys|Empire State of Mind|2009
+Eminem|Love the Way You Lie|2010
+Kanye West|Power|2010
+Wiz Khalifa|Black and Yellow|2010
+Nicki Minaj|Super Bass|2011
+Macklemore & Ryan Lewis|Can't Hold Us|2011
+Macklemore & Ryan Lewis|Thrift Shop|2012
+Kendrick Lamar|Swimming Pools (Drank)|2012
+Drake|Started from the Bottom|2013
+J. Cole|No Role Modelz|2014
+Kendrick Lamar|Alright|2015
+Drake|Hotline Bling|2015
+Wiz Khalifa|See You Again|2015
+Post Malone|Congratulations|2016
+Kendrick Lamar|HUMBLE.|2017
+Cardi B|Bodak Yellow|2017
+Post Malone|rockstar|2017
+Drake|God's Plan|2018
+Travis Scott|SICKO MODE|2018
+Childish Gambino|This Is America|2018
+Juice WRLD|Lucid Dreams|2018
+Lil Nas X|Old Town Road|2019` }
+  }}
+};
+const COLORS = { he: '#ffc94a', rock: '#ff7a59', rap: '#7cc6ff', pls: '#6fe3a5' };
+const SHORT = { he_6070: 'עד 1979', he_80s: 'שנות ה־80', he_90s: 'שנות ה־90', he_00s: 'שנות האלפיים', he_10s: '2010 והלאה', he_rock: 'רוק ישראלי', he_med: 'מזרחית',
+  r_classic: 'רוק קלאסי', r_80s: 'שנות ה־80', r_metal: 'מטאל', r_90s: 'גראנג׳ 90', r_00s: '2000 והלאה',
+  rap_old: 'ראפ קלאסי', rap_new: '2000 והלאה' };
+const MAP = {"he": {"coast": "M373.6,168.0L373.3,165.0L372.8,162.0L372.3,159.0L371.9,156.0L371.6,153.0L371.6,149.9L371.8,146.8L372.1,143.6L372.4,140.3L372.5,137.1L372.4,133.8L371.9,130.6L370.9,127.6L369.6,124.6L367.9,121.8L366.0,119.1L363.9,116.6L361.7,114.1L359.5,111.7L357.1,109.4L354.6,107.2L352.0,105.2L349.0,103.4L345.8,101.9L342.3,100.8L338.6,99.9L334.8,99.3L331.0,98.9L327.4,98.5L323.9,98.0L320.7,97.4L317.8,96.6L315.2,95.6L312.7,94.4L310.4,93.0L308.0,91.7L305.6,90.4L303.2,89.3L300.6,88.3L298.0,87.5L295.3,86.8L292.6,86.2L290.0,85.5L287.4,84.7L284.9,83.8L282.3,82.8L279.8,81.7L277.2,80.7L274.6,79.8L271.9,79.2L269.1,78.7L266.4,78.5L263.6,78.4L260.8,78.3L258.0,78.1L255.2,77.8L252.4,77.2L249.4,76.4L246.4,75.4L243.3,74.3L240.2,73.2L236.9,72.3L233.7,71.7L230.4,71.5L227.3,71.7L224.2,72.2L221.2,73.0L218.2,74.0L215.3,75.0L212.4,76.1L209.4,77.1L206.5,78.1L203.5,79.1L200.5,80.3L197.6,81.5L194.8,82.9L192.1,84.5L189.5,86.3L187.0,88.1L184.4,89.9L181.8,91.6L178.9,93.2L175.9,94.6L172.5,95.8L169.0,97.0L165.3,98.3L161.6,99.6L158.0,101.2L154.7,103.0L151.8,105.2L149.2,107.6L146.9,110.3L145.0,113.2L143.3,116.1L141.8,119.2L140.3,122.3L138.9,125.4L137.6,128.5L136.4,131.7L135.5,134.9L134.8,138.2L134.5,141.6L134.6,145.0L135.0,148.4L135.7,151.8L136.6,155.2L137.5,158.5L138.3,161.7L139.0,164.9L139.6,168.0L140.2,171.1L140.8,174.2L141.6,177.2L142.8,180.2L144.3,183.0L146.3,185.8L148.7,188.4L151.4,190.8L154.2,193.1L157.1,195.3L159.9,197.3L162.4,199.4L164.7,201.4L166.8,203.5L168.7,205.5L170.4,207.6L172.1,209.7L173.9,211.7L175.6,213.7L177.4,215.7L179.1,217.6L180.8,219.6L182.2,221.8L183.5,224.1L184.6,226.5L185.5,229.2L186.4,232.1L187.3,234.9L188.4,237.7L189.8,240.4L191.5,242.8L193.6,244.9L195.9,246.6L198.5,248.1L201.2,249.4L203.9,250.5L206.6,251.7L209.3,252.8L212.0,254.1L214.6,255.5L217.2,256.9L219.8,258.2L222.5,259.4L225.4,260.4L228.2,261.2L231.2,261.8L234.2,262.3L237.1,262.8L240.1,263.3L243.0,263.8L246.0,264.6L248.9,265.4L251.9,266.3L254.9,267.1L258.0,267.7L261.1,268.0L264.2,267.9L267.3,267.5L270.3,266.8L273.3,265.8L276.2,264.8L279.1,263.7L282.0,262.9L284.9,262.3L288.0,261.9L291.1,261.7L294.3,261.6L297.6,261.5L300.9,261.3L304.2,261.0L307.4,260.4L310.6,259.7L313.7,258.8L316.8,257.8L320.0,256.7L323.1,255.6L326.3,254.5L329.6,253.4L332.8,252.1L335.9,250.7L338.7,248.9L341.3,246.9L343.5,244.5L345.3,241.7L346.8,238.8L347.9,235.6L348.9,232.5L349.8,229.4L350.8,226.4L352.0,223.6L353.3,220.9L354.8,218.3L356.3,215.7L357.9,213.2L359.4,210.6L360.8,208.0L362.0,205.2L363.0,202.5L363.9,199.7L364.8,196.8L365.7,194.0L366.8,191.3L367.9,188.5L369.2,185.7L370.5,182.9L371.7,180.0L372.7,177.1L373.3,174.1L373.7,171.0Z", "terr": {"he_6070": {"d": "M291.2,91.1L291.4,91.8L288.8,98.5L285.5,99.6L285.1,100.1L279.7,101.3L275.1,111.1L274.7,111.4L274.7,117.2L271.2,126.6L274.3,128.9L276.0,133.7L280.4,135.6L281.5,141.9L287.7,141.2L285.4,153.9L286.3,154.1L290.5,154.8L292.1,159.5L299.1,168.0L299.8,168.4L301.7,168.9L305.6,164.2L307.5,162.0L312.2,161.9L315.9,158.9L325.5,162.2L326.2,163.5L336.1,162.5L337.6,160.3L337.3,152.4L350.8,155.6L353.9,151.5L359.5,150.0L364.3,150.5L366.6,148.9L370.2,142.8L370.8,142.2L372.2,142.8L372.4,140.3L372.5,137.1L372.4,133.8L371.9,130.6L370.9,127.6L369.6,124.6L367.9,121.8L366.0,119.1L363.9,116.6L361.7,114.1L359.5,111.7L357.1,109.4L354.6,107.2L352.0,105.2L349.0,103.4L345.8,101.9L342.3,100.8L338.6,99.9L334.8,99.3L331.0,98.9L327.4,98.5L323.9,98.0L320.7,97.4L317.8,96.6L315.2,95.6L312.7,94.4L310.4,93.0L308.0,91.7L305.6,90.4L303.2,89.3L300.6,88.3L298.0,87.5L295.3,86.8L293.6,86.4Z", "x": 316.7, "y": 128.0}, "he_80s": {"d": "M249.1,261.2L246.6,257.7L247.1,255.9L250.0,250.7L245.4,245.6L246.8,243.0L249.4,241.3L252.5,235.4L253.6,234.4L263.4,232.5L264.1,231.4L264.1,230.5L262.3,226.3L252.1,220.4L250.6,219.0L253.4,210.6L256.8,207.7L253.7,197.7L252.1,197.8L238.8,206.5L236.5,199.1L240.9,192.1L240.7,190.7L231.4,188.4L229.9,183.1L228.5,182.2L223.5,183.5L221.3,176.5L217.5,176.8L214.6,173.2L210.5,173.6L208.8,175.8L208.7,177.0L205.0,180.1L199.3,179.9L197.3,182.8L197.2,182.9L197.0,183.2L195.4,187.7L190.3,190.6L189.5,192.0L188.3,193.4L185.4,195.1L182.8,193.6L180.3,192.3L179.2,191.5L164.7,195.8L164.7,195.8L165.9,200.5L164.4,201.2L164.7,201.4L166.8,203.5L168.7,205.5L170.4,207.6L172.1,209.7L173.9,211.7L175.6,213.7L177.4,215.7L179.1,217.6L180.8,219.6L182.2,221.8L183.5,224.1L184.6,226.5L185.5,229.2L186.4,232.1L187.3,234.9L188.4,237.7L189.8,240.4L191.5,242.8L193.6,244.9L195.9,246.6L198.5,248.1L201.2,249.4L203.9,250.5L206.6,251.7L209.3,252.8L212.0,254.1L214.6,255.5L217.2,256.9L219.8,258.2L222.5,259.4L225.4,260.4L228.2,261.2L231.2,261.8L234.2,262.3L237.1,262.8L240.1,263.3L243.0,263.8L243.4,263.9Z", "x": 214.5, "y": 223.1}, "he_90s": {"d": "M165.9,200.5L164.7,195.8L164.7,195.8L179.2,191.5L180.3,192.3L182.8,193.6L185.4,195.1L188.3,193.4L189.5,192.0L190.3,190.6L195.4,187.7L197.0,183.2L197.2,182.9L197.3,182.8L199.3,179.9L205.0,180.1L208.7,177.0L208.8,175.8L210.5,173.6L214.6,173.2L217.0,171.4L218.1,168.9L215.8,162.7L217.9,161.3L218.0,160.3L215.0,150.4L220.3,146.7L220.2,146.4L208.8,134.7L209.1,131.7L210.9,129.4L211.0,129.2L210.9,127.4L208.1,117.7L201.8,118.2L200.4,117.8L195.8,117.1L197.1,108.3L195.2,108.7L185.6,107.0L186.3,105.4L185.1,93.8L182.9,90.9L181.8,91.6L178.9,93.2L175.9,94.6L172.5,95.8L169.0,97.0L165.3,98.3L161.6,99.6L158.0,101.2L154.7,103.0L151.8,105.2L149.2,107.6L146.9,110.3L145.0,113.2L143.3,116.1L141.8,119.2L140.3,122.3L138.9,125.4L137.6,128.5L136.4,131.7L135.5,134.9L134.8,138.2L134.5,141.6L134.6,145.0L135.0,148.4L135.7,151.8L136.6,155.2L137.5,158.5L138.3,161.7L139.0,164.9L139.6,168.0L140.2,171.1L140.8,174.2L141.6,177.2L142.8,180.2L144.3,183.0L146.3,185.8L148.7,188.4L151.4,190.8L154.2,193.1L157.1,195.3L159.9,197.3L162.4,199.4L164.4,201.2Z", "x": 174.6, "y": 151.0}, "he_00s": {"d": "M295.3,185.0L296.9,186.0L301.1,194.7L299.3,199.6L296.0,204.0L297.0,204.8L303.9,209.3L308.4,210.4L310.3,211.6L310.7,215.9L319.3,220.6L321.7,224.5L321.8,225.6L323.0,228.3L321.1,235.8L323.9,237.1L331.8,235.2L336.7,238.3L337.0,241.7L335.8,243.4L332.1,252.4L332.8,252.1L335.9,250.7L338.7,248.9L341.3,246.9L343.5,244.5L345.3,241.7L346.8,238.8L347.9,235.6L348.9,232.5L349.8,229.4L350.8,226.4L352.0,223.6L353.3,220.9L354.8,218.3L356.3,215.7L357.9,213.2L359.4,210.6L360.8,208.0L362.0,205.2L363.0,202.5L363.9,199.7L364.8,196.8L365.7,194.0L366.8,191.3L367.9,188.5L369.2,185.7L370.5,182.9L371.7,180.0L372.7,177.1L373.3,174.1L373.7,171.0L373.6,168.0L373.3,165.0L372.8,162.0L372.3,159.0L371.9,156.0L371.6,153.0L371.6,149.9L371.8,146.8L372.1,143.6L372.2,142.8L370.8,142.2L370.2,142.8L366.6,148.9L364.3,150.5L359.5,150.0L353.9,151.5L350.8,155.6L337.3,152.4L337.6,160.3L336.1,162.5L326.2,163.5L325.5,162.2L315.9,158.9L312.2,161.9L307.5,162.0L305.6,164.2L301.7,168.9L302.6,172.5Z", "x": 334.3, "y": 193.2}, "he_10s": {"d": "M218.0,160.3L217.9,161.3L215.8,162.7L218.1,168.9L217.0,171.4L214.6,173.2L217.5,176.8L221.3,176.5L223.5,183.5L228.5,182.2L229.9,183.1L231.4,188.4L240.7,190.7L240.9,192.1L236.5,199.1L238.8,206.5L252.1,197.8L253.7,197.7L256.8,207.7L263.7,210.0L271.8,201.9L274.3,201.4L278.2,197.3L287.9,199.1L294.3,185.1L295.3,185.0L302.6,172.5L301.7,168.9L299.8,168.4L299.1,168.0L292.1,159.5L290.5,154.8L286.3,154.1L285.4,153.9L287.7,141.2L281.5,141.9L280.4,135.6L276.0,133.7L274.3,128.9L271.2,126.6L260.3,128.6L260.3,129.0L250.3,139.8L245.6,137.0L245.1,137.2L242.1,139.6L242.1,139.6L240.9,145.7L239.6,146.6L232.1,139.9L231.5,142.8L221.0,147.1L220.3,146.7L215.0,150.4Z", "x": 260.3, "y": 168.7}, "he_rock": {"d": "M185.1,93.8L186.3,105.4L185.6,107.0L195.2,108.7L197.1,108.3L195.8,117.1L200.4,117.8L201.8,118.2L208.1,117.7L210.9,127.4L211.0,129.2L210.9,129.4L209.1,131.7L208.8,134.7L220.2,146.4L220.3,146.7L221.0,147.1L231.5,142.8L232.1,139.9L239.6,146.6L240.9,145.7L242.1,139.6L242.1,139.6L245.1,137.2L245.6,137.0L250.3,139.8L260.3,129.0L260.3,128.6L271.2,126.6L274.7,117.2L274.7,111.4L275.1,111.1L279.7,101.3L285.1,100.1L285.5,99.6L288.8,98.5L291.4,91.8L291.2,91.1L293.6,86.4L292.6,86.2L290.0,85.5L287.4,84.7L284.9,83.8L282.3,82.8L279.8,81.7L277.2,80.7L274.6,79.8L271.9,79.2L269.1,78.7L266.4,78.5L263.6,78.4L260.8,78.3L258.0,78.1L255.2,77.8L252.4,77.2L249.4,76.4L246.4,75.4L243.3,74.3L240.2,73.2L236.9,72.3L233.7,71.7L230.4,71.5L227.3,71.7L224.2,72.2L221.2,73.0L218.2,74.0L215.3,75.0L212.4,76.1L209.4,77.1L206.5,78.1L203.5,79.1L200.5,80.3L197.6,81.5L194.8,82.9L192.1,84.5L189.5,86.3L187.0,88.1L184.4,89.9L182.9,90.9Z", "x": 238.0, "y": 106.1}, "he_med": {"d": "M264.1,230.5L264.1,231.4L263.4,232.5L253.6,234.4L252.5,235.4L249.4,241.3L246.8,243.0L245.4,245.6L250.0,250.7L247.1,255.9L246.6,257.7L249.1,261.2L243.4,263.9L246.0,264.6L248.9,265.4L251.9,266.3L254.9,267.1L258.0,267.7L261.1,268.0L264.2,267.9L267.3,267.5L270.3,266.8L273.3,265.8L276.2,264.8L279.1,263.7L282.0,262.9L284.9,262.3L288.0,261.9L291.1,261.7L294.3,261.6L297.6,261.5L300.9,261.3L304.2,261.0L307.4,260.4L310.6,259.7L313.7,258.8L316.8,257.8L320.0,256.7L323.1,255.6L326.3,254.5L329.6,253.4L332.1,252.4L335.8,243.4L337.0,241.7L336.7,238.3L331.8,235.2L323.9,237.1L321.1,235.8L323.0,228.3L321.8,225.6L321.7,224.5L319.3,220.6L310.7,215.9L310.3,211.6L308.4,210.4L303.9,209.3L297.0,204.8L296.0,204.0L299.3,199.6L301.1,194.7L296.9,186.0L295.3,185.0L294.3,185.1L287.9,199.1L278.2,197.3L274.3,201.4L271.8,201.9L263.7,210.0L256.8,207.7L253.4,210.6L250.6,219.0L252.1,220.4L262.3,226.3Z", "x": 291.0, "y": 234.5}}, "top": 71.5, "bottom": 268.0, "cx": 258}, "rock": {"coast": "M198.9,378.0L198.9,375.7L198.9,373.3L198.8,371.0L198.5,368.7L198.0,366.4L197.4,364.1L196.6,361.9L195.7,359.7L195.0,357.5L194.3,355.2L194.0,352.9L193.9,350.5L194.0,347.9L194.4,345.2L194.9,342.3L195.3,339.4L195.5,336.5L195.4,333.6L195.1,330.8L194.4,328.1L193.4,325.5L192.2,323.0L191.0,320.6L189.7,318.1L188.3,315.6L187.0,313.0L185.7,310.3L184.3,307.7L182.7,305.1L181.0,302.6L179.1,300.3L176.9,298.2L174.6,296.2L172.1,294.4L169.6,292.7L167.0,291.1L164.4,289.3L161.9,287.5L159.3,285.7L156.7,283.9L154.0,282.2L151.1,280.8L148.1,279.6L145.0,278.9L141.7,278.7L138.3,278.9L134.9,279.5L131.5,280.4L128.2,281.4L124.9,282.5L121.8,283.5L118.7,284.4L115.8,285.3L112.9,286.1L110.0,286.9L107.2,287.7L104.4,288.7L101.8,289.7L99.1,290.8L96.5,291.8L94.0,292.8L91.4,293.6L88.8,294.2L86.2,294.5L83.4,294.7L80.6,294.7L77.7,294.8L74.9,295.0L72.0,295.4L69.3,296.1L66.8,297.1L64.4,298.4L62.1,299.9L59.9,301.6L57.8,303.3L55.7,304.9L53.5,306.5L51.3,308.0L49.0,309.4L46.7,310.8L44.4,312.2L42.2,313.8L40.1,315.5L38.2,317.4L36.5,319.4L34.9,321.5L33.4,323.6L31.9,325.8L30.3,327.9L28.7,330.0L27.1,332.0L25.5,334.1L24.0,336.3L22.8,338.5L21.8,340.9L21.2,343.5L21.0,346.1L21.1,348.8L21.5,351.5L22.0,354.2L22.4,356.8L22.7,359.3L22.7,361.7L22.5,364.1L22.1,366.4L21.4,368.7L20.8,370.9L20.1,373.3L19.6,375.6L19.1,378.0L18.8,380.4L18.6,382.8L18.4,385.2L18.1,387.7L17.7,390.2L17.3,392.8L16.8,395.4L16.4,398.0L16.2,400.7L16.3,403.3L16.7,405.9L17.5,408.4L18.8,410.7L20.3,412.9L22.1,414.9L24.0,416.9L25.9,418.8L27.6,420.8L29.2,422.8L30.6,425.0L31.9,427.1L33.1,429.4L34.5,431.6L35.9,433.7L37.5,435.8L39.3,437.7L41.2,439.5L43.2,441.2L45.2,442.9L47.3,444.6L49.3,446.3L51.2,448.2L53.1,450.1L55.0,452.0L57.0,453.8L59.2,455.6L61.4,457.1L63.9,458.5L66.4,459.6L69.0,460.6L71.6,461.5L74.3,462.5L76.8,463.6L79.3,465.0L81.7,466.6L84.2,468.4L86.6,470.5L89.2,472.6L91.8,474.7L94.6,476.6L97.5,478.3L100.5,479.7L103.6,480.7L106.8,481.5L110.0,482.1L113.2,482.5L116.5,482.8L119.8,483.0L123.1,483.1L126.4,482.9L129.7,482.5L132.8,481.7L135.9,480.5L138.8,478.9L141.6,476.9L144.1,474.6L146.5,472.2L148.8,469.8L151.1,467.4L153.3,465.2L155.5,463.2L157.8,461.3L160.1,459.6L162.3,457.8L164.5,456.0L166.5,454.0L168.4,451.9L170.0,449.6L171.4,447.1L172.7,444.5L173.8,442.0L174.9,439.5L176.1,437.1L177.2,434.8L178.4,432.5L179.6,430.4L180.8,428.2L181.8,426.0L182.7,423.7L183.4,421.4L184.0,419.0L184.5,416.7L184.9,414.4L185.5,412.2L186.4,410.1L187.4,408.1L188.8,406.2L190.4,404.4L192.1,402.6L193.9,400.7L195.5,398.7L196.9,396.6L197.9,394.4L198.6,392.1L199.0,389.8L199.2,387.4L199.1,385.0L199.1,382.7L199.0,380.3Z", "terr": {"r_classic": {"d": "M106.5,290.7L108.3,291.8L104.9,297.5L105.3,299.9L103.3,304.1L104.8,306.0L105.4,307.6L108.7,308.7L113.6,312.4L117.1,313.5L117.1,321.5L110.8,323.3L106.7,329.2L112.5,334.1L112.8,335.7L112.0,341.3L112.0,341.3L112.4,344.1L120.2,347.2L120.8,351.3L125.1,353.6L127.4,357.6L132.3,356.9L133.0,356.4L139.5,356.3L144.6,351.9L149.4,354.5L152.6,355.6L154.4,357.9L156.9,357.9L163.5,350.7L167.1,352.1L170.5,352.6L171.7,353.6L173.8,353.6L174.0,353.5L178.5,354.3L178.7,354.3L184.8,355.3L186.2,354.1L185.9,343.4L192.9,347.5L194.2,347.1L194.4,345.2L194.9,342.3L195.3,339.4L195.5,336.5L195.4,333.6L195.1,330.8L194.4,328.1L193.4,325.5L192.2,323.0L191.0,320.6L189.7,318.1L188.3,315.6L187.0,313.0L185.7,310.3L184.3,307.7L182.7,305.1L181.0,302.6L179.1,300.3L176.9,298.2L174.6,296.2L172.1,294.4L169.6,292.7L167.0,291.1L164.4,289.3L161.9,287.5L159.3,285.7L156.7,283.9L154.0,282.2L151.1,280.8L148.1,279.6L145.0,278.9L141.7,278.7L138.3,278.9L134.9,279.5L131.5,280.4L128.2,281.4L124.9,282.5L121.8,283.5L118.7,284.4L115.8,285.3L112.9,286.1L110.0,286.9L107.2,287.7L105.6,288.3Z", "x": 150.7, "y": 319.6}, "r_80s": {"d": "M116.1,370.7L114.5,370.7L107.7,369.0L105.3,371.0L101.9,372.5L97.7,378.3L107.0,382.4L107.0,387.0L107.4,390.0L107.9,390.3L111.7,395.7L112.2,396.9L110.1,402.9L111.1,404.2L114.6,405.5L120.1,414.6L120.8,416.4L128.3,414.6L130.6,411.8L136.1,410.8L140.6,412.1L140.6,412.2L140.9,416.6L141.7,419.1L143.7,422.5L146.5,423.1L151.0,420.3L157.1,421.8L158.9,427.8L158.9,429.3L163.5,431.9L165.4,431.0L169.3,430.5L175.6,438.1L176.1,437.1L177.2,434.8L178.4,432.5L179.6,430.4L180.8,428.2L181.8,426.0L182.7,423.7L183.4,421.4L184.0,419.0L184.5,416.7L184.9,414.4L185.5,412.2L186.4,410.1L187.4,408.1L188.8,406.2L190.4,404.4L192.1,402.6L193.9,400.7L195.5,398.7L196.9,396.6L197.9,394.4L198.6,392.1L199.0,389.8L199.2,387.4L199.1,385.0L199.1,382.7L199.0,380.3L198.9,378.0L198.9,375.7L198.9,373.3L198.8,371.0L198.5,368.7L198.0,366.4L197.4,364.1L196.6,361.9L195.7,359.7L195.0,357.5L194.3,355.2L194.0,352.9L193.9,350.5L194.0,347.9L194.2,347.1L192.9,347.5L185.9,343.4L186.2,354.1L184.8,355.3L178.7,354.3L178.5,354.3L174.0,353.5L173.8,353.6L171.7,353.6L170.5,352.6L167.1,352.1L163.5,350.7L156.9,357.9L154.4,357.9L152.6,355.6L149.4,354.5L144.6,351.9L139.5,356.3L133.0,356.4L132.3,356.9L127.4,357.6L125.1,353.6L120.8,351.3L115.9,354.8L115.6,358.1L112.5,359.6Z", "x": 162.1, "y": 389.0}, "r_metal": {"d": "M80.3,451.3L76.8,455.7L72.2,455.7L68.0,460.2L69.0,460.6L71.6,461.5L74.3,462.5L76.8,463.6L79.3,465.0L81.7,466.6L84.2,468.4L86.6,470.5L89.2,472.6L91.8,474.7L94.6,476.6L97.5,478.3L100.5,479.7L103.6,480.7L106.8,481.5L110.0,482.1L113.2,482.5L116.5,482.8L119.8,483.0L123.1,483.1L126.4,482.9L129.7,482.5L132.8,481.7L135.9,480.5L138.8,478.9L141.6,476.9L144.1,474.6L146.5,472.2L148.8,469.8L151.1,467.4L153.3,465.2L155.5,463.2L157.8,461.3L160.1,459.6L162.3,457.8L164.5,456.0L166.5,454.0L168.4,451.9L170.0,449.6L171.4,447.1L172.7,444.5L173.8,442.0L174.9,439.5L175.6,438.1L169.3,430.5L165.4,431.0L163.5,431.9L158.9,429.3L158.9,427.8L157.1,421.8L151.0,420.3L146.5,423.1L143.7,422.5L141.7,419.1L140.9,416.6L140.6,412.2L140.6,412.1L136.1,410.8L130.6,411.8L128.3,414.6L120.8,416.4L120.1,414.6L114.6,405.5L111.1,404.2L109.1,408.7L101.9,416.1L99.4,416.4L98.7,418.2L95.0,422.0L95.4,429.2L90.4,433.0L87.3,434.4L86.2,436.7L82.5,437.6L77.1,443.4L76.9,444.2Z", "x": 121.6, "y": 449.7}, "r_90s": {"d": "M31.7,357.9L32.4,358.9L31.6,363.7L35.5,369.5L36.2,370.5L40.0,371.8L44.9,369.4L45.7,369.7L49.3,368.9L51.3,366.3L54.5,366.6L59.4,363.3L62.4,367.9L61.7,373.5L61.9,373.8L62.6,374.2L70.7,374.3L73.6,373.0L77.6,374.2L79.0,373.9L80.6,372.5L87.3,371.7L89.2,371.8L95.6,379.1L97.7,378.3L101.9,372.5L105.3,371.0L107.7,369.0L114.5,370.7L116.1,370.7L112.5,359.6L115.6,358.1L115.9,354.8L120.8,351.3L120.2,347.2L112.4,344.1L112.0,341.3L112.0,341.3L112.8,335.7L112.5,334.1L106.7,329.2L110.8,323.3L117.1,321.5L117.1,313.5L113.6,312.4L108.7,308.7L105.4,307.6L104.8,306.0L103.3,304.1L105.3,299.9L104.9,297.5L108.3,291.8L106.5,290.7L105.6,288.3L104.4,288.7L101.8,289.7L99.1,290.8L96.5,291.8L94.0,292.8L91.4,293.6L88.8,294.2L86.2,294.5L83.4,294.7L80.6,294.7L77.7,294.8L74.9,295.0L72.0,295.4L69.3,296.1L66.8,297.1L64.4,298.4L62.1,299.9L59.9,301.6L57.8,303.3L55.7,304.9L53.5,306.5L51.3,308.0L49.0,309.4L46.7,310.8L44.4,312.2L42.2,313.8L40.1,315.5L38.2,317.4L36.5,319.4L34.9,321.5L33.4,323.6L31.9,325.8L30.3,327.9L28.7,330.0L27.1,332.0L25.5,334.1L24.0,336.3L22.8,338.5L21.8,340.9L21.2,343.5L21.0,346.1L21.1,348.8L21.5,351.5L22.0,354.2L22.4,356.8L22.7,359.3Z", "x": 73.7, "y": 333.3}, "r_00s": {"d": "M72.2,455.7L76.8,455.7L80.3,451.3L76.9,444.2L77.1,443.4L82.5,437.6L86.2,436.7L87.3,434.4L90.4,433.0L95.4,429.2L95.0,422.0L98.7,418.2L99.4,416.4L101.9,416.1L109.1,408.7L111.1,404.2L110.1,402.9L112.2,396.9L111.7,395.7L107.9,390.3L107.4,390.0L107.0,387.0L107.0,382.4L97.7,378.3L95.6,379.1L89.2,371.8L87.3,371.7L80.6,372.5L79.0,373.9L77.6,374.2L73.6,373.0L70.7,374.3L62.6,374.2L61.9,373.8L61.7,373.5L62.4,367.9L59.4,363.3L54.5,366.6L51.3,366.3L49.3,368.9L45.7,369.7L44.9,369.4L40.0,371.8L36.2,370.5L35.5,369.5L31.6,363.7L32.4,358.9L31.7,357.9L22.7,359.3L22.7,359.3L22.7,361.7L22.5,364.1L22.1,366.4L21.4,368.7L20.8,370.9L20.1,373.3L19.6,375.6L19.1,378.0L18.8,380.4L18.6,382.8L18.4,385.2L18.1,387.7L17.7,390.2L17.3,392.8L16.8,395.4L16.4,398.0L16.2,400.7L16.3,403.3L16.7,405.9L17.5,408.4L18.8,410.7L20.3,412.9L22.1,414.9L24.0,416.9L25.9,418.8L27.6,420.8L29.2,422.8L30.6,425.0L31.9,427.1L33.1,429.4L34.5,431.6L35.9,433.7L37.5,435.8L39.3,437.7L41.2,439.5L43.2,441.2L45.2,442.9L47.3,444.6L49.3,446.3L51.2,448.2L53.1,450.1L55.0,452.0L57.0,453.8L59.2,455.6L61.4,457.1L63.9,458.5L66.4,459.6L68.0,460.2Z", "x": 62.0, "y": 409.2}}, "top": 278.7, "bottom": 483.1, "cx": 110}, "rap": {"coast": "M367.2,462.0L367.4,460.3L367.6,458.6L367.7,456.8L367.7,455.1L367.5,453.3L367.0,451.6L366.3,450.0L365.4,448.4L364.3,446.9L363.2,445.5L362.1,444.0L361.0,442.6L360.1,441.2L359.3,439.7L358.6,438.2L357.9,436.7L357.2,435.2L356.4,433.8L355.4,432.4L354.4,431.0L353.3,429.7L352.2,428.5L351.0,427.2L349.9,425.9L348.9,424.6L347.9,423.2L347.0,421.8L346.1,420.3L345.0,418.9L343.9,417.6L342.5,416.4L341.1,415.4L339.5,414.6L337.8,413.8L336.1,413.2L334.4,412.6L332.8,411.9L331.2,411.0L329.8,410.0L328.4,408.7L327.1,407.3L325.8,405.9L324.4,404.3L322.9,402.8L321.4,401.3L319.7,399.9L318.0,398.6L316.2,397.3L314.4,396.0L312.5,394.7L310.6,393.4L308.5,392.0L306.4,390.7L304.3,389.4L302.0,388.4L299.7,387.6L297.3,387.1L295.0,387.0L292.7,387.2L290.4,387.6L288.1,388.3L285.9,389.1L283.8,389.8L281.6,390.6L279.4,391.3L277.3,392.0L275.1,392.6L272.9,393.3L270.8,394.2L268.8,395.2L266.9,396.3L265.1,397.7L263.5,399.2L261.9,400.8L260.4,402.5L259.0,404.1L257.6,405.8L256.2,407.4L254.8,408.9L253.5,410.5L252.3,412.2L251.3,414.0L250.4,415.8L249.7,417.8L249.1,419.8L248.7,421.9L248.3,423.9L247.9,425.8L247.3,427.6L246.6,429.2L245.7,430.8L244.6,432.2L243.4,433.5L242.1,434.9L240.8,436.3L239.6,437.8L238.6,439.3L237.7,440.9L237.0,442.6L236.4,444.3L235.9,446.0L235.4,447.7L234.9,449.5L234.4,451.2L233.9,453.0L233.6,454.8L233.4,456.6L233.5,458.4L233.7,460.2L234.3,462.0L235.0,463.8L235.9,465.5L236.8,467.1L237.7,468.8L238.4,470.4L239.0,472.0L239.3,473.7L239.5,475.4L239.6,477.1L239.8,478.8L240.0,480.5L240.3,482.2L240.9,483.9L241.6,485.5L242.4,487.0L243.3,488.5L244.3,490.0L245.2,491.5L246.0,493.1L246.8,494.6L247.6,496.2L248.4,497.8L249.3,499.4L250.3,500.9L251.4,502.3L252.7,503.7L254.0,504.9L255.4,506.1L256.8,507.4L258.1,508.6L259.3,510.0L260.5,511.6L261.6,513.2L262.6,515.0L263.8,516.7L265.0,518.4L266.4,520.0L268.0,521.4L269.7,522.5L271.5,523.4L273.5,524.0L275.6,524.5L277.6,524.8L279.7,525.1L281.8,525.3L283.8,525.5L285.9,525.7L287.9,525.9L290.0,525.9L292.0,525.8L294.1,525.5L296.1,525.1L298.1,524.6L300.1,524.1L302.0,523.7L303.9,523.3L305.8,523.2L307.7,523.3L309.7,523.5L311.7,523.9L313.7,524.3L315.8,524.7L317.9,525.0L320.0,525.0L322.1,524.9L324.1,524.6L326.1,524.2L328.1,523.7L330.1,523.1L332.1,522.6L334.1,522.1L336.2,521.6L338.3,521.2L340.5,520.8L342.7,520.2L344.8,519.5L346.8,518.7L348.7,517.8L350.6,516.7L352.4,515.5L354.2,514.3L356.0,513.1L357.9,512.0L359.8,510.8L361.7,509.6L363.7,508.4L365.5,507.0L367.1,505.5L368.5,503.9L369.6,502.0L370.4,500.0L370.9,497.8L371.0,495.5L371.0,493.2L370.9,491.0L370.7,488.7L370.6,486.6L370.5,484.5L370.4,482.4L370.3,480.4L370.2,478.5L369.9,476.5L369.6,474.6L369.1,472.7L368.6,470.8L368.1,469.0L367.7,467.2L367.4,465.4L367.2,463.7Z", "terr": {"rap_old": {"d": "M251.5,497.3L251.8,496.8L253.9,491.3L259.4,489.6L261.3,489.5L261.9,489.7L264.4,489.1L270.4,480.8L276.3,482.2L276.9,481.5L278.7,476.1L285.0,477.4L287.2,474.6L287.3,474.6L294.0,469.6L296.5,470.3L298.1,469.1L296.4,461.2L298.4,460.9L303.0,457.9L303.9,453.4L308.7,454.6L312.1,452.0L314.0,451.5L316.3,452.0L319.1,449.6L316.9,443.1L325.6,442.8L326.5,441.9L326.6,441.3L326.5,440.6L326.8,437.6L328.0,435.8L328.4,434.9L331.5,431.8L333.4,432.9L337.7,436.2L340.9,435.3L342.2,429.9L342.5,429.7L342.7,428.7L342.7,425.5L347.7,423.5L348.2,423.5L347.9,423.2L347.0,421.8L346.1,420.3L345.0,418.9L343.9,417.6L342.5,416.4L341.1,415.4L339.5,414.6L337.8,413.8L336.1,413.2L334.4,412.6L332.8,411.9L331.2,411.0L329.8,410.0L328.4,408.7L327.1,407.3L325.8,405.9L324.4,404.3L322.9,402.8L321.4,401.3L319.7,399.9L318.0,398.6L316.2,397.3L314.4,396.0L312.5,394.7L310.6,393.4L308.5,392.0L306.4,390.7L304.3,389.4L302.0,388.4L299.7,387.6L297.3,387.1L295.0,387.0L292.7,387.2L290.4,387.6L288.1,388.3L285.9,389.1L283.8,389.8L281.6,390.6L279.4,391.3L277.3,392.0L275.1,392.6L272.9,393.3L270.8,394.2L268.8,395.2L266.9,396.3L265.1,397.7L263.5,399.2L261.9,400.8L260.4,402.5L259.0,404.1L257.6,405.8L256.2,407.4L254.8,408.9L253.5,410.5L252.3,412.2L251.3,414.0L250.4,415.8L249.7,417.8L249.1,419.8L248.7,421.9L248.3,423.9L247.9,425.8L247.3,427.6L246.6,429.2L245.7,430.8L244.6,432.2L243.4,433.5L242.1,434.9L240.8,436.3L239.6,437.8L238.6,439.3L237.7,440.9L237.0,442.6L236.4,444.3L235.9,446.0L235.4,447.7L234.9,449.5L234.4,451.2L233.9,453.0L233.6,454.8L233.4,456.6L233.5,458.4L233.7,460.2L234.3,462.0L235.0,463.8L235.9,465.5L236.8,467.1L237.7,468.8L238.4,470.4L239.0,472.0L239.3,473.7L239.5,475.4L239.6,477.1L239.8,478.8L240.0,480.5L240.3,482.2L240.9,483.9L241.6,485.5L242.4,487.0L243.3,488.5L244.3,490.0L245.2,491.5L246.0,493.1L246.8,494.6L247.6,496.2L248.4,497.8L249.3,499.4L250.3,500.9L250.7,501.4Z", "x": 286.1, "y": 424.7}, "rap_new": {"d": "M251.5,497.3L250.7,501.4L251.4,502.3L252.7,503.7L254.0,504.9L255.4,506.1L256.8,507.4L258.1,508.6L259.3,510.0L260.5,511.6L261.6,513.2L262.6,515.0L263.8,516.7L265.0,518.4L266.4,520.0L268.0,521.4L269.7,522.5L271.5,523.4L273.5,524.0L275.6,524.5L277.6,524.8L279.7,525.1L281.8,525.3L283.8,525.5L285.9,525.7L287.9,525.9L290.0,525.9L292.0,525.8L294.1,525.5L296.1,525.1L298.1,524.6L300.1,524.1L302.0,523.7L303.9,523.3L305.8,523.2L307.7,523.3L309.7,523.5L311.7,523.9L313.7,524.3L315.8,524.7L317.9,525.0L320.0,525.0L322.1,524.9L324.1,524.6L326.1,524.2L328.1,523.7L330.1,523.1L332.1,522.6L334.1,522.1L336.2,521.6L338.3,521.2L340.5,520.8L342.7,520.2L344.8,519.5L346.8,518.7L348.7,517.8L350.6,516.7L352.4,515.5L354.2,514.3L356.0,513.1L357.9,512.0L359.8,510.8L361.7,509.6L363.7,508.4L365.5,507.0L367.1,505.5L368.5,503.9L369.6,502.0L370.4,500.0L370.9,497.8L371.0,495.5L371.0,493.2L370.9,491.0L370.7,488.7L370.6,486.6L370.5,484.5L370.4,482.4L370.3,480.4L370.2,478.5L369.9,476.5L369.6,474.6L369.1,472.7L368.6,470.8L368.1,469.0L367.7,467.2L367.4,465.4L367.2,463.7L367.2,462.0L367.4,460.3L367.6,458.6L367.7,456.8L367.7,455.1L367.5,453.3L367.0,451.6L366.3,450.0L365.4,448.4L364.3,446.9L363.2,445.5L362.1,444.0L361.0,442.6L360.1,441.2L359.3,439.7L358.6,438.2L357.9,436.7L357.2,435.2L356.4,433.8L355.4,432.4L354.4,431.0L353.3,429.7L352.2,428.5L351.0,427.2L349.9,425.9L348.9,424.6L348.2,423.5L347.7,423.5L342.7,425.5L342.7,428.7L342.5,429.7L342.2,429.9L340.9,435.3L337.7,436.2L333.4,432.9L331.5,431.8L328.4,434.9L328.0,435.8L326.8,437.6L326.5,440.6L326.6,441.3L326.5,441.9L325.6,442.8L316.9,443.1L319.1,449.6L316.3,452.0L314.0,451.5L312.1,452.0L308.7,454.6L303.9,453.4L303.0,457.9L298.4,460.9L296.4,461.2L298.1,469.1L296.5,470.3L294.0,469.6L287.3,474.6L287.2,474.6L285.0,477.4L278.7,476.1L276.9,481.5L276.3,482.2L270.4,480.8L264.4,489.1L261.9,489.7L261.3,489.5L259.4,489.6L253.9,491.3L251.8,496.8Z", "x": 333.0, "y": 484.6}}, "top": 387.0, "bottom": 525.9, "cx": 302}, "pls": {"coast": "M100.6,557.0L100.4,556.2L100.3,555.4L100.1,554.6L99.9,553.8L99.7,553.1L99.4,552.3L99.2,551.6L98.9,550.8L98.6,550.1L98.4,549.3L98.2,548.6L98.1,547.8L98.1,546.9L98.0,546.1L97.9,545.3L97.8,544.4L97.6,543.6L97.2,542.9L96.8,542.1L96.4,541.4L95.9,540.7L95.4,540.0L95.0,539.3L94.6,538.5L94.3,537.7L94.0,536.8L93.7,535.8L93.4,534.8L93.1,533.9L92.7,532.9L92.2,532.0L91.6,531.2L91.0,530.4L90.3,529.7L89.6,529.0L88.8,528.3L88.0,527.6L87.2,527.0L86.4,526.4L85.5,525.8L84.6,525.3L83.6,524.9L82.6,524.6L81.5,524.5L80.4,524.5L79.3,524.5L78.2,524.6L77.1,524.7L76.1,524.8L75.0,524.8L74.0,524.7L73.0,524.6L72.0,524.4L71.0,524.2L70.0,524.1L69.0,524.0L67.9,524.0L66.9,524.0L65.9,524.2L64.9,524.3L63.9,524.6L62.9,524.8L61.9,525.0L60.9,525.2L59.9,525.5L59.0,525.7L58.0,526.1L57.1,526.5L56.2,527.0L55.4,527.7L54.7,528.4L54.0,529.2L53.4,530.0L52.8,530.7L52.2,531.5L51.5,532.1L50.9,532.8L50.2,533.4L49.5,533.9L48.8,534.5L48.2,535.2L47.7,535.9L47.2,536.6L46.9,537.5L46.6,538.3L46.4,539.2L46.2,540.1L46.0,541.0L45.9,541.8L45.7,542.6L45.5,543.4L45.3,544.2L45.2,545.0L45.1,545.7L45.0,546.5L45.0,547.3L45.0,548.1L45.0,548.8L45.0,549.5L44.8,550.2L44.6,550.9L44.2,551.5L43.7,552.1L43.0,552.7L42.3,553.3L41.6,554.0L40.9,554.7L40.3,555.4L39.8,556.2L39.3,557.0L39.0,557.8L38.7,558.6L38.4,559.5L38.2,560.4L37.9,561.2L37.7,562.1L37.5,563.1L37.3,564.0L37.2,564.9L37.2,565.9L37.3,566.8L37.5,567.7L37.7,568.6L38.1,569.4L38.4,570.3L38.8,571.1L39.1,572.0L39.4,572.9L39.7,573.8L39.9,574.8L40.2,575.7L40.6,576.6L41.1,577.5L41.7,578.3L42.4,579.0L43.2,579.6L44.1,580.2L45.0,580.7L45.9,581.1L46.9,581.6L47.7,582.0L48.6,582.5L49.5,583.0L50.3,583.5L51.2,583.9L52.1,584.4L53.0,584.8L53.9,585.1L54.8,585.4L55.7,585.7L56.7,586.1L57.6,586.4L58.4,586.8L59.3,587.3L60.2,587.8L61.0,588.4L61.9,588.9L62.9,589.4L63.8,589.7L64.9,589.9L65.9,590.0L66.9,589.9L68.0,589.7L69.0,589.5L70.0,589.2L71.0,588.9L72.0,588.6L72.9,588.3L73.9,588.0L74.8,587.7L75.7,587.4L76.6,587.1L77.5,586.6L78.3,586.2L79.1,585.6L79.9,585.1L80.7,584.6L81.5,584.2L82.3,583.8L83.1,583.4L83.9,583.1L84.8,582.8L85.7,582.5L86.5,582.2L87.3,581.7L88.0,581.2L88.7,580.6L89.2,580.0L89.8,579.3L90.3,578.6L90.9,577.9L91.4,577.3L92.1,576.7L92.7,576.2L93.4,575.7L94.2,575.2L94.9,574.7L95.7,574.2L96.4,573.6L97.0,573.0L97.6,572.3L98.2,571.6L98.8,571.0L99.3,570.3L99.9,569.6L100.5,568.9L101.2,568.2L101.7,567.4L102.2,566.6L102.6,565.8L102.8,564.9L102.9,564.0L102.8,563.1L102.5,562.2L102.2,561.3L101.8,560.4L101.5,559.5L101.1,558.6L100.8,557.8Z", "terr": {"pls": {"d": "M100.6,557.0L100.4,556.2L100.3,555.4L100.1,554.6L99.9,553.8L99.7,553.1L99.4,552.3L99.2,551.6L98.9,550.8L98.6,550.1L98.4,549.3L98.2,548.6L98.1,547.8L98.1,546.9L98.0,546.1L97.9,545.3L97.8,544.4L97.6,543.6L97.2,542.9L96.8,542.1L96.4,541.4L95.9,540.7L95.4,540.0L95.0,539.3L94.6,538.5L94.3,537.7L94.0,536.8L93.7,535.8L93.4,534.8L93.1,533.9L92.7,532.9L92.2,532.0L91.6,531.2L91.0,530.4L90.3,529.7L89.6,529.0L88.8,528.3L88.0,527.6L87.2,527.0L86.4,526.4L85.5,525.8L84.6,525.3L83.6,524.9L82.6,524.6L81.5,524.5L80.4,524.5L79.3,524.5L78.2,524.6L77.1,524.7L76.1,524.8L75.0,524.8L74.0,524.7L73.0,524.6L72.0,524.4L71.0,524.2L70.0,524.1L69.0,524.0L67.9,524.0L66.9,524.0L65.9,524.2L64.9,524.3L63.9,524.6L62.9,524.8L61.9,525.0L60.9,525.2L59.9,525.5L59.0,525.7L58.0,526.1L57.1,526.5L56.2,527.0L55.4,527.7L54.7,528.4L54.0,529.2L53.4,530.0L52.8,530.7L52.2,531.5L51.5,532.1L50.9,532.8L50.2,533.4L49.5,533.9L48.8,534.5L48.2,535.2L47.7,535.9L47.2,536.6L46.9,537.5L46.6,538.3L46.4,539.2L46.2,540.1L46.0,541.0L45.9,541.8L45.7,542.6L45.5,543.4L45.3,544.2L45.2,545.0L45.1,545.7L45.0,546.5L45.0,547.3L45.0,548.1L45.0,548.8L45.0,549.5L44.8,550.2L44.6,550.9L44.2,551.5L43.7,552.1L43.0,552.7L42.3,553.3L41.6,554.0L40.9,554.7L40.3,555.4L39.8,556.2L39.3,557.0L39.0,557.8L38.7,558.6L38.4,559.5L38.2,560.4L37.9,561.2L37.7,562.1L37.5,563.1L37.3,564.0L37.2,564.9L37.2,565.9L37.3,566.8L37.5,567.7L37.7,568.6L38.1,569.4L38.4,570.3L38.8,571.1L39.1,572.0L39.4,572.9L39.7,573.8L39.9,574.8L40.2,575.7L40.6,576.6L41.1,577.5L41.7,578.3L42.4,579.0L43.2,579.6L44.1,580.2L45.0,580.7L45.9,581.1L46.9,581.6L47.7,582.0L48.6,582.5L49.5,583.0L50.3,583.5L51.2,583.9L52.1,584.4L53.0,584.8L53.9,585.1L54.8,585.4L55.7,585.7L56.7,586.1L57.6,586.4L58.4,586.8L59.3,587.3L60.2,587.8L61.0,588.4L61.9,588.9L62.9,589.4L63.8,589.7L64.9,589.9L65.9,590.0L66.9,589.9L68.0,589.7L69.0,589.5L70.0,589.2L71.0,588.9L72.0,588.6L72.9,588.3L73.9,588.0L74.8,587.7L75.7,587.4L76.6,587.1L77.5,586.6L78.3,586.2L79.1,585.6L79.9,585.1L80.7,584.6L81.5,584.2L82.3,583.8L83.1,583.4L83.9,583.1L84.8,582.8L85.7,582.5L86.5,582.2L87.3,581.7L88.0,581.2L88.7,580.6L89.2,580.0L89.8,579.3L90.3,578.6L90.9,577.9L91.4,577.3L92.1,576.7L92.7,576.2L93.4,575.7L94.2,575.2L94.9,574.7L95.7,574.2L96.4,573.6L97.0,573.0L97.6,572.3L98.2,571.6L98.8,571.0L99.3,570.3L99.9,569.6L100.5,568.9L101.2,568.2L101.7,567.4L102.2,566.6L102.6,565.8L102.8,564.9L102.9,564.0L102.8,563.1L102.5,562.2L102.2,561.3L101.8,560.4L101.5,559.5L101.1,558.6L100.8,557.8Z", "x": 71.8, "y": 557.2}}, "top": 524.0, "bottom": 590.0, "cx": 70}, "islets": ["M386.1,330.0L385.8,329.0L385.0,328.0L383.8,327.4L382.9,326.8L382.4,326.1L381.8,325.5L381.0,325.1L380.3,324.5L379.8,323.9L379.1,323.4L378.6,322.6L378.0,321.6L377.1,320.9L376.1,320.8L375.0,320.7L373.9,320.6L372.8,320.7L371.7,320.5L370.2,320.2L368.9,320.2L367.8,320.9L366.8,321.6L365.8,322.4L365.3,323.5L364.9,324.6L364.6,325.8L365.0,327.0L366.0,328.2L366.7,329.2L367.1,330.0L367.3,330.7L367.3,331.5L367.0,332.4L367.0,333.3L367.5,334.0L367.8,334.8L368.1,335.7L368.6,336.5L369.3,337.2L370.0,338.0L370.9,338.4L372.0,338.4L373.0,338.7L373.9,339.5L375.0,340.0L376.2,340.2L377.4,340.4L378.5,340.0L379.4,339.1L380.2,338.3L381.2,337.8L381.9,337.1L382.5,336.2L383.2,335.5L383.8,334.6L384.1,333.7L384.7,332.9L385.7,332.1L386.2,331.1Z", "M51.2,170.0L52.1,168.8L52.6,167.5L53.2,166.1L53.8,164.4L53.5,162.8L52.3,161.8L51.0,160.9L49.8,160.0L48.4,159.4L47.2,158.6L46.0,157.5L44.6,156.9L43.0,157.0L41.5,157.2L40.0,157.3L38.6,157.8L37.3,158.5L36.1,158.9L35.0,159.8L34.4,161.1L33.7,162.0L32.6,162.5L31.5,162.9L30.2,163.5L28.7,164.0L27.8,165.0L27.7,166.3L27.6,167.6L27.4,168.8L27.5,170.0L28.0,171.2L28.2,172.3L28.8,173.4L29.7,174.2L30.0,175.3L29.8,176.8L29.9,178.4L30.5,179.8L31.2,181.1L32.4,182.1L34.0,182.4L35.5,182.7L36.9,183.4L38.4,183.6L40.0,183.4L41.5,183.3L43.0,182.8L44.2,182.0L45.5,181.3L46.9,180.9L47.9,180.0L48.4,178.6L48.6,177.1L48.6,175.7L48.2,174.4L48.2,173.4L49.1,172.7L49.9,171.9L50.4,171.0Z", "M208.8,560.0L208.3,559.2L208.1,558.4L208.0,557.6L207.5,556.9L206.9,556.3L206.4,555.7L205.7,555.3L205.1,554.8L204.8,554.0L204.5,552.9L203.8,552.2L202.9,551.9L201.9,551.6L201.0,551.7L200.0,552.0L199.1,552.1L198.2,552.0L197.3,552.4L196.5,552.8L195.6,553.1L194.7,553.3L193.7,553.6L192.5,553.8L191.1,554.1L190.4,554.9L190.2,556.0L190.0,557.0L190.1,558.1L190.4,559.1L190.6,560.0L190.7,560.9L191.3,561.7L192.2,562.3L192.7,563.0L193.1,563.7L193.7,564.2L194.2,564.8L194.7,565.4L195.6,565.6L196.6,565.5L197.2,565.7L197.8,566.2L198.4,566.7L199.1,567.5L200.0,568.4L201.0,568.9L202.1,569.0L203.3,569.3L204.6,569.4L205.7,569.0L206.6,568.4L207.4,567.6L207.7,566.4L207.6,565.1L207.9,564.2L208.4,563.4L208.6,562.6L208.8,561.7L209.0,560.9Z", "M128.0,20.0L128.0,19.2L127.9,18.5L127.6,17.7L126.9,17.2L126.3,16.6L126.0,16.0L125.6,15.4L125.0,14.9L124.3,14.5L123.5,14.3L122.6,14.6L121.8,15.0L121.1,15.0L120.6,15.1L120.0,15.3L119.5,15.2L118.9,15.1L118.3,15.1L117.6,15.0L116.6,14.6L115.6,14.4L114.7,14.6L113.9,15.0L113.3,15.5L113.0,16.3L112.8,17.1L112.4,17.7L112.0,18.4L112.1,19.2L112.1,20.0L112.3,20.7L112.6,21.4L113.0,22.1L113.2,22.8L113.6,23.4L114.4,23.7L115.3,23.9L116.0,24.1L116.6,24.3L117.2,24.5L117.5,25.1L118.0,25.7L118.6,26.0L119.3,26.1L120.0,26.4L120.7,26.4L121.4,26.3L122.2,26.2L122.9,25.9L123.3,25.2L123.6,24.6L124.2,24.2L124.7,23.9L125.3,23.6L126.2,23.3L127.0,22.9L127.3,22.2L127.6,21.5L127.9,20.8Z", "M391.4,575.0L391.0,574.4L390.3,574.0L389.8,573.6L389.7,573.1L389.7,572.5L389.6,571.9L389.6,571.2L389.5,570.4L389.1,569.8L388.7,569.1L388.3,568.2L387.7,567.5L386.8,567.3L385.9,567.2L385.0,567.4L384.2,568.0L383.5,568.4L382.7,568.5L381.9,568.7L381.3,569.1L380.7,569.6L380.1,570.0L379.8,570.7L379.5,571.3L379.0,571.8L378.7,572.4L378.8,573.1L378.9,573.8L378.9,574.4L379.0,575.0L378.9,575.6L378.5,576.3L378.3,577.0L378.6,577.6L379.0,578.2L379.4,578.7L380.0,579.1L380.7,579.4L381.1,579.9L381.7,580.2L382.5,580.3L383.1,580.4L383.6,580.9L384.3,581.3L385.0,581.8L385.9,582.5L386.8,582.7L387.6,582.4L388.4,582.0L389.1,581.6L389.8,581.0L390.3,580.4L390.8,579.8L391.1,579.1L391.1,578.2L391.1,577.5L391.3,576.9L391.5,576.3L391.4,575.6Z", "M221.7,300.0L221.5,299.4L221.2,298.8L221.0,298.2L221.0,297.5L220.8,296.9L220.6,296.3L220.6,295.4L220.6,294.3L220.2,293.4L219.6,292.7L218.8,292.1L217.9,291.9L216.9,291.9L215.9,291.7L215.0,291.3L214.0,291.3L213.0,291.5L212.1,291.8L211.3,292.3L210.7,293.1L210.1,293.8L209.5,294.4L209.3,295.3L209.5,296.3L209.5,297.1L209.6,297.8L209.6,298.4L209.2,298.9L208.3,299.4L207.8,300.0L207.6,300.7L207.4,301.5L207.3,302.3L207.5,303.1L207.7,303.9L207.9,304.7L208.6,305.3L209.5,305.6L210.2,306.0L210.9,306.6L211.6,307.0L212.3,307.6L213.1,308.3L214.0,308.4L215.0,308.0L215.9,307.8L216.8,307.6L217.5,307.2L218.3,306.8L219.1,306.5L219.7,306.0L220.1,305.2L220.8,304.8L221.6,304.4L222.2,303.8L222.7,303.1L223.0,302.4L222.7,301.5L222.1,300.7Z"]};
+for (const g of Object.values(LIB)) for (const [k, s] of Object.entries(g.subs))
+  s.list = s.songs.trim().split('\n').map(l => { const [a, t, y] = l.split('|'); return { a: a.trim(), t: t.trim(), y: +y, key: k + ':' + a.trim() + '|' + t.trim() }; });
+
+/* ============ עזרים ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('mg_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('mg_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9֐-׿]+/g, ' ').trim();
+const decadeOf = y => !y ? '' : y >= 2000 ? 'שנות ה־' + (y < 2010 ? '2000' : Math.floor(y / 10) * 10) : 'שנות ה־' + (Math.floor(y / 10) * 10 % 100);
+let toastT;
+function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = msg; t.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hide'), ms); }
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+/* ============ הגדרות שנשמרות ============ */
+const DEF = { players: ['אני', 'היא'], src: 'deezer', subs: ['he_6070', 'he_80s', 'he_90s', 'he_rock', 'r_classic', 'r_80s', 'r_90s'], pls: [],
+  cfg: { order: 'turns', end: 'points', limit: 30, steal: 1, pA: 2, pT: 2, pD: 1, pen: 2 } };
+const ST = Object.assign({}, DEF, LS.get('setup', {}));
+ST.cfg = Object.assign({}, DEF.cfg, ST.cfg);
+ST.subs = ST.subs.filter(k => Object.values(LIB).some(g => g.subs[k]));
+const save = () => LS.set('setup', ST);
+const overrides = LS.get('fix', {});
+
+/* ============ ספוטיפיי ============ */
+const REDIR = location.origin + location.pathname;
+const SCOPES = 'streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative';
+const SP = {
+  tok: LS.get('sptok', null), user: null, sdk: null, sdkDev: null, sdkTried: false,
+  get cid() { return (LS.get('cid', '') || '').trim(); },
+  async login() {
+    if (!this.cid) { $('spHelp').open = true; $('cid').focus(); toast('קודם מדביקים Client ID'); return; }
+    const v = Array.from(crypto.getRandomValues(new Uint8Array(48)), b => ('0' + b.toString(16)).slice(-2)).join('');
+    LS.set('spv', v);
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+    const ch = btoa(String.fromCharCode(...new Uint8Array(h))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    location.href = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({ response_type: 'code', client_id: this.cid, scope: SCOPES, code_challenge_method: 'S256', code_challenge: ch, redirect_uri: REDIR });
+  },
+  async tokenReq(body, cid) {
+    const r = await fetch('https://accounts.spotify.com/api/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(Object.assign({ client_id: cid || this.cid }, body)) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error_description || j.error || 'token');
+    this.tok = { at: j.access_token, rt: j.refresh_token || body.refresh_token || this.tok?.rt, exp: Date.now() + (j.expires_in - 60) * 1000 };
+    LS.set('sptok', this.tok);
+  },
+  async handleRedirect() {
+    const p = new URLSearchParams(location.search);
+    if (!p.get('code') && !p.get('error')) return;
+    history.replaceState(null, '', REDIR);
+    if (p.get('error')) { toast('ההתחברות בוטלה'); return; }
+    try { await this.tokenReq({ grant_type: 'authorization_code', code: p.get('code'), redirect_uri: REDIR, code_verifier: LS.get('spv', '') }); ST.src = 'spotify'; save(); toast('מחוברים לספוטיפיי'); }
+    catch (e) { toast('ההתחברות נכשלה: ' + e.message, 5000); }
+  },
+  // קוד חיבור: מעביר את ההתחברות מהדפדפן לאפליקציה שהותקנה (באייפון הן לא חולקות אחסון)
+  exportCode() { return btoa(JSON.stringify({ c: this.cid, r: this.tok?.rt })); },
+  async importCode(code) {
+    const o = JSON.parse(atob(code.trim()));
+    if (!o.c || !o.r) throw new Error('קוד לא תקין');
+    LS.set('cid', o.c);
+    await this.tokenReq({ grant_type: 'refresh_token', refresh_token: o.r }, o.c);
+  },
+  async token() {
+    if (!this.tok) throw new Error('nologin');
+    if (Date.now() > this.tok.exp) await this.tokenReq({ grant_type: 'refresh_token', refresh_token: this.tok.rt });
+    return this.tok.at;
+  },
+  async api(path, opt = {}, retry = true) {
+    const r = await fetch('https://api.spotify.com/v1' + path, Object.assign({}, opt, { headers: { Authorization: 'Bearer ' + await this.token(), 'Content-Type': 'application/json' } }));
+    if (r.status === 401 && retry) { this.tok.exp = 0; return this.api(path, opt, false); }
+    if (r.status === 204 || r.status === 202) return null;
+    const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+    if (!r.ok) { const e = new Error(j?.error?.message || ('HTTP ' + r.status)); e.status = r.status; e.reason = j?.error?.reason; throw e; }
+    return j;
+  },
+  logout() { this.tok = null; this.user = null; LS.set('sptok', null); },
+  async me() { if (!this.user) this.user = await this.api('/me'); return this.user; },
+  async find(s) {
+    const cache = LS.get('spc', {});
+    if (cache[s.key]) return cache[s.key];
+    const first = s.a.split(/ & | and | feat\.? | ו(?=[א-ת])/)[0];
+    for (const q of [`track:"${s.t}" artist:"${first}"`, `${s.t} ${first}`]) {
+      const j = await this.api('/search?' + new URLSearchParams({ q, type: 'track', limit: '10', market: 'from_token' }));
+      const items = j?.tracks?.items || [];
+      const fa = norm(first), ft = norm(s.t);
+      const art = i => i.artists.some(x => norm(x.name).includes(fa) || fa.includes(norm(x.name)));
+      const hit = items.find(i => art(i) && norm(i.name).startsWith(ft.slice(0, 6))) || items.find(art);
+      if (hit) { const v = { uri: hit.uri, img: (hit.album.images[1] || hit.album.images[0] || {}).url }; cache[s.key] = v; LS.set('spc', cache); return v; }
+    }
+    return null;
+  },
+  loadSDK() {
+    if (this.sdkTried) return; this.sdkTried = true;
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return; // בטלפון מנגנים דרך אפליקציית ספוטיפיי עצמה
+    window.onSpotifyWebPlaybackSDKReady = () => {
+      this.sdk = new Spotify.Player({ name: 'פטולי אימפריה', volume: 0.9, getOAuthToken: cb => this.token().then(cb).catch(() => {}) });
+      this.sdk.addListener('ready', ({ device_id }) => { this.sdkDev = device_id; });
+      this.sdk.addListener('not_ready', () => { this.sdkDev = null; });
+      this.sdk.connect();
+    };
+    const sc = document.createElement('script'); sc.src = 'https://sdk.scdn.co/spotify-player.js'; document.head.appendChild(sc);
+  },
+  async device() {
+    if (this.sdkDev) return this.sdkDev;
+    const d = (await this.api('/me/player/devices'))?.devices || [];
+    const pick = d.find(x => x.is_active) || d.find(x => x.type === 'Smartphone') || d.find(x => x.type === 'Computer') || d[0];
+    if (!pick) { const e = new Error('nodevice'); e.nodevice = true; throw e; }
+    return pick.id;
+  }
+};
+
+/* ============ דיזר (בלי חשבון) ============ */
+function jsonp(url) {
+  return new Promise((res, rej) => {
+    const cb = 'dz' + Date.now() + Math.floor(Math.random() * 1e5), s = document.createElement('script');
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); rej(new Error('timeout')); }, 9000);
+    window[cb] = d => { done(); res(d); };
+    s.onerror = () => { done(); rej(new Error('net')); };
+    s.src = url + (url.includes('?') ? '&' : '?') + 'output=jsonp&callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+const DZ = {
+  async find(s) {
+    const first = s.a.split(/ & | and | feat\.? | ו(?=[א-ת])/)[0];
+    for (const q of [`artist:"${first}" track:"${s.t}"`, `${first} ${s.t}`]) {
+      const j = await jsonp('https://api.deezer.com/search?q=' + encodeURIComponent(q) + '&limit=10');
+      const items = (j?.data || []).filter(i => i.preview);
+      const fa = norm(first);
+      const hit = items.find(i => norm(i.artist.name).includes(fa) || fa.includes(norm(i.artist.name))) || (q.startsWith('artist') ? items[0] : null);
+      if (hit) return { prev: hit.preview, img: hit.album?.cover_medium };
+    }
+    return null;
+  }
+};
+
+/* ============ נגן ============ */
+const aud = $('aud');
+const PL = {
+  stopT: null, token: 0,
+  async prep(s) { return ST.src === 'spotify' ? SP.find(s) : DZ.find(s); },
+  async play(t, secs) { // secs = כמה שניות מההתחלה; null = בלי לעצור
+    const my = ++this.token; clearTimeout(this.stopT);
+    $('front').classList.add('spin');
+    if (ST.src !== 'spotify') {
+      aud.src = t.prev; aud.currentTime = 0;
+      await aud.play();
+      if (secs) { const tick = () => { if (my !== this.token) return; if (aud.currentTime >= secs || aud.ended) this.stop(); else requestAnimationFrame(tick); }; tick(); }
+      else aud.onended = () => $('front').classList.remove('spin');
+      return;
+    }
+    if (SP.sdk && SP.sdk.activateElement) { try { await SP.sdk.activateElement(); } catch (e) {} }
+    const dev = await SP.device();
+    await SP.api('/me/player/play?device_id=' + encodeURIComponent(dev), { method: 'PUT', body: JSON.stringify({ uris: [t.uri], position_ms: 0 }) });
+    this.dev = dev;
+    if (!secs) return;
+    let pos = 0; // מחכים שהשיר באמת יתחיל, ואז סופרים
+    for (let i = 0; i < 20 && my === this.token; i++) {
+      await sleep(250);
+      try {
+        if (SP.sdk && dev === SP.sdkDev) { const st = await SP.sdk.getCurrentState(); if (st && !st.paused && st.track_window?.current_track?.uri === t.uri) { pos = st.position; break; } }
+        else { const st = await SP.api('/me/player'); if (st?.is_playing && st.item?.uri === t.uri) { pos = st.progress_ms; break; } }
+      } catch (e) {}
+    }
+    if (my !== this.token) return;
+    this.stopT = setTimeout(() => { if (my === this.token) this.stop(); }, Math.max(300, secs * 1000 - pos));
+  },
+  stop() {
+    this.token++; clearTimeout(this.stopT);
+    $('front').classList.remove('spin');
+    if (ST.src !== 'spotify') { aud.pause(); return; }
+    if (SP.sdk && this.dev === SP.sdkDev) SP.sdk.pause().catch(() => {});
+    else if (this.dev) SP.api('/me/player/pause?device_id=' + encodeURIComponent(this.dev), { method: 'PUT' }).catch(() => {});
+  }
+};
+
+/* ============ שחקנים ============ */
+function renderPlayers() {
+  $('plist').innerHTML = ST.players.map((n, i) => `<div class="row"><input data-i="${i}" value="${esc(n)}" maxlength="16" aria-label="שם שחקן ${i + 1}"><button class="x" data-del="${i}" aria-label="הסרה" ${ST.players.length <= 2 ? 'disabled' : ''}>✕</button></div>`).join('');
+  $('addP').disabled = ST.players.length >= 8;
+}
+$('plist').addEventListener('input', e => { if (e.target.dataset.i != null) { ST.players[+e.target.dataset.i] = e.target.value; save(); } });
+$('plist').addEventListener('click', e => { const d = e.target.dataset.del; if (d != null) { ST.players.splice(+d, 1); save(); renderPlayers(); } });
+$('addP').onclick = () => { ST.players.push('שחקן ' + (ST.players.length + 1)); save(); renderPlayers(); $('plist').querySelector('.row:last-child input').select(); };
+
+/* ============ המפה ============ */
+const svgNS = 'http://www.w3.org/2000/svg';
+function drawMap() {
+  const conts = [['he', LIB.he.name], ['rock', LIB.rock.name], ['rap', LIB.rap.name], ['pls', 'האי שלי']];
+  let h = `<defs>
+    <pattern id="waves" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M2 14q5-6 10 0t10 0" fill="none" stroke="#164756" stroke-width="1.4" stroke-linecap="round"/><path d="M22 4q4-4 8 0" fill="none" stroke="#123d4a" stroke-width="1.2" stroke-linecap="round"/></pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#04141a" flood-opacity=".7"/></filter>
+  </defs>
+  <rect width="400" height="600" rx="18" fill="#0d3341"/><rect width="400" height="600" rx="18" fill="url(#waves)"/>
+  <g stroke="#1a4b5b" stroke-width=".8" stroke-dasharray="2 5">${[100, 200, 300].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="600"/>`).join('')}${[150, 300, 450].map(y => `<line x1="0" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g>
+  <g transform="translate(52 56)" opacity=".85"><circle r="22" fill="none" stroke="#3f7a8b" stroke-width="1.2"/><path d="M0-30L5 0 0 30-5 0z" fill="#3f7a8b"/><path d="M0-30L5 0H-5z" fill="#ffc94a"/><path d="M-30 0L0-4 30 0 0 4z" fill="#3f7a8b" opacity=".6"/><text y="-34" text-anchor="middle" font-size="11" fill="#9fc0c9" font-family="Rubik">N</text></g>
+  ${MAP.islets.map(d => `<path d="${d}" fill="#2a5b52" stroke="#4d8b7d" stroke-width="1"/>`).join('')}`;
+  for (const [ck, cname] of conts) {
+    const m = MAP[ck], c = COLORS[ck];
+    h += `<g style="--c:${c}">
+      <path d="${m.coast}" fill="none" stroke="#2c6d78" stroke-width="12" stroke-linejoin="round" opacity=".55"/>
+      <path d="${m.coast}" fill="var(--land)" filter="url(#shadow)"/>`;
+    for (const [sk, t] of Object.entries(m.terr)) {
+      const label = sk === 'pls' ? 'פלייליסטים' : SHORT[sk];
+      h += `<path class="t" data-sub="${sk}" d="${t.d}" tabindex="0" role="button"></path>
+        <text class="lbl" x="${t.x}" y="${t.y + 2}">${esc(label)}<tspan class="n" x="${t.x}" dy="15" data-n="${sk}"></tspan></text>
+        <path class="flag" d="M${t.x - 1} ${t.y - 12}v-20h1.6v20z M${t.x + .6} ${t.y - 31}h-13l4 5-4 5h13z" fill="#1b1505"/>`;
+    }
+    if (ck === 'pls') h += `<path id="fog" class="fog" d="${m.coast}"/>`;
+    const by = Math.max(24, m.top - 14), w = cname.length * 15 + 34;
+    h += `<g class="ban" data-cont="${ck}" role="button" tabindex="0" aria-label="כיבוש כל ${esc(cname)}">
+      <path d="M${m.cx - w / 2} ${by - 17}h${w}l-8 13 8 13h-${w}l8-13z" fill="${c}" stroke="#0b2a35" stroke-width="2"/>
+      <text x="${m.cx}" y="${by + 4}">${esc(cname)}</text></g></g>`;
+  }
+  $('mapSvg').innerHTML = h;
+}
+const subCount = k => { for (const g of Object.values(LIB)) if (g.subs[k]) return g.subs[k].list.length; return 0; };
+function renderMap() {
+  const spOn = ST.src === 'spotify' && !!SP.tok;
+  document.querySelectorAll('#mapSvg .t').forEach(p => {
+    const k = p.dataset.sub, on = k === 'pls' ? (spOn && ST.pls.length > 0) : ST.subs.includes(k);
+    p.classList.toggle('on', on); p.setAttribute('aria-pressed', on);
+  });
+  document.querySelectorAll('#mapSvg [data-n]').forEach(t => {
+    const k = t.dataset.n;
+    t.textContent = k === 'pls' ? (spOn ? (ST.pls.length ? ST.pls.length + ' נבחרו' : 'לחצו לבחירה') : 'דורש ספוטיפיי') : subCount(k) + ' שירים';
+  });
+  $('fog').style.display = spOn ? 'none' : '';
+  const n = ST.subs.reduce((a, k) => a + subCount(k), 0), terr = ST.subs.length + (spOn && ST.pls.length ? 1 : 0);
+  $('tally').innerHTML = terr ? `נכבשו <b>${terr}</b> שטחים · <b>${n}</b> שירים` + (spOn && ST.pls.length ? ' + הפלייליסטים' : '') : 'עוד לא כבשתם כלום. לחצו על שטח במפה';
+}
+function toggleSub(k) {
+  if (k === 'pls') { openSheet(); return; }
+  ST.subs = ST.subs.includes(k) ? ST.subs.filter(x => x !== k) : [...ST.subs, k]; save(); renderMap();
+}
+function toggleCont(ck) {
+  if (ck === 'pls') { openSheet(); return; }
+  const ks = Object.keys(LIB[ck].subs), all = ks.every(k => ST.subs.includes(k));
+  ST.subs = all ? ST.subs.filter(k => !ks.includes(k)) : [...new Set([...ST.subs, ...ks])]; save(); renderMap();
+}
+$('mapSvg').addEventListener('click', e => {
+  const t = e.target.closest('.t'), b = e.target.closest('.ban');
+  if (t) toggleSub(t.dataset.sub); else if (b) toggleCont(b.dataset.cont);
+});
+$('mapSvg').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const t = e.target.closest('.t'), b = e.target.closest('.ban');
+  if (t || b) { e.preventDefault(); t ? toggleSub(t.dataset.sub) : toggleCont(b.dataset.cont); }
+});
+$('clearMap').onclick = () => { ST.subs = []; ST.pls = []; save(); renderMap(); };
+
+/* האי שלי: הפלייליסטים */
+let myPls = null;
+async function openSheet() {
+  if (!(ST.src === 'spotify' && SP.tok)) { toast('האי נפתח אחרי התחברות לספוטיפיי'); $('srcSp').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  $('scrim').classList.remove('hide'); $('sheet').classList.remove('hide');
+  if (!myPls) {
+    $('plsList').innerHTML = '<p class="small mute">טוען…</p>';
+    try {
+      const me = await SP.me(), out = []; let url = '/me/playlists?limit=50';
+      while (url && out.length < 200) { const j = await SP.api(url); out.push(...(j.items || [])); url = j.next ? j.next.replace('https://api.spotify.com/v1', '') : null; }
+      myPls = out.filter(p => p && p.owner?.id === me.id).map(p => ({ id: p.id, name: p.name, n: (p.items || p.tracks)?.total ?? '' }));
+    } catch (e) { myPls = null; $('plsList').innerHTML = `<p class="small">לא הצלחתי לטעון: ${esc(e.message)}</p>`; return; }
+  }
+  renderSheet();
+}
+function renderSheet() {
+  $('plsList').innerHTML = myPls.length ? myPls.map(p => `<button data-pl="${esc(p.id)}" aria-pressed="${ST.pls.some(x => x.id === p.id)}"><span>${esc(p.name)}</span><span class="mute">${esc(p.n)}</span></button>`).join('') : '<p class="small mute">לא מצאתי פלייליסטים שבבעלותכם.</p>';
+}
+$('plsList').addEventListener('click', e => {
+  const b = e.target.closest('[data-pl]'); if (!b) return;
+  const p = myPls.find(x => x.id === b.dataset.pl);
+  ST.pls = ST.pls.some(x => x.id === p.id) ? ST.pls.filter(x => x.id !== p.id) : [...ST.pls, { id: p.id, name: p.name }];
+  save(); renderSheet(); renderMap();
+});
+const closeSheet = () => { $('scrim').classList.add('hide'); $('sheet').classList.add('hide'); };
+$('sheetDone').onclick = closeSheet; $('scrim').onclick = closeSheet;
+
+/* ============ מקור המוזיקה ============ */
+async function renderSrc() {
+  $('srcSp').setAttribute('aria-pressed', ST.src === 'spotify');
+  $('srcDz').setAttribute('aria-pressed', ST.src !== 'spotify');
+  $('spBox').classList.toggle('hide', ST.src !== 'spotify');
+  $('redir').textContent = REDIR;
+  $('cid').value = LS.get('cid', '');
+  const on = !!SP.tok;
+  $('spLogin').classList.toggle('hide', on);
+  $('spLogout').classList.toggle('hide', !on);
+  $('spCopy').classList.toggle('hide', !on || standalone);
+  $('codeBox').classList.toggle('hide', on);
+  if (!SP.cid && !on) $('spHelp').open = true;
+  $('spStatus').textContent = on ? 'מחובר' : 'דורש Premium. מנגן שירים מלאים';
+  renderMap();
+  if (on) { try { const m = await SP.me(); $('spStatus').textContent = 'מחובר כ־' + (m.display_name || m.id); } catch (e) { $('spStatus').textContent = 'החיבור פג. התחברו שוב'; } }
+}
+$('srcSp').onclick = () => { ST.src = 'spotify'; save(); renderSrc(); };
+$('srcDz').onclick = () => { ST.src = 'deezer'; save(); renderSrc(); };
+$('cid').addEventListener('input', e => LS.set('cid', e.target.value.trim()));
+$('spLogin').onclick = () => SP.login();
+$('spLogout').onclick = () => { SP.logout(); ST.pls = []; myPls = null; save(); renderSrc(); };
+$('spCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText(SP.exportCode()); toast('הקוד הועתק. פתחו את האפליקציה והדביקו אותו'); }
+  catch (e) { prompt('העתיקו את הקוד:', SP.exportCode()); }
+};
+$('codeGo').onclick = async () => {
+  try { await SP.importCode($('codeIn').value); ST.src = 'spotify'; save(); $('codeIn').value = ''; toast('מחוברים לספוטיפיי'); renderSrc(); }
+  catch (e) { toast('הקוד לא עבד: ' + e.message, 4000); }
+};
+
+/* ============ חוקים ============ */
+function renderRules() {
+  document.querySelectorAll('.seg').forEach(seg => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(ST.cfg[seg.dataset.k]) === b.dataset.v)));
+  const c = ST.cfg;
+  $('limTxt').textContent = c.end === 'points' ? 'עד כמה נקודות' : c.end === 'misses' ? 'כמה טעויות ויוצאים' : 'כמה סבבים';
+  for (const k of ['limit', 'pA', 'pT', 'pD', 'pen']) $(k).value = c[k];
+}
+document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = seg.dataset.k; ST.cfg[k] = k === 'steal' ? +b.dataset.v : b.dataset.v;
+  if (k === 'end') ST.cfg.limit = { points: 30, misses: 10, rounds: 20 }[b.dataset.v];
+  save(); renderRules();
+}));
+for (const k of ['limit', 'pA', 'pT', 'pD', 'pen']) $(k).addEventListener('change', e => { ST.cfg[k] = Math.max(0, parseInt(e.target.value) || 0); if (k === 'limit') ST.cfg.limit ||= 1; save(); renderRules(); });
+
+/* ============ התקנה כאפליקציה ============ */
+let deferredPrompt = null;
+function renderInstall() {
+  if (standalone || LS.get('installHidden', false)) { $('installBox').classList.add('hide'); return; }
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  $('installTxt').textContent = deferredPrompt ? 'אפשר להתקין את פטולי אימפריה כאפליקציה במסך הבית.' : ios ? 'להתקנה כאפליקציה: בספארי לחצו על כפתור השיתוף ואז "הוסף למסך הבית".' : 'להתקנה כאפליקציה: בתפריט של הדפדפן בחרו "התקנת אפליקציה" או "הוספה למסך הבית".';
+  $('installBtn').classList.toggle('hide', !deferredPrompt);
+  $('installBox').classList.toggle('hide', !(deferredPrompt || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)));
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; renderInstall(); });
+$('installBtn').onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; renderInstall(); };
+$('installX').onclick = () => { LS.set('installHidden', true); renderInstall(); };
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* המסך לא נכבה באמצע משחק */
+let wake = null;
+async function keepAwake() { try { if ('wakeLock' in navigator && !$('game').classList.contains('hide')) wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(); });
+
+/* ============ המשחק ============ */
+const G = { players: [], deck: [], cur: null, track: null, round: 0, turn: 0, first: null, level: 0, marks: {}, busy: false };
+const FIELDS = [['a', 'זמר / להקה', 'pA'], ['t', 'שם השיר', 'pT'], ['d', 'עשור', 'pD']];
+
+async function buildDeck() {
+  const recent = new Set(LS.get('recent', []));
+  let list = [];
+  for (const g of Object.values(LIB)) for (const [k, s] of Object.entries(g.subs)) if (ST.subs.includes(k)) list.push(...s.list);
+  if (ST.src === 'spotify' && SP.tok && ST.pls.length) {
+    for (const p of ST.pls) {
+      try {
+        let url = `/playlists/${p.id}/items?limit=100`; const got = [];
+        try { await SP.api(url); } catch (e) { url = `/playlists/${p.id}/tracks?limit=100`; }
+        while (url && got.length < 1000) {
+          const j = await SP.api(url);
+          for (const it of j.items || []) { const tr = it.item || it.track; if (tr?.uri && tr.type !== 'episode') got.push({ a: tr.artists.map(x => x.name).join(' & '), t: tr.name, y: parseInt(tr.album?.release_date) || 0, key: 'pl:' + tr.id, uri: tr.uri, img: (tr.album?.images?.[1] || tr.album?.images?.[0] || {}).url }); }
+          url = j.next ? j.next.replace('https://api.spotify.com/v1', '') : null;
+        }
+        list.push(...got);
+      } catch (e) { toast(`הפלייליסט "${p.name}" לא נטען`, 4000); }
+    }
+  }
+  const seen = new Set(); list = list.filter(s => !seen.has(s.key) && seen.add(s.key));
+  const fresh = list.filter(s => !recent.has(s.key));
+  return shuffle(fresh.length >= 10 ? fresh : list);
+}
+const songOf = s => { const o = overrides[s.key]; return o ? Object.assign({}, s, o) : s; };
+
+$('start').onclick = async () => {
+  ST.players = ST.players.map(n => n.trim()).filter(Boolean);
+  if (ST.players.length < 2) { toast('צריך לפחות שני שחקנים'); renderPlayers(); return; }
+  if (ST.src === 'spotify' && !SP.tok) { toast('התחברו לספוטיפיי, או בחרו "בלי חשבון"'); $('srcSp').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  save();
+  $('start').disabled = true; $('start').textContent = 'מגייס שירים…';
+  try {
+    if (ST.src === 'spotify') SP.loadSDK();
+    G.deck = await buildDeck();
+    if (!G.deck.length) { toast('כבשו לפחות שטח אחד במפה'); $('mapSvg').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    G.players = ST.players.map(n => ({ name: n, score: 0, miss: 0, out: false }));
+    G.round = 0; G.turn = -1;
+    show('game'); keepAwake(); nextRound();
+  } catch (e) { toast('משהו השתבש: ' + e.message, 5000); }
+  finally { $('start').disabled = false; $('start').textContent = 'לקרב!'; }
+};
+
+function show(id) { for (const s of ['setup', 'game', 'end']) $(s).classList.toggle('hide', s !== id); scrollTo(0, 0); if (id !== 'game' && wake) { wake.release().catch(() => {}); wake = null; } }
+const alive = () => G.players.filter(p => !p.out);
+
+function renderBoard() {
+  const c = ST.cfg;
+  $('board').innerHTML = G.players.map((p, i) => `<div class="pl ${G.first === i ? 'on' : ''} ${p.out ? 'out' : ''}"><span>${esc(p.name)}</span><b>${p.score}</b><i>${p.miss ? p.miss + ' טעויות' : '&nbsp;'}</i></div>`).join('');
+  $('meta').textContent = `סבב ${G.round}` + (c.end === 'rounds' ? ` מתוך ${c.limit}` : c.end === 'points' ? ` · משחקים עד ${c.limit}` : ` · ${c.limit} טעויות ויוצאים`);
+}
+
+async function nextRound() {
+  PL.stop();
+  $('flip').classList.remove('open'); $('editBox').classList.add('hide');
+  G.round++; G.first = null; G.level = 0; G.marks = {}; G.track = null;
+  if (ST.cfg.order === 'turns') { do { G.turn = (G.turn + 1) % G.players.length; } while (G.players[G.turn].out); G.first = G.turn; }
+  renderBoard();
+  $('ui').innerHTML = '<div class="hint">מחפש את השיר הבא…</div>';
+  for (let tries = 0; tries < 8; tries++) {
+    if (!G.deck.length) G.deck = await buildDeck();
+    const s = G.deck.shift();
+    try {
+      const t = s.uri ? { uri: s.uri, img: s.img } : await PL.prep(s);
+      if (t) { G.cur = s; G.track = t; break; }
+    } catch (e) {
+      if (e.status === 403 && ST.src === 'spotify') { $('ui').innerHTML = `<div class="hint">ספוטיפיי חסם את הבקשה (${esc(e.message)}). ודאו שהחשבון Premium ושהמשתמש מופיע ב־User Management.</div>`; return; }
+      if (e.message === 'net' || e.message === 'timeout' || e instanceof TypeError) { $('ui').innerHTML = '<div class="hint">אין חיבור לשירות המוזיקה. בדקו את האינטרנט ונסו שוב.</div><div class="acts"><button class="main" id="retry">נסו שוב</button></div>'; $('retry').onclick = () => { G.round--; G.deck.unshift(s); nextRound(); }; return; }
+    }
+  }
+  if (!G.track) { $('ui').innerHTML = '<div class="hint">לא מצאתי שירים לנגן. נסו מקור אחר או שטחים אחרים במפה.</div>'; return; }
+  const r = LS.get('recent', []); r.push(G.cur.key); LS.set('recent', r.slice(-400));
+  renderListen();
+}
+
+const LEVELS = [3, 7, 15];
+function renderListen(msg) {
+  const c = ST.cfg, who = G.first != null ? G.players[G.first].name : null;
+  let html = `<div class="plays">${LEVELS.map((s, i) => `<button data-lv="${i}" class="${i < G.level ? 'lit' : ''}" ${i > G.level ? 'disabled' : ''}>▶ ${s} שנ׳</button>`).join('')}<button id="stop" aria-label="עצירה">■</button></div>`;
+  if (msg) html += `<div class="hint">${msg}</div>`;
+  if (c.order === 'buzz' && G.first == null) {
+    html += `<div class="buzz">${G.players.map((p, i) => p.out ? '' : `<button data-buzz="${i}">${esc(p.name)}<br><small>אני יודע/ת!</small></button>`).join('')}</div>
+      <div class="acts"><button id="nobody">אף אחד לא יודע, חשפו</button></div>`;
+  } else {
+    html += `<div class="hint"><b>${esc(who)}</b> עונה ראשון/ה: אמרו בקול זמר, שיר ועשור.<br><span class="small mute">אחר כך השאר יכולים להגיד בקול מה לדעתם נכון בפרטים שבהם לדעתם הוא/היא טעה, וכך לגנוב.</span></div>
+      <div class="acts"><button class="main" id="reveal">חשפו את הקלף</button></div>`;
+  }
+  $('ui').innerHTML = html;
+}
+
+async function doPlay(lv) {
+  if (G.busy) return; G.busy = true;
+  try { await PL.play(G.track, LEVELS[lv]); G.level = Math.max(G.level, lv + 1); renderListen(); }
+  catch (e) {
+    $('front').classList.remove('spin');
+    if (e.nodevice) renderListen('לא נמצא מכשיר ספוטיפיי פעיל. פתחו את אפליקציית ספוטיפיי, נגנו משהו לשנייה ועצרו, וחזרו לכאן.');
+    else if (e.reason === 'PREMIUM_REQUIRED') renderListen('ספוטיפיי מאפשר לשלוט בניגון רק מחשבון Premium.');
+    else renderListen('הניגון נכשל: ' + esc(e.message));
+  } finally { G.busy = false; }
+}
+
+$('ui').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.lv != null) doPlay(+b.dataset.lv);
+  else if (b.id === 'stop') PL.stop();
+  else if (b.dataset.buzz != null) { PL.stop(); G.first = +b.dataset.buzz; renderBoard(); renderListen(); }
+  else if (b.id === 'reveal' || b.id === 'nobody') reveal();
+  else if (b.dataset.f) { G.marks[b.dataset.f] = b.dataset.v; renderScore(); }
+  else if (b.id === 'confirm') applyScore();
+  else if (b.id === 'next') nextRound();
+  else if (b.id === 'full') PL.play(G.track, null).catch(err => toast(err.message));
+});
+
+function reveal() {
+  PL.stop();
+  const s = songOf(G.cur);
+  $('back').innerHTML = `${G.track.img ? `<img src="${esc(G.track.img)}" alt="">` : '<div class="noimg"></div>'}
+    <div><h3 dir="auto">${esc(s.t)}</h3><div class="ar" dir="auto">${esc(s.a)}</div>${s.y ? `<span class="yr">${esc(decadeOf(s.y))} · ${s.y}</span>` : ''}
+    <button class="ed" id="edBtn">משהו לא מדויק? תיקון</button></div>`;
+  $('flip').classList.add('open');
+  $('edBtn').onclick = () => { $('eA').value = s.a; $('eT').value = s.t; $('eY').value = s.y || ''; $('editBox').classList.remove('hide'); };
+  if (G.first == null) { $('ui').innerHTML = `<div class="hint">אף אחד לא זיהה הפעם. אין נקודות.</div><div class="acts"><button id="full">▶ לשמוע עוד</button><button class="main" id="next">לשיר הבא</button></div>`; return; }
+  renderScore();
+}
+$('eCancel').onclick = () => $('editBox').classList.add('hide');
+$('eSave').onclick = () => {
+  overrides[G.cur.key] = { a: $('eA').value.trim() || G.cur.a, t: $('eT').value.trim() || G.cur.t, y: parseInt($('eY').value) || G.cur.y };
+  LS.set('fix', overrides);
+  $('editBox').classList.add('hide');
+  const marks = G.marks; reveal(); G.marks = marks; if (G.first != null) renderScore();
+  toast('נשמר. מעכשיו הקלף יציג את התיקון');
+};
+
+function renderScore() {
+  const c = ST.cfg, f = G.first, fn = G.players[f].name;
+  const stealPts = v => Math.round(v * c.steal * 10) / 10;
+  const rows = FIELDS.map(([k, label, pk]) => {
+    const m = G.marks[k];
+    const opts = [`<button data-f="${k}" data-v="first" aria-pressed="${m === 'first'}">${esc(fn)} צדק/ה +${c[pk]}</button>`]
+      .concat(G.players.map((p, i) => i === f || p.out ? '' : `<button data-f="${k}" data-v="${i}" aria-pressed="${m === String(i)}">${esc(p.name)} גנב/ה +${stealPts(c[pk])}</button>`))
+      .concat(`<button class="none" data-f="${k}" data-v="none" aria-pressed="${m === 'none'}">אף אחד</button>`);
+    return `<div class="srow"><h4><b>${label}</b> · מי ידע?</h4><div class="opts">${opts.join('')}</div></div>`;
+  }).join('');
+  const ready = FIELDS.every(([k]) => G.marks[k]);
+  $('ui').innerHTML = `<div class="score">${rows}</div><div class="acts"><button id="full">▶ לשמוע עוד</button><button class="main" id="confirm" ${ready ? '' : 'disabled'}>עדכון ניקוד</button></div>`;
+}
+
+function applyScore() {
+  const c = ST.cfg, f = G.first, P = G.players, delta = P.map(() => 0);
+  let firstHits = 0;
+  for (const [k, , pk] of FIELDS) {
+    const m = G.marks[k];
+    if (m === 'first') { delta[f] += c[pk]; firstHits++; }
+    else if (m !== 'none') delta[+m] += Math.round(c[pk] * c.steal * 10) / 10;
+  }
+  P[f].miss += 3 - firstHits;
+  let msg = '';
+  if (firstHits === 0 && c.pen) { delta[f] -= c.pen; msg = `פוג! ${P[f].name} פספס/ה הכל, ${-c.pen} נקודות`; }
+  P.forEach((p, i) => p.score = Math.round((p.score + delta[i]) * 10) / 10);
+  const gains = P.map((p, i) => delta[i] ? `${p.name} ${delta[i] > 0 ? '+' : ''}${delta[i]}` : '').filter(Boolean).join(' · ');
+  if (c.end === 'misses' && P[f].miss >= c.limit && !P[f].out) { P[f].out = true; msg = `${P[f].name} הגיע/ה ל־${c.limit} טעויות ויצא/ה מהמשחק`; }
+  renderBoard();
+  toast(msg || gains || 'אין שינוי בניקוד', 3200);
+  const done = (c.end === 'points' && P.some(p => p.score >= c.limit)) || (c.end === 'rounds' && G.round >= c.limit) || (c.end === 'misses' && alive().length <= 1);
+  if (done) { setTimeout(finish, 1400); $('ui').innerHTML = '<div class="hint">הקרב הסתיים!</div>'; return; }
+  $('ui').innerHTML = `<div class="acts"><button id="full">▶ לשמוע עוד</button><button class="main" id="next">לשיר הבא</button></div>`;
+}
+
+function finish() {
+  PL.stop();
+  const order = [...G.players].sort((a, b) => (a.out - b.out) || (b.score - a.score));
+  const tie = order.length > 1 && !order[1].out && order[1].score === order[0].score;
+  $('winner').textContent = tie ? 'תיקו!' : order[0].name;
+  $('final').innerHTML = order.map(p => `<li><span>${esc(p.name)}</span><b>${p.score}</b></li>`).join('');
+  show('end');
+}
+$('again').onclick = () => $('start').click();
+$('toSetup').onclick = () => { show('setup'); renderAll(); };
+$('quit').onclick = () => { PL.stop(); show('setup'); renderAll(); };
+
+function renderAll() { renderPlayers(); renderSrc(); renderRules(); renderInstall(); }
+drawMap();
+SP.handleRedirect().then(renderAll);
+}
+</script>
+</body>
+</html>
