@@ -702,6 +702,17 @@ const LS = {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const norm = s => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9֐-׿]+/g, ' ').trim();
+const firstArtist = a => a.split(/ & | and | feat\.? | ו(?=[א-ת])/)[0];
+const cleanT = t => norm(String(t).replace(/\s*[-–(\[].*$/, '')) || norm(t);
+// בוחר את התוצאה הנכונה: זמר ושם שיר תואמים, ואם שם הזמר כתוב אחרת (עברית מול אנגלית) - לפי שם השיר
+function bestHit(items, s, nm, arts) {
+  const fa = norm(firstArtist(s.a)), ft = cleanT(s.t);
+  const am = i => arts(i).some(x => { const n = norm(x); return n && (n.includes(fa) || fa.includes(n)); });
+  const tm = i => { const n = cleanT(nm(i)); return n && (n === ft || (ft.length >= 3 && n.length >= 3 && (n.startsWith(ft) || ft.startsWith(n)))); };
+  const live = i => /\blive\b|לייב|בהופעה|הופעה חיה|karaoke|קריוקי|cover/i.test(nm(i)) && !/live|לייב|הופעה/i.test(s.t);
+  const ok = items.filter(i => !live(i));
+  return ok.find(i => am(i) && tm(i)) || ok.find(tm) || null;
+}
 const decadeOf = y => !y ? '' : y >= 2000 ? 'שנות ה־' + (y < 2010 ? '2000' : Math.floor(y / 10) * 10) : 'שנות ה־' + (Math.floor(y / 10) * 10 % 100);
 let toastT;
 function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = msg; t.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hide'), ms); }
@@ -771,13 +782,10 @@ const SP = {
   async find(s) {
     const cache = LS.get('spc', {});
     if (cache[s.key]) return cache[s.key];
-    const first = s.a.split(/ & | and | feat\.? | ו(?=[א-ת])/)[0];
+    const first = firstArtist(s.a);
     for (const q of [`track:"${s.t}" artist:"${first}"`, `${s.t} ${first}`]) {
       const j = await this.api('/search?' + new URLSearchParams({ q, type: 'track', limit: '10', market: 'from_token' }));
-      const items = j?.tracks?.items || [];
-      const fa = norm(first), ft = norm(s.t);
-      const art = i => i.artists.some(x => norm(x.name).includes(fa) || fa.includes(norm(x.name)));
-      const hit = items.find(i => art(i) && norm(i.name).startsWith(ft.slice(0, 6))) || items.find(art);
+      const hit = bestHit(j?.tracks?.items || [], s, i => i.name, i => i.artists.map(x => x.name));
       if (hit) { const v = { uri: hit.uri, img: (hit.album.images[1] || hit.album.images[0] || {}).url }; cache[s.key] = v; LS.set('spc', cache); return v; }
     }
     return null;
@@ -820,12 +828,10 @@ function jsonp(url) {
 }
 const DZ = {
   async find(s) {
-    const first = s.a.split(/ & | and | feat\.? | ו(?=[א-ת])/)[0];
+    const first = firstArtist(s.a);
     for (const q of [`artist:"${first}" track:"${s.t}"`, `${first} ${s.t}`]) {
       const j = await jsonp('https://api.deezer.com/search?q=' + encodeURIComponent(q) + '&limit=10');
-      const items = (j?.data || []).filter(i => i.preview);
-      const fa = norm(first);
-      const hit = items.find(i => norm(i.artist.name).includes(fa) || fa.includes(norm(i.artist.name))) || (q.startsWith('artist') ? items[0] : null);
+      const hit = bestHit((j?.data || []).filter(i => i.preview), s, i => i.title, i => [i.artist?.name || '']);
       if (hit) return { prev: hit.preview, img: hit.album?.cover_medium };
     }
     return null;
@@ -834,15 +840,19 @@ const DZ = {
 
 /* ============ נגן ============ */
 const aud = $('aud');
+// שהטלפון לא יציג את שם השיר בהתראת הניגון
+function hideMeta() { try { if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: 'פטולי אימפריה', artist: '? ? ?' }); } catch (e) {} }
 const PL = {
-  stopT: null, token: 0,
+  stopT: null, token: 0, seq: 0,
   async prep(s) { return ST.src === 'spotify' ? SP.find(s) : DZ.find(s); },
   async play(t, secs) { // secs = כמה שניות מההתחלה; null = בלי לעצור
     const my = ++this.token; clearTimeout(this.stopT);
     $('front').classList.add('spin');
     if (ST.src !== 'spotify') {
       aud.src = t.prev; aud.currentTime = 0;
+      hideMeta();
       await aud.play();
+      hideMeta();
       if (secs) { const tick = () => { if (my !== this.token) return; if (aud.currentTime >= secs || aud.ended) this.stop(); else requestAnimationFrame(tick); }; tick(); }
       else aud.onended = () => $('front').classList.remove('spin');
       return;
@@ -853,17 +863,19 @@ const PL = {
     await SP.api('/me/player/play?device_id=' + encodeURIComponent(dev), { method: 'PUT', body: JSON.stringify({ uris: [t.uri], position_ms: 0 }) });
     this.dev = dev;
     if (!secs) return;
-    let pos = -1; // מחכים שהשיר באמת יתחיל, ואז סופרים
-    for (let i = 0; i < 24 && my === this.token; i++) {
-      await sleep(250);
+    // סופרים מהרגע שספוטיפיי אישר את הפקודה. העיכוב בהתחלה והעיכוב בעצירה מקזזים זה את זה
+    this.stopT = setTimeout(() => { if (my === this.token) this.stop(); }, Math.max(600, secs * 1000 - 150));
+    // במקביל מוודאים שהשיר באמת מתנגן
+    const seq = ++this.seq;
+    for (let i = 0; i < 20 && seq === this.seq; i++) {
+      await sleep(300);
       try {
-        if (SP.sdk && dev === SP.sdkDev) { const st = await SP.sdk.getCurrentState(); if (st && !st.paused && st.track_window?.current_track?.uri === t.uri) { pos = st.position; break; } }
-        else { const st = await SP.api('/me/player'); if (st?.is_playing && st.item?.uri === t.uri) { pos = st.progress_ms; break; } }
+        if (SP.sdk && dev === SP.sdkDev) { const st = await SP.sdk.getCurrentState(); if (st && st.track_window?.current_track?.uri === t.uri) return; }
+        else { const st = await SP.api('/me/player'); if (st?.item?.uri === t.uri) return; }
       } catch (e) {}
     }
-    if (my !== this.token) return;
-    if (pos < 0) { this.stop(); const e = new Error('notplaying'); e.notplaying = true; throw e; }
-    this.stopT = setTimeout(() => { if (my === this.token) this.stop(); }, Math.max(300, secs * 1000 - pos));
+    if (seq !== this.seq) return;
+    this.stop(); const e = new Error('notplaying'); e.notplaying = true; throw e;
   },
   stop() {
     this.token++; clearTimeout(this.stopT);
@@ -1045,10 +1057,11 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 const G = { players: [], deck: [], cur: null, track: null, round: 0, turn: 0, first: null, level: 0, marks: {}, busy: false };
 const FIELDS = [['a', 'זמר / להקה', 'pA'], ['t', 'שם השיר', 'pT'], ['d', 'עשור', 'pD']];
 
+// החפיסה: כל שטח שנכבש (וכל פלייליסט) מקבל משקל שווה, ובתוכו השירים מעורבבים
 async function buildDeck() {
-  const recent = new Set(LS.get('recent', []));
-  let list = [];
-  for (const g of Object.values(LIB)) for (const [k, s] of Object.entries(g.subs)) if (ST.subs.includes(k)) list.push(...s.list);
+  const recent = new Set(LS.get('recent', [])), miss = new Set(LS.get('miss_' + ST.src, []));
+  const groups = [];
+  for (const g of Object.values(LIB)) for (const [k, s] of Object.entries(g.subs)) if (ST.subs.includes(k)) groups.push(s.list);
   if (ST.src === 'spotify' && SP.tok && ST.pls.length) {
     for (const p of ST.pls) {
       try {
@@ -1059,13 +1072,19 @@ async function buildDeck() {
           for (const it of j.items || []) { const tr = it.item || it.track; if (tr?.uri && tr.type !== 'episode') got.push({ a: tr.artists.map(x => x.name).join(' & '), t: tr.name, y: parseInt(tr.album?.release_date) || 0, key: 'pl:' + tr.id, uri: tr.uri, img: (tr.album?.images?.[1] || tr.album?.images?.[0] || {}).url }); }
           url = j.next ? j.next.replace('https://api.spotify.com/v1', '') : null;
         }
-        list.push(...got);
+        if (got.length) groups.push(got);
       } catch (e) { toast(`הפלייליסט "${p.name}" לא נטען`, 4000); }
     }
   }
-  const seen = new Set(); list = list.filter(s => !seen.has(s.key) && seen.add(s.key));
-  const fresh = list.filter(s => !recent.has(s.key));
-  return shuffle(fresh.length >= 10 ? fresh : list);
+  const seen = new Set();
+  const pools = groups.map(list => {
+    const ok = list.filter(s => !miss.has(s.key) && !seen.has(s.key) && seen.add(s.key));
+    const fresh = ok.filter(s => !recent.has(s.key));
+    return shuffle(fresh.length >= 3 ? fresh : ok);
+  }).filter(p => p.length);
+  const deck = [];
+  while (pools.length) { const i = Math.floor(Math.random() * pools.length); deck.push(pools[i].pop()); if (!pools[i].length) pools.splice(i, 1); }
+  return deck;
 }
 const songOf = s => { const o = overrides[s.key]; return o ? Object.assign({}, s, o) : s; };
 
@@ -1102,12 +1121,14 @@ async function nextRound() {
   if (ST.cfg.order === 'turns') { do { G.turn = (G.turn + 1) % G.players.length; } while (G.players[G.turn].out); G.first = G.turn; }
   renderBoard();
   $('ui').innerHTML = '<div class="hint">מחפש את השיר הבא…</div>';
-  for (let tries = 0; tries < 8; tries++) {
+  for (let tries = 0; tries < 15; tries++) {
     if (!G.deck.length) G.deck = await buildDeck();
     const s = G.deck.shift();
+    if (!s) break;
     try {
       const t = s.uri ? { uri: s.uri, img: s.img } : await PL.prep(s);
       if (t) { G.cur = s; G.track = t; break; }
+      if (!s.uri) { const m = LS.get('miss_' + ST.src, []); m.push(s.key); LS.set('miss_' + ST.src, m.slice(-500)); }
     } catch (e) {
       if (e.status === 403 && ST.src === 'spotify') { $('ui').innerHTML = `<div class="hint">ספוטיפיי חסם את הבקשה (${esc(e.message)}). ודאו שהחשבון Premium ושהמשתמש מופיע ב־User Management.</div>`; return; }
       if (e.message === 'net' || e.message === 'timeout' || e instanceof TypeError) { $('ui').innerHTML = '<div class="hint">אין חיבור לשירות המוזיקה. בדקו את האינטרנט ונסו שוב.</div><div class="acts"><button class="main" id="retry">נסו שוב</button></div>'; $('retry').onclick = () => { G.round--; G.deck.unshift(s); nextRound(); }; return; }
