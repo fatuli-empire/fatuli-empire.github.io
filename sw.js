@@ -1,5 +1,5 @@
 // רשת קודם, ואם אין אינטרנט - הגרסה השמורה של המשחק
-const C = 'petuli-v4';
+const C = 'petuli-v5';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'manifest.webmanifest', 'icon-192.png']))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

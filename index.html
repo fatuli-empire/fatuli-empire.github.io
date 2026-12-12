@@ -119,7 +119,7 @@ code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:
       <h2>מאיפה מגיעה המוזיקה</h2>
       <div class="src">
         <button class="srcc" id="srcSp" aria-pressed="false"><b>ספוטיפיי</b><span class="small mute" id="spStatus">לא מחובר</span></button>
-        <button class="srcc" id="srcDz" aria-pressed="false"><b>בלי חשבון</b><span class="small mute">קטעים של 30 שניות מדיזר. עובד מיד, בלי התחברות</span></button>
+        <button class="srcc" id="srcDz" aria-pressed="false"><b>בלי חשבון</b><span class="small mute">עובד מיד, בלי התחברות. הקטעים מתנגנים בתוך המשחק</span></button>
       </div>
       <div id="spBox" class="hide" style="margin-top:12px">
         <div class="row">
@@ -155,6 +155,9 @@ code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:
           <div class="seg" data-k="end"><button data-v="points">בנקודות</button><button data-v="misses">בטעויות</button><button data-v="rounds">בסבבים</button></div>
         </label>
         <label id="limLbl"><span id="limTxt">עד כמה נקודות</span><input type="number" id="limit" min="1" max="999" inputmode="numeric"></label>
+        <label>ניגון הקטעים
+          <div class="seg" data-k="via"><button data-v="game">בתוך המשחק, בלי לחשוף</button><button data-v="spotify">דרך ספוטיפיי</button></div>
+        </label>
         <label>גניבה שווה
           <div class="seg" data-k="steal"><button data-v="1">ניקוד מלא</button><button data-v="0.5">חצי</button></div>
         </label>
@@ -720,7 +723,7 @@ const standalone = matchMedia('(display-mode: standalone)').matches || navigator
 
 /* ============ הגדרות שנשמרות ============ */
 const DEF = { players: ['אני', 'היא'], src: 'deezer', subs: ['he_6070', 'he_80s', 'he_90s', 'he_rock', 'r_classic', 'r_80s', 'r_90s'], pls: [],
-  cfg: { order: 'turns', end: 'points', limit: 30, steal: 1, pA: 2, pT: 2, pD: 1, pen: 2 } };
+  cfg: { via: 'game', order: 'turns', end: 'points', limit: 30, steal: 1, pA: 2, pT: 2, pD: 1, pen: 2 } };
 const ST = Object.assign({}, DEF, LS.get('setup', {}));
 ST.cfg = Object.assign({}, DEF.cfg, ST.cfg);
 ST.subs = ST.subs.filter(k => Object.values(LIB).some(g => g.subs[k]));
@@ -842,13 +845,21 @@ const DZ = {
 const aud = $('aud');
 // שהטלפון לא יציג את שם השיר בהתראת הניגון
 function hideMeta() { try { if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: 'פטולי אימפריה', artist: '? ? ?' }); } catch (e) {} }
+const spOn = () => ST.src === 'spotify' && !!SP.tok;
 const PL = {
   stopT: null, token: 0, seq: 0,
-  async prep(s) { return ST.src === 'spotify' ? SP.find(s) : DZ.find(s); },
+  mode() { return ST.cfg.via === 'spotify' && spOn() ? 'spotify' : 'deezer'; },
+  // הקטעים מתנגנים בתוך המשחק (קטע של 30 שניות), כך שספוטיפיי לא מציג את שם השיר
+  async prep(s) {
+    if (this.mode() === 'spotify') return s.uri ? { uri: s.uri, img: s.img } : SP.find(s);
+    const d = await DZ.find(s);
+    return d ? { prev: d.prev, img: s.img || d.img, uri: s.uri } : null;
+  },
   async play(t, secs) { // secs = כמה שניות מההתחלה; null = בלי לעצור
     const my = ++this.token; clearTimeout(this.stopT);
     $('front').classList.add('spin');
-    if (ST.src !== 'spotify') {
+    if (t.prev && !(secs == null && spOn())) {
+      this.sp = false;
       aud.src = t.prev; aud.currentTime = 0;
       hideMeta();
       await aud.play();
@@ -857,6 +868,8 @@ const PL = {
       else aud.onended = () => $('front').classList.remove('spin');
       return;
     }
+    if (!t.uri) { const f = await SP.find(G.cur); if (!f) { $('front').classList.remove('spin'); throw new Error('השיר לא נמצא בספוטיפיי'); } t.uri = f.uri; }
+    this.sp = true; aud.pause();
     if (SP.sdk && SP.sdk.activateElement) { try { await SP.sdk.activateElement(); } catch (e) {} }
     const d = await SP.device(), dev = d.id;
     this.devName = d.name;
@@ -880,7 +893,8 @@ const PL = {
   stop() {
     this.token++; clearTimeout(this.stopT);
     $('front').classList.remove('spin');
-    if (ST.src !== 'spotify') { aud.pause(); return; }
+    aud.pause();
+    if (!this.sp) return;
     if (SP.sdk && this.dev === SP.sdkDev) SP.sdk.pause().catch(() => {});
     else if (this.dev) SP.api('/me/player/pause?device_id=' + encodeURIComponent(this.dev), { method: 'PUT' }).catch(() => {});
   }
@@ -1001,7 +1015,7 @@ async function renderSrc() {
   $('spCopy').classList.toggle('hide', !on || standalone);
   $('codeBox').classList.toggle('hide', on);
   if (!SP.cid && !on) $('spHelp').open = true;
-  $('spStatus').textContent = on ? 'מחובר' : 'דורש Premium. מנגן שירים מלאים';
+  $('spStatus').textContent = on ? 'מחובר' : 'לפלייליסטים שלכם ולשמיעת השיר המלא אחרי החשיפה';
   renderMap();
   if (on) { try { const m = await SP.me(); $('spStatus').textContent = 'מחובר כ־' + (m.display_name || m.id); } catch (e) { $('spStatus').textContent = 'החיבור פג. התחברו שוב'; } }
 }
@@ -1059,7 +1073,7 @@ const FIELDS = [['a', 'זמר / להקה', 'pA'], ['t', 'שם השיר', 'pT'], 
 
 // החפיסה: כל שטח שנכבש (וכל פלייליסט) מקבל משקל שווה, ובתוכו השירים מעורבבים
 async function buildDeck() {
-  const recent = new Set(LS.get('recent', [])), miss = new Set(LS.get('miss_' + ST.src, []));
+  const recent = new Set(LS.get('recent', [])), miss = new Set(LS.get('miss_' + PL.mode(), []));
   const groups = [];
   for (const g of Object.values(LIB)) for (const [k, s] of Object.entries(g.subs)) if (ST.subs.includes(k)) groups.push(s.list);
   if (ST.src === 'spotify' && SP.tok && ST.pls.length) {
@@ -1126,9 +1140,9 @@ async function nextRound() {
     const s = G.deck.shift();
     if (!s) break;
     try {
-      const t = s.uri ? { uri: s.uri, img: s.img } : await PL.prep(s);
+      const t = await PL.prep(s);
       if (t) { G.cur = s; G.track = t; break; }
-      if (!s.uri) { const m = LS.get('miss_' + ST.src, []); m.push(s.key); LS.set('miss_' + ST.src, m.slice(-500)); }
+      if (!s.uri) { const m = LS.get('miss_' + PL.mode(), []); m.push(s.key); LS.set('miss_' + PL.mode(), m.slice(-500)); }
     } catch (e) {
       if (e.status === 403 && ST.src === 'spotify') { $('ui').innerHTML = `<div class="hint">ספוטיפיי חסם את הבקשה (${esc(e.message)}). ודאו שהחשבון Premium ושהמשתמש מופיע ב־User Management.</div>`; return; }
       if (e.message === 'net' || e.message === 'timeout' || e instanceof TypeError) { $('ui').innerHTML = '<div class="hint">אין חיבור לשירות המוזיקה. בדקו את האינטרנט ונסו שוב.</div><div class="acts"><button class="main" id="retry">נסו שוב</button></div>'; $('retry').onclick = () => { G.round--; G.deck.unshift(s); nextRound(); }; return; }
@@ -1144,7 +1158,7 @@ function renderListen(msg) {
   const c = ST.cfg, who = G.first != null ? G.players[G.first].name : null;
   let html = `<div class="plays">${LEVELS.map((s, i) => `<button data-lv="${i}" class="${i < G.level ? 'lit' : ''}" ${i > G.level ? 'disabled' : ''}>▶ ${s} שנ׳</button>`).join('')}<button id="stop" aria-label="עצירה">■</button></div>`;
   if (msg) html += `<div class="hint">${msg}</div>`;
-  if (ST.src === 'spotify') html += `<div class="row small mute" style="justify-content:center">מנגן ב: <b style="color:var(--ink)">${esc(ST.devName || PL.devName || 'בחירה אוטומטית')}</b><button class="x" id="pickDev" style="min-width:auto;color:var(--gold)">החלפת מכשיר</button></div>`;
+  if (PL.mode() === 'spotify') html += `<div class="row small mute" style="justify-content:center">מנגן ב: <b style="color:var(--ink)">${esc(ST.devName || PL.devName || 'בחירה אוטומטית')}</b><button class="x" id="pickDev" style="min-width:auto;color:var(--gold)">החלפת מכשיר</button></div>`;
   if (c.order === 'buzz' && G.first == null) {
     html += `<div class="buzz">${G.players.map((p, i) => p.out ? '' : `<button data-buzz="${i}">${esc(p.name)}<br><small>אני יודע/ת!</small></button>`).join('')}</div>
       <div class="acts"><button id="nobody">אף אחד לא יודע, חשפו</button></div>`;
@@ -1155,6 +1169,8 @@ function renderListen(msg) {
   $('ui').innerHTML = html;
 }
 
+const fullBtn = () => spOn() ? '<button id="full">▶ כל השיר בספוטיפיי</button>' : '<button id="full">▶ לשמוע עוד</button>';
+const devRow = () => spOn() ? `<div class="row small mute" style="justify-content:center">ספוטיפיי מנגן ב: <b style="color:var(--ink)">${esc(ST.devName || PL.devName || 'בחירה אוטומטית')}</b><button class="x" id="pickDev" style="min-width:auto;color:var(--gold)">החלפת מכשיר</button></div>` : '';
 async function pickDevice() {
   let d = [];
   try { d = await SP.devices(); } catch (e) { toast('לא הצלחתי לקבל את רשימת המכשירים: ' + e.message, 4000); return; }
@@ -1170,6 +1186,8 @@ async function doPlay(lv) {
     if (e.nodevice) renderListen('לא נמצא מכשיר ספוטיפיי פעיל. פתחו את אפליקציית ספוטיפיי, נגנו משהו לשנייה ועצרו, וחזרו לכאן.');
     else if (e.notplaying) renderListen(`ספוטיפיי קיבל את השיר אבל הוא לא התחיל להתנגן ב־<b>${esc(PL.devName)}</b>. פתחו את אפליקציית ספוטיפיי בטלפון, נגנו בה משהו לשנייה, חזרו לכאן ונסו שוב. אם המכשיר לא נכון, לחצו "החלפת מכשיר".`);
     else if (e.reason === 'PREMIUM_REQUIRED') renderListen('ספוטיפיי מאפשר לשלוט בניגון רק מחשבון Premium.');
+    else if (e.name === 'NotAllowedError') renderListen('הטלפון חסם את הניגון. לחצו שוב על הכפתור.');
+    else if (e.name === 'NotSupportedError' || e.name === 'AbortError') renderListen('הקטע לא נטען. לחצו שוב, או עברו לשיר הבא.');
     else renderListen('הניגון נכשל: ' + esc(e.message));
   } finally { G.busy = false; }
 }
@@ -1185,7 +1203,7 @@ $('ui').addEventListener('click', e => {
   else if (b.id === 'next') nextRound();
   else if (b.id === 'pickDev') pickDevice();
   else if (b.dataset.dev != null) { ST.devName = b.dataset.dev; save(); PL.devName = ''; renderListen(); toast(ST.devName ? 'מעכשיו מנגן ב־' + ST.devName : 'בחירה אוטומטית'); }
-  else if (b.id === 'full') PL.play(G.track, null).catch(err => toast(err.message));
+  else if (b.id === 'full') PL.play(G.track, null).catch(err => { $('front').classList.remove('spin'); toast(err.nodevice ? 'לא נמצא מכשיר ספוטיפיי. פתחו את אפליקציית ספוטיפיי ונסו שוב' : err.message, 4500); });
 });
 
 function reveal() {
@@ -1196,7 +1214,7 @@ function reveal() {
     <button class="ed" id="edBtn">משהו לא מדויק? תיקון</button></div>`;
   $('flip').classList.add('open');
   $('edBtn').onclick = () => { $('eA').value = s.a; $('eT').value = s.t; $('eY').value = s.y || ''; $('editBox').classList.remove('hide'); };
-  if (G.first == null) { $('ui').innerHTML = `<div class="hint">אף אחד לא זיהה הפעם. אין נקודות.</div><div class="acts"><button id="full">▶ לשמוע עוד</button><button class="main" id="next">לשיר הבא</button></div>`; return; }
+  if (G.first == null) { $('ui').innerHTML = `<div class="hint">אף אחד לא זיהה הפעם. אין נקודות.</div><div class="acts">${fullBtn()}<button class="main" id="next">לשיר הבא</button></div>${devRow()}`; return; }
   renderScore();
 }
 $('eCancel').onclick = () => $('editBox').classList.add('hide');
@@ -1219,7 +1237,7 @@ function renderScore() {
     return `<div class="srow"><h4><b>${label}</b> · מי ידע?</h4><div class="opts">${opts.join('')}</div></div>`;
   }).join('');
   const ready = FIELDS.every(([k]) => G.marks[k]);
-  $('ui').innerHTML = `<div class="score">${rows}</div><div class="acts"><button id="full">▶ לשמוע עוד</button><button class="main" id="confirm" ${ready ? '' : 'disabled'}>עדכון ניקוד</button></div>`;
+  $('ui').innerHTML = `<div class="score">${rows}</div><div class="acts">${fullBtn()}<button class="main" id="confirm" ${ready ? '' : 'disabled'}>עדכון ניקוד</button></div>${devRow()}`;
 }
 
 function applyScore() {
@@ -1240,7 +1258,7 @@ function applyScore() {
   toast(msg || gains || 'אין שינוי בניקוד', 3200);
   const done = (c.end === 'points' && P.some(p => p.score >= c.limit)) || (c.end === 'rounds' && G.round >= c.limit) || (c.end === 'misses' && alive().length <= 1);
   if (done) { setTimeout(finish, 1400); $('ui').innerHTML = '<div class="hint">הקרב הסתיים!</div>'; return; }
-  $('ui').innerHTML = `<div class="acts"><button id="full">▶ לשמוע עוד</button><button class="main" id="next">לשיר הבא</button></div>`;
+  $('ui').innerHTML = `<div class="acts">${fullBtn()}<button class="main" id="next">לשיר הבא</button></div>${devRow()}`;
 }
 
 function finish() {
