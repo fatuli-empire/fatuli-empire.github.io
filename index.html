@@ -34,6 +34,7 @@ input{background:var(--sea);border:1px solid var(--line);border-radius:12px;padd
 .small{font-size:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .toast{position:fixed;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90vw;background:var(--gold);color:#1b1505;font-weight:700;padding:12px 20px;border-radius:99px;z-index:20;box-shadow:0 8px 30px #0008;text-align:center}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;box-shadow:0 0 0 2px #0b2a35}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -41,16 +42,20 @@ input{background:var(--sea);border:1px solid var(--line);border-radius:12px;padd
 
 <!-- ============ מסך פתיחה והגדרות ============ -->
 <style>
-.hero{text-align:center;padding:22px 16px 6px}
+.hero{text-align:center;padding:22px 16px 6px;position:relative}
 .crest{width:64px;height:64px;margin:0 auto 6px;display:block}
 .hero h1{font-size:clamp(40px,11vw,60px);color:var(--gold);letter-spacing:.01em}
 .hero p{margin:6px 0 0;color:var(--mute)}
+.langs{position:absolute;top:12px;inset-inline-end:12px;display:flex;gap:6px}
+.langs button{min-height:36px;padding:6px;background:var(--sea2);border:2px solid transparent;border-radius:10px;display:grid;place-items:center}
+.langs button[aria-pressed=true]{border-color:var(--gold)}
+.langs svg{width:30px;height:20px;display:block;border-radius:3px}
 .sec{background:var(--sea2);border-radius:22px;padding:18px;margin-top:16px}
 .sec h2{font-size:24px;margin-bottom:12px}
 .plist{display:grid;gap:8px}
 .plist .row{flex-wrap:nowrap}
 .x{background:transparent;color:var(--mute);min-width:44px;padding:0}
-.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.src,.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .srcc{background:var(--card);border:2px solid transparent;border-radius:16px;padding:14px;text-align:start;display:block;width:100%}
 .srcc[aria-pressed=true]{border-color:var(--gold)}
 .srcc b{display:block;font-size:18px}
@@ -63,31 +68,43 @@ code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:
 .seg{display:flex;background:var(--sea);border-radius:12px;padding:3px;gap:3px}
 .seg button{flex:1;background:transparent;min-height:40px;padding:6px 8px;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--gold);color:#1b1505;font-weight:700}
-.startbar{position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0b2a3500,var(--sea) 35%);display:flex;justify-content:center;z-index:5}
-.startbar button{width:min(520px,100%);font-size:21px;min-height:58px;font-family:"Suez One",Rubik,serif;font-weight:400}
+.startbar{position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0b2a3500,var(--sea) 35%);display:flex;justify-content:center;gap:8px;flex-wrap:wrap;z-index:5}
+.startbar button{flex:1 1 220px;max-width:520px;font-size:21px;min-height:58px;font-family:"Suez One",Rubik,serif;font-weight:400}
 .install{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;margin-top:12px}
 .install p{margin:0;flex:1;font-size:14px}
 </style>
 <section id="setup">
   <header class="hero">
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="he" aria-label="עברית"><svg viewBox="0 0 220 160" aria-hidden="true"><rect width="220" height="160" fill="#fff"/><rect y="15" width="220" height="25" fill="#0038b8"/><rect y="120" width="220" height="25" fill="#0038b8"/><path d="M110 50l26 45h-52zM110 110l-26-45h52z" fill="none" stroke="#0038b8" stroke-width="7"/></svg></button>
+      <button data-lang="en" aria-label="English"><svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#c8102e" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg></button>
+    </div>
     <svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="24" fill="#111"/><circle cx="32" cy="36" r="18" fill="none" stroke="#2b2b2b" stroke-width="2"/><circle cx="32" cy="36" r="12" fill="none" stroke="#2b2b2b" stroke-width="2"/><circle cx="32" cy="36" r="7" fill="#ffc94a"/><path d="M14 16l6 8 6-10 6 10 6-10 6 10 6-8-3 12H17z" fill="#ffc94a"/></svg>
-    <h1>פטולי אימפריה</h1>
-    <p>כובשים את מפת המוזיקה, שיר אחרי שיר</p>
+    <h1 data-t="title"></h1>
+    <p data-t="tagline"></p>
   </header>
   <div class="wrap">
-    <div id="installBox" class="install hide"><p id="installTxt"></p><button id="installBtn" class="main hide">התקנה</button><button id="installX" class="x" aria-label="סגירה">✕</button></div>
+    <div id="installBox" class="install hide"><p id="installTxt"></p><button id="installBtn" class="main hide" data-t="install"></button><button id="installX" class="x" data-ta="close">✕</button></div>
 
     <div class="sec">
-      <h2>השחקנים</h2>
+      <h2 data-t="modeH"></h2>
+      <div class="modes">
+        <button class="srcc" id="modeFree"><b data-t="modeFree"></b><span class="small mute" data-t="modeFreeD"></span></button>
+        <button class="srcc" id="modeCamp"><b data-t="modeCamp"></b><span class="small mute" data-t="modeCampD"></span></button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2 data-t="playersH"></h2>
       <div class="plist" id="plist"></div>
-      <button id="addP" style="margin-top:8px">+ שחקן נוסף</button>
+      <button id="addP" style="margin-top:8px" data-t="addP"></button>
     </div>
 
     <!-- ===== המפה ===== -->
     <style>
     .mapsec{padding:14px 10px 12px}
     .mapsec h2{padding:0 8px}
-    #mapSvg{display:block;width:100%;height:auto;max-height:78vh;margin:6px auto 0;touch-action:manipulation}
+    .mapsvg{display:block;width:100%;height:auto;max-height:78vh;margin:6px auto 0;touch-action:manipulation}
     .t{fill:var(--c);fill-opacity:.22;stroke:#0b2a35;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .25s}
     .t.on{fill-opacity:1}
     .t:focus-visible{outline:none;stroke:#fff;stroke-width:3}
@@ -107,76 +124,107 @@ code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:
     .pls button{display:flex;justify-content:space-between;text-align:start;gap:10px;border:2px solid transparent}
     .pls button[aria-pressed=true]{border-color:#6fe3a5;background:#1d5a4c}
     .scrim{position:fixed;inset:0;background:#0008;z-index:14}
+    .note{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 8px 0;font-size:14px}
     </style>
     <div class="sec mapsec">
-      <h2>מפת הכיבושים</h2>
-      <p class="small mute" style="margin:-6px 8px 0">לחצו על שטחים כדי לכבוש אותם. לחיצה על שם היבשת כובשת את כולה.</p>
-      <svg id="mapSvg" viewBox="0 0 400 600" role="group" aria-label="מפת ז'אנרים"></svg>
-      <div class="maptally"><span id="tally"></span><button id="clearMap" class="x" style="min-width:auto;font-size:14px">ניקוי המפה</button></div>
+      <h2 data-t="mapH"></h2>
+      <p class="small mute" style="margin:-6px 8px 0" id="mapHint" data-t="mapHint"></p>
+      <div id="campNote" class="note hide" data-t="mapCampNote"></div>
+      <div id="freeMap">
+        <svg id="mapSvg" class="mapsvg" viewBox="0 0 400 600" role="group" data-ta="mapH"></svg>
+        <div class="maptally"><span id="tally"></span><button id="clearMap" class="x" style="min-width:auto;font-size:14px" data-t="clearMap"></button></div>
+      </div>
     </div>
 
     <div class="sec">
-      <h2>מאיפה מגיעה המוזיקה</h2>
+      <h2 data-t="srcH"></h2>
       <div class="src">
-        <button class="srcc" id="srcSp" aria-pressed="false"><b>ספוטיפיי</b><span class="small mute" id="spStatus">לא מחובר</span></button>
-        <button class="srcc" id="srcDz" aria-pressed="false"><b>בלי חשבון</b><span class="small mute">עובד מיד, בלי התחברות. הקטעים מתנגנים בתוך המשחק</span></button>
+        <button class="srcc" id="srcSp" aria-pressed="false"><b data-t="spotify"></b><span class="small mute" id="spStatus"></span></button>
+        <button class="srcc" id="srcDz" aria-pressed="false"><b data-t="noAcc"></b><span class="small mute" data-t="noAccD"></span></button>
       </div>
       <div id="spBox" class="hide" style="margin-top:12px">
         <div class="row">
-          <button class="main" id="spLogin">התחברות לספוטיפיי</button>
-          <button id="spCopy" class="hide">העתקת קוד חיבור</button>
-          <button id="spLogout" class="hide">התנתקות</button>
+          <button class="main" id="spLogin" data-t="spLogin"></button>
+          <button id="spCopy" class="hide" data-t="spCopy"></button>
+          <button id="spLogout" class="hide" data-t="spLogout"></button>
         </div>
         <details id="spHelp">
-          <summary>הגדרה חד־פעמית (כ־5 דקות)</summary>
+          <summary data-t="setupSum"></summary>
           <ol class="small">
-            <li>היכנסו ל־developer.spotify.com/dashboard עם חשבון ה־Premium ולחצו Create app.</li>
-            <li>בשדה Redirect URI הדביקו בדיוק את הכתובת: <code id="redir"></code></li>
-            <li>סמנו Web API וגם Web Playback SDK ושמרו.</li>
-            <li>העתיקו את ה־Client ID והדביקו כאן:</li>
+            <li data-t="s1"></li>
+            <li><span data-t="s2"></span> <code id="redir" dir="ltr"></code></li>
+            <li data-t="s3"></li>
+            <li data-t="s4"></li>
           </ol>
           <input id="cid" placeholder="Client ID" autocomplete="off" spellcheck="false" dir="ltr">
         </details>
         <details id="codeBox">
-          <summary>התחברתם בדפדפן ורוצים להעביר לאפליקציה?</summary>
-          <p class="small mute">באייפון, האפליקציה מהמסך הראשי והדפדפן לא חולקים התחברות. התחברו בספארי, לחצו שם "העתקת קוד חיבור", והדביקו כאן:</p>
-          <div class="row" style="flex-wrap:nowrap"><input id="codeIn" placeholder="קוד חיבור" dir="ltr" autocomplete="off"><button class="main" id="codeGo">חיבור</button></div>
+          <summary data-t="codeSum"></summary>
+          <p class="small mute" data-t="codeP"></p>
+          <div class="row" style="flex-wrap:nowrap"><input id="codeIn" data-tp="codePh" dir="ltr" autocomplete="off"><button class="main" id="codeGo" data-t="codeGo"></button></div>
         </details>
       </div>
     </div>
 
     <div class="sec">
-      <h2>חוקי הקרב</h2>
+      <h2 data-t="rulesH"></h2>
       <div class="rules">
-        <label>מי עונה ראשון
-          <div class="seg" data-k="order"><button data-v="turns">לפי תורות</button><button data-v="buzz">מי שלוחץ ראשון</button></div>
+        <label><span data-t="order"></span>
+          <div class="seg" data-k="order"><button data-v="turns" data-t="turns"></button><button data-v="buzz" data-t="buzz"></button></div>
         </label>
-        <label>המשחק נגמר
-          <div class="seg" data-k="end"><button data-v="points">בנקודות</button><button data-v="misses">בטעויות</button><button data-v="rounds">בסבבים</button></div>
+        <label id="endLbl"><span data-t="endL"></span>
+          <div class="seg" data-k="end"><button data-v="points" data-t="endP"></button><button data-v="misses" data-t="endM"></button><button data-v="rounds" data-t="endR"></button></div>
         </label>
-        <label id="limLbl"><span id="limTxt">עד כמה נקודות</span><input type="number" id="limit" min="1" max="999" inputmode="numeric"></label>
-        <label>ניגון הקטעים
-          <div class="seg" data-k="via"><button data-v="game">בתוך המשחק, בלי לחשוף</button><button data-v="spotify">דרך ספוטיפיי</button></div>
+        <label id="limLbl"><span id="limTxt"></span><input type="number" id="limit" min="1" max="999" inputmode="numeric"></label>
+        <label id="batLbl"><span data-t="battleL"></span><input type="number" id="battle" min="1" max="99" inputmode="numeric"></label>
+        <label><span data-t="via"></span>
+          <div class="seg" data-k="via"><button data-v="game" data-t="viaGame"></button><button data-v="spotify" data-t="viaSp"></button></div>
         </label>
-        <label>גניבה שווה
-          <div class="seg" data-k="steal"><button data-v="1">ניקוד מלא</button><button data-v="0.5">חצי</button></div>
+        <label><span data-t="stealL"></span>
+          <div class="seg" data-k="steal"><button data-v="1" data-t="fullPts"></button><button data-v="0.5" data-t="half"></button></div>
         </label>
-        <label>נקודות לזמר<input type="number" id="pA" min="0" max="20" inputmode="numeric"></label>
-        <label>נקודות לשם השיר<input type="number" id="pT" min="0" max="20" inputmode="numeric"></label>
-        <label>נקודות לעשור<input type="number" id="pD" min="0" max="20" inputmode="numeric"></label>
-        <label>פוג: עונש על פספוס של הכל<input type="number" id="pen" min="0" max="20" inputmode="numeric"></label>
+        <label><span data-t="pA"></span><input type="number" id="pA" min="0" max="20" inputmode="numeric"></label>
+        <label><span data-t="pT"></span><input type="number" id="pT" min="0" max="20" inputmode="numeric"></label>
+        <label><span data-t="pD"></span><input type="number" id="pD" min="0" max="20" inputmode="numeric"></label>
+        <label><span data-t="pen"></span><input type="number" id="pen" min="0" max="20" inputmode="numeric"></label>
       </div>
     </div>
   </div>
-  <div class="startbar"><button class="main" id="start">לקרב!</button></div>
+  <div class="startbar"><button id="resume" class="hide" data-t="resume"></button><button class="main" id="start"></button></div>
 </section>
 <div id="scrim" class="scrim hide"></div>
-<div id="sheet" class="sheet hide" role="dialog" aria-label="הפלייליסטים שלי">
-  <h3>האי שלי</h3>
-  <p class="small mute" style="margin:0">פלייליסטים שבבעלותכם בספוטיפיי. רוצים פלייליסט של מישהו אחר? העתיקו אותו לפלייליסט חדש משלכם באפליקציית ספוטיפיי.</p>
+<div id="sheet" class="sheet hide" role="dialog" data-ta="island">
+  <h3 data-t="island"></h3>
+  <p class="small mute" style="margin:0" data-t="sheetP"></p>
   <div class="pls" id="plsList"></div>
-  <button class="main" id="sheetDone" style="width:100%">סיום</button>
+  <button class="main" id="sheetDone" style="width:100%" data-t="done"></button>
 </div>
+
+<!-- ============ מסך המערכה ============ -->
+<style>
+#camp{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.camphead{text-align:center;padding:18px 16px 4px}
+.camphead h2{font-size:clamp(26px,7vw,36px);color:var(--gold)}
+.camphead p{margin:6px auto 0;max-width:520px;font-size:17px}
+#campSvg .t{fill-opacity:.13;cursor:default}
+#campSvg .t.on{fill-opacity:1}
+#campSvg .t.sel{fill-opacity:.4;cursor:pointer;stroke:var(--gold);stroke-width:2.2;stroke-dasharray:6 4;animation:march 1s linear infinite}
+#campSvg .t.pick{fill-opacity:.95;stroke:#fff;stroke-width:3.2;stroke-dasharray:none}
+#campSvg .ban{cursor:default}
+@keyframes march{to{stroke-dashoffset:-20}}
+.stand{display:grid;gap:6px;padding:10px 16px;max-width:560px;margin:0 auto;width:100%}
+.stand div{display:flex;justify-content:space-between;align-items:center;background:var(--sea2);border-radius:12px;padding:8px 12px}
+.stand b{font-family:"Suez One",serif;font-weight:400;font-size:20px}
+.campbar{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0b2a3500,var(--sea) 35%);max-width:640px;width:100%;margin:0 auto}
+.campbar button{flex:1}
+#campGo{flex:2;font-family:"Suez One",serif;font-weight:400;font-size:18px;line-height:1.2}
+</style>
+<section id="camp" class="hide">
+  <div class="camphead"><h2 data-t="campTitle"></h2><p id="campMsg"></p></div>
+  <div style="padding:0 10px;max-width:560px;margin:0 auto;width:100%"><svg id="campSvg" class="mapsvg" viewBox="0 0 400 600" role="group" data-ta="campTitle"></svg></div>
+  <div class="stand" id="stand"></div>
+  <div class="campbar"><button id="campBack" data-t="campBack"></button><button id="campEnd" data-t="campEnd"></button><button class="main" id="campGo" disabled></button></div>
+</section>
 
 <!-- ============ המשחק ============ -->
 <style>
@@ -204,8 +252,8 @@ code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:
 .back .ar{font-size:clamp(17px,4.2vw,22px);font-weight:700;margin-top:4px}
 .back .yr{margin-top:10px;display:inline-block;background:#1b1505;color:var(--gold);border-radius:99px;padding:4px 12px;font-weight:700}
 .back .ed{background:transparent;color:#1b1505;font-size:13px;min-height:32px;padding:4px 0;text-decoration:underline;display:block}
-.plays{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px}
-.plays button{font-weight:700;white-space:nowrap;padding:10px 6px}
+.plays{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:6px}
+.plays button{font-weight:700;white-space:nowrap;padding:10px 4px;font-size:15px}
 .plays .lit{background:var(--gold);color:#1b1505}
 .hint{background:var(--sea2);border-radius:16px;padding:14px;text-align:center}
 .hint b{color:var(--gold)}
@@ -227,15 +275,15 @@ code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:
 </style>
 <section id="game" class="hide">
   <div class="board" id="board"></div>
-  <div class="top"><span class="small mute" id="meta"></span><button id="quit">יציאה</button></div>
+  <div class="top"><span class="small mute" id="meta"></span><button id="quit" data-t="quit"></button></div>
   <div class="stage">
     <div class="cardbox"><div class="flip" id="flip">
       <div class="face front" id="front"><div class="vinyl"></div></div>
       <div class="face back" id="back"></div>
     </div></div>
     <div id="editBox" class="edit hide">
-      <input id="eA" placeholder="זמר / להקה"><input id="eT" placeholder="שם השיר"><input id="eY" placeholder="שנה" inputmode="numeric">
-      <div class="acts"><button class="main" id="eSave">שמירת תיקון</button><button id="eCancel">ביטול</button></div>
+      <input id="eA" data-tp="fA"><input id="eT" data-tp="fT"><input id="eY" data-tp="year" inputmode="numeric">
+      <div class="acts"><button class="main" id="eSave" data-t="eSave"></button><button id="eCancel" data-t="cancel"></button></div>
     </div>
     <div id="ui"></div>
   </div>
@@ -246,15 +294,15 @@ code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:
 #end{min-height:100vh;min-height:100dvh;display:grid;place-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#174556,var(--sea) 70%)}
 #end h1{font-size:clamp(44px,12vw,80px);color:var(--gold)}
 #end ol{list-style:none;padding:0;margin:20px auto;display:grid;gap:8px;width:min(380px,90vw)}
-#end li{background:var(--card);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;font-size:20px}
+#end li{background:var(--card);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-size:20px}
 #end li:first-child{background:var(--gold);color:#1b1505;font-weight:700}
 </style>
 <section id="end" class="hide">
   <svg class="crest" viewBox="0 0 64 40" style="width:96px;height:60px" aria-hidden="true"><path d="M4 8l12 14 16-20 16 20 12-14-6 30H10z" fill="#ffc94a"/></svg>
-  <p style="margin:0;color:var(--mute)">שליט/ת האימפריה</p>
+  <p style="margin:0;color:var(--mute)" id="endLabel"></p>
   <h1 id="winner"></h1>
   <ol id="final"></ol>
-  <div class="row" style="justify-content:center"><button class="main" id="again">עוד קרב</button><button id="toSetup">חזרה למפה</button></div>
+  <div class="row" style="justify-content:center"><button class="main" id="again"></button><button id="toSetup" data-t="toSetup"></button></div>
 </section>
 
 <div id="toast" class="toast hide" role="status"></div>
@@ -688,12 +736,97 @@ Lil Nas X|Old Town Road|2019` }
   }}
 };
 const COLORS = { he: '#ffc94a', rock: '#ff7a59', rap: '#7cc6ff', pls: '#6fe3a5' };
-const SHORT = { he_6070: 'עד 1979', he_80s: 'שנות ה־80', he_90s: 'שנות ה־90', he_00s: 'שנות האלפיים', he_10s: '2010 והלאה', he_rock: 'רוק ישראלי', he_med: 'מזרחית',
-  r_classic: 'רוק קלאסי', r_80s: 'שנות ה־80', r_metal: 'מטאל', r_90s: 'גראנג׳ 90', r_00s: '2000 והלאה',
-  rap_old: 'ראפ קלאסי', rap_new: '2000 והלאה' };
+const CONTS = ['he', 'rock', 'rap'];
 const MAP = {"he": {"coast": "M373.6,168.0L373.3,165.0L372.8,162.0L372.3,159.0L371.9,156.0L371.6,153.0L371.6,149.9L371.8,146.8L372.1,143.6L372.4,140.3L372.5,137.1L372.4,133.8L371.9,130.6L370.9,127.6L369.6,124.6L367.9,121.8L366.0,119.1L363.9,116.6L361.7,114.1L359.5,111.7L357.1,109.4L354.6,107.2L352.0,105.2L349.0,103.4L345.8,101.9L342.3,100.8L338.6,99.9L334.8,99.3L331.0,98.9L327.4,98.5L323.9,98.0L320.7,97.4L317.8,96.6L315.2,95.6L312.7,94.4L310.4,93.0L308.0,91.7L305.6,90.4L303.2,89.3L300.6,88.3L298.0,87.5L295.3,86.8L292.6,86.2L290.0,85.5L287.4,84.7L284.9,83.8L282.3,82.8L279.8,81.7L277.2,80.7L274.6,79.8L271.9,79.2L269.1,78.7L266.4,78.5L263.6,78.4L260.8,78.3L258.0,78.1L255.2,77.8L252.4,77.2L249.4,76.4L246.4,75.4L243.3,74.3L240.2,73.2L236.9,72.3L233.7,71.7L230.4,71.5L227.3,71.7L224.2,72.2L221.2,73.0L218.2,74.0L215.3,75.0L212.4,76.1L209.4,77.1L206.5,78.1L203.5,79.1L200.5,80.3L197.6,81.5L194.8,82.9L192.1,84.5L189.5,86.3L187.0,88.1L184.4,89.9L181.8,91.6L178.9,93.2L175.9,94.6L172.5,95.8L169.0,97.0L165.3,98.3L161.6,99.6L158.0,101.2L154.7,103.0L151.8,105.2L149.2,107.6L146.9,110.3L145.0,113.2L143.3,116.1L141.8,119.2L140.3,122.3L138.9,125.4L137.6,128.5L136.4,131.7L135.5,134.9L134.8,138.2L134.5,141.6L134.6,145.0L135.0,148.4L135.7,151.8L136.6,155.2L137.5,158.5L138.3,161.7L139.0,164.9L139.6,168.0L140.2,171.1L140.8,174.2L141.6,177.2L142.8,180.2L144.3,183.0L146.3,185.8L148.7,188.4L151.4,190.8L154.2,193.1L157.1,195.3L159.9,197.3L162.4,199.4L164.7,201.4L166.8,203.5L168.7,205.5L170.4,207.6L172.1,209.7L173.9,211.7L175.6,213.7L177.4,215.7L179.1,217.6L180.8,219.6L182.2,221.8L183.5,224.1L184.6,226.5L185.5,229.2L186.4,232.1L187.3,234.9L188.4,237.7L189.8,240.4L191.5,242.8L193.6,244.9L195.9,246.6L198.5,248.1L201.2,249.4L203.9,250.5L206.6,251.7L209.3,252.8L212.0,254.1L214.6,255.5L217.2,256.9L219.8,258.2L222.5,259.4L225.4,260.4L228.2,261.2L231.2,261.8L234.2,262.3L237.1,262.8L240.1,263.3L243.0,263.8L246.0,264.6L248.9,265.4L251.9,266.3L254.9,267.1L258.0,267.7L261.1,268.0L264.2,267.9L267.3,267.5L270.3,266.8L273.3,265.8L276.2,264.8L279.1,263.7L282.0,262.9L284.9,262.3L288.0,261.9L291.1,261.7L294.3,261.6L297.6,261.5L300.9,261.3L304.2,261.0L307.4,260.4L310.6,259.7L313.7,258.8L316.8,257.8L320.0,256.7L323.1,255.6L326.3,254.5L329.6,253.4L332.8,252.1L335.9,250.7L338.7,248.9L341.3,246.9L343.5,244.5L345.3,241.7L346.8,238.8L347.9,235.6L348.9,232.5L349.8,229.4L350.8,226.4L352.0,223.6L353.3,220.9L354.8,218.3L356.3,215.7L357.9,213.2L359.4,210.6L360.8,208.0L362.0,205.2L363.0,202.5L363.9,199.7L364.8,196.8L365.7,194.0L366.8,191.3L367.9,188.5L369.2,185.7L370.5,182.9L371.7,180.0L372.7,177.1L373.3,174.1L373.7,171.0Z", "terr": {"he_6070": {"d": "M291.2,91.1L291.4,91.8L288.8,98.5L285.5,99.6L285.1,100.1L279.7,101.3L275.1,111.1L274.7,111.4L274.7,117.2L271.2,126.6L274.3,128.9L276.0,133.7L280.4,135.6L281.5,141.9L287.7,141.2L285.4,153.9L286.3,154.1L290.5,154.8L292.1,159.5L299.1,168.0L299.8,168.4L301.7,168.9L305.6,164.2L307.5,162.0L312.2,161.9L315.9,158.9L325.5,162.2L326.2,163.5L336.1,162.5L337.6,160.3L337.3,152.4L350.8,155.6L353.9,151.5L359.5,150.0L364.3,150.5L366.6,148.9L370.2,142.8L370.8,142.2L372.2,142.8L372.4,140.3L372.5,137.1L372.4,133.8L371.9,130.6L370.9,127.6L369.6,124.6L367.9,121.8L366.0,119.1L363.9,116.6L361.7,114.1L359.5,111.7L357.1,109.4L354.6,107.2L352.0,105.2L349.0,103.4L345.8,101.9L342.3,100.8L338.6,99.9L334.8,99.3L331.0,98.9L327.4,98.5L323.9,98.0L320.7,97.4L317.8,96.6L315.2,95.6L312.7,94.4L310.4,93.0L308.0,91.7L305.6,90.4L303.2,89.3L300.6,88.3L298.0,87.5L295.3,86.8L293.6,86.4Z", "x": 316.7, "y": 128.0}, "he_80s": {"d": "M249.1,261.2L246.6,257.7L247.1,255.9L250.0,250.7L245.4,245.6L246.8,243.0L249.4,241.3L252.5,235.4L253.6,234.4L263.4,232.5L264.1,231.4L264.1,230.5L262.3,226.3L252.1,220.4L250.6,219.0L253.4,210.6L256.8,207.7L253.7,197.7L252.1,197.8L238.8,206.5L236.5,199.1L240.9,192.1L240.7,190.7L231.4,188.4L229.9,183.1L228.5,182.2L223.5,183.5L221.3,176.5L217.5,176.8L214.6,173.2L210.5,173.6L208.8,175.8L208.7,177.0L205.0,180.1L199.3,179.9L197.3,182.8L197.2,182.9L197.0,183.2L195.4,187.7L190.3,190.6L189.5,192.0L188.3,193.4L185.4,195.1L182.8,193.6L180.3,192.3L179.2,191.5L164.7,195.8L164.7,195.8L165.9,200.5L164.4,201.2L164.7,201.4L166.8,203.5L168.7,205.5L170.4,207.6L172.1,209.7L173.9,211.7L175.6,213.7L177.4,215.7L179.1,217.6L180.8,219.6L182.2,221.8L183.5,224.1L184.6,226.5L185.5,229.2L186.4,232.1L187.3,234.9L188.4,237.7L189.8,240.4L191.5,242.8L193.6,244.9L195.9,246.6L198.5,248.1L201.2,249.4L203.9,250.5L206.6,251.7L209.3,252.8L212.0,254.1L214.6,255.5L217.2,256.9L219.8,258.2L222.5,259.4L225.4,260.4L228.2,261.2L231.2,261.8L234.2,262.3L237.1,262.8L240.1,263.3L243.0,263.8L243.4,263.9Z", "x": 214.5, "y": 223.1}, "he_90s": {"d": "M165.9,200.5L164.7,195.8L164.7,195.8L179.2,191.5L180.3,192.3L182.8,193.6L185.4,195.1L188.3,193.4L189.5,192.0L190.3,190.6L195.4,187.7L197.0,183.2L197.2,182.9L197.3,182.8L199.3,179.9L205.0,180.1L208.7,177.0L208.8,175.8L210.5,173.6L214.6,173.2L217.0,171.4L218.1,168.9L215.8,162.7L217.9,161.3L218.0,160.3L215.0,150.4L220.3,146.7L220.2,146.4L208.8,134.7L209.1,131.7L210.9,129.4L211.0,129.2L210.9,127.4L208.1,117.7L201.8,118.2L200.4,117.8L195.8,117.1L197.1,108.3L195.2,108.7L185.6,107.0L186.3,105.4L185.1,93.8L182.9,90.9L181.8,91.6L178.9,93.2L175.9,94.6L172.5,95.8L169.0,97.0L165.3,98.3L161.6,99.6L158.0,101.2L154.7,103.0L151.8,105.2L149.2,107.6L146.9,110.3L145.0,113.2L143.3,116.1L141.8,119.2L140.3,122.3L138.9,125.4L137.6,128.5L136.4,131.7L135.5,134.9L134.8,138.2L134.5,141.6L134.6,145.0L135.0,148.4L135.7,151.8L136.6,155.2L137.5,158.5L138.3,161.7L139.0,164.9L139.6,168.0L140.2,171.1L140.8,174.2L141.6,177.2L142.8,180.2L144.3,183.0L146.3,185.8L148.7,188.4L151.4,190.8L154.2,193.1L157.1,195.3L159.9,197.3L162.4,199.4L164.4,201.2Z", "x": 174.6, "y": 151.0}, "he_00s": {"d": "M295.3,185.0L296.9,186.0L301.1,194.7L299.3,199.6L296.0,204.0L297.0,204.8L303.9,209.3L308.4,210.4L310.3,211.6L310.7,215.9L319.3,220.6L321.7,224.5L321.8,225.6L323.0,228.3L321.1,235.8L323.9,237.1L331.8,235.2L336.7,238.3L337.0,241.7L335.8,243.4L332.1,252.4L332.8,252.1L335.9,250.7L338.7,248.9L341.3,246.9L343.5,244.5L345.3,241.7L346.8,238.8L347.9,235.6L348.9,232.5L349.8,229.4L350.8,226.4L352.0,223.6L353.3,220.9L354.8,218.3L356.3,215.7L357.9,213.2L359.4,210.6L360.8,208.0L362.0,205.2L363.0,202.5L363.9,199.7L364.8,196.8L365.7,194.0L366.8,191.3L367.9,188.5L369.2,185.7L370.5,182.9L371.7,180.0L372.7,177.1L373.3,174.1L373.7,171.0L373.6,168.0L373.3,165.0L372.8,162.0L372.3,159.0L371.9,156.0L371.6,153.0L371.6,149.9L371.8,146.8L372.1,143.6L372.2,142.8L370.8,142.2L370.2,142.8L366.6,148.9L364.3,150.5L359.5,150.0L353.9,151.5L350.8,155.6L337.3,152.4L337.6,160.3L336.1,162.5L326.2,163.5L325.5,162.2L315.9,158.9L312.2,161.9L307.5,162.0L305.6,164.2L301.7,168.9L302.6,172.5Z", "x": 334.3, "y": 193.2}, "he_10s": {"d": "M218.0,160.3L217.9,161.3L215.8,162.7L218.1,168.9L217.0,171.4L214.6,173.2L217.5,176.8L221.3,176.5L223.5,183.5L228.5,182.2L229.9,183.1L231.4,188.4L240.7,190.7L240.9,192.1L236.5,199.1L238.8,206.5L252.1,197.8L253.7,197.7L256.8,207.7L263.7,210.0L271.8,201.9L274.3,201.4L278.2,197.3L287.9,199.1L294.3,185.1L295.3,185.0L302.6,172.5L301.7,168.9L299.8,168.4L299.1,168.0L292.1,159.5L290.5,154.8L286.3,154.1L285.4,153.9L287.7,141.2L281.5,141.9L280.4,135.6L276.0,133.7L274.3,128.9L271.2,126.6L260.3,128.6L260.3,129.0L250.3,139.8L245.6,137.0L245.1,137.2L242.1,139.6L242.1,139.6L240.9,145.7L239.6,146.6L232.1,139.9L231.5,142.8L221.0,147.1L220.3,146.7L215.0,150.4Z", "x": 260.3, "y": 168.7}, "he_rock": {"d": "M185.1,93.8L186.3,105.4L185.6,107.0L195.2,108.7L197.1,108.3L195.8,117.1L200.4,117.8L201.8,118.2L208.1,117.7L210.9,127.4L211.0,129.2L210.9,129.4L209.1,131.7L208.8,134.7L220.2,146.4L220.3,146.7L221.0,147.1L231.5,142.8L232.1,139.9L239.6,146.6L240.9,145.7L242.1,139.6L242.1,139.6L245.1,137.2L245.6,137.0L250.3,139.8L260.3,129.0L260.3,128.6L271.2,126.6L274.7,117.2L274.7,111.4L275.1,111.1L279.7,101.3L285.1,100.1L285.5,99.6L288.8,98.5L291.4,91.8L291.2,91.1L293.6,86.4L292.6,86.2L290.0,85.5L287.4,84.7L284.9,83.8L282.3,82.8L279.8,81.7L277.2,80.7L274.6,79.8L271.9,79.2L269.1,78.7L266.4,78.5L263.6,78.4L260.8,78.3L258.0,78.1L255.2,77.8L252.4,77.2L249.4,76.4L246.4,75.4L243.3,74.3L240.2,73.2L236.9,72.3L233.7,71.7L230.4,71.5L227.3,71.7L224.2,72.2L221.2,73.0L218.2,74.0L215.3,75.0L212.4,76.1L209.4,77.1L206.5,78.1L203.5,79.1L200.5,80.3L197.6,81.5L194.8,82.9L192.1,84.5L189.5,86.3L187.0,88.1L184.4,89.9L182.9,90.9Z", "x": 238.0, "y": 106.1}, "he_med": {"d": "M264.1,230.5L264.1,231.4L263.4,232.5L253.6,234.4L252.5,235.4L249.4,241.3L246.8,243.0L245.4,245.6L250.0,250.7L247.1,255.9L246.6,257.7L249.1,261.2L243.4,263.9L246.0,264.6L248.9,265.4L251.9,266.3L254.9,267.1L258.0,267.7L261.1,268.0L264.2,267.9L267.3,267.5L270.3,266.8L273.3,265.8L276.2,264.8L279.1,263.7L282.0,262.9L284.9,262.3L288.0,261.9L291.1,261.7L294.3,261.6L297.6,261.5L300.9,261.3L304.2,261.0L307.4,260.4L310.6,259.7L313.7,258.8L316.8,257.8L320.0,256.7L323.1,255.6L326.3,254.5L329.6,253.4L332.1,252.4L335.8,243.4L337.0,241.7L336.7,238.3L331.8,235.2L323.9,237.1L321.1,235.8L323.0,228.3L321.8,225.6L321.7,224.5L319.3,220.6L310.7,215.9L310.3,211.6L308.4,210.4L303.9,209.3L297.0,204.8L296.0,204.0L299.3,199.6L301.1,194.7L296.9,186.0L295.3,185.0L294.3,185.1L287.9,199.1L278.2,197.3L274.3,201.4L271.8,201.9L263.7,210.0L256.8,207.7L253.4,210.6L250.6,219.0L252.1,220.4L262.3,226.3Z", "x": 291.0, "y": 234.5}}, "top": 71.5, "bottom": 268.0, "cx": 258}, "rock": {"coast": "M198.9,378.0L198.9,375.7L198.9,373.3L198.8,371.0L198.5,368.7L198.0,366.4L197.4,364.1L196.6,361.9L195.7,359.7L195.0,357.5L194.3,355.2L194.0,352.9L193.9,350.5L194.0,347.9L194.4,345.2L194.9,342.3L195.3,339.4L195.5,336.5L195.4,333.6L195.1,330.8L194.4,328.1L193.4,325.5L192.2,323.0L191.0,320.6L189.7,318.1L188.3,315.6L187.0,313.0L185.7,310.3L184.3,307.7L182.7,305.1L181.0,302.6L179.1,300.3L176.9,298.2L174.6,296.2L172.1,294.4L169.6,292.7L167.0,291.1L164.4,289.3L161.9,287.5L159.3,285.7L156.7,283.9L154.0,282.2L151.1,280.8L148.1,279.6L145.0,278.9L141.7,278.7L138.3,278.9L134.9,279.5L131.5,280.4L128.2,281.4L124.9,282.5L121.8,283.5L118.7,284.4L115.8,285.3L112.9,286.1L110.0,286.9L107.2,287.7L104.4,288.7L101.8,289.7L99.1,290.8L96.5,291.8L94.0,292.8L91.4,293.6L88.8,294.2L86.2,294.5L83.4,294.7L80.6,294.7L77.7,294.8L74.9,295.0L72.0,295.4L69.3,296.1L66.8,297.1L64.4,298.4L62.1,299.9L59.9,301.6L57.8,303.3L55.7,304.9L53.5,306.5L51.3,308.0L49.0,309.4L46.7,310.8L44.4,312.2L42.2,313.8L40.1,315.5L38.2,317.4L36.5,319.4L34.9,321.5L33.4,323.6L31.9,325.8L30.3,327.9L28.7,330.0L27.1,332.0L25.5,334.1L24.0,336.3L22.8,338.5L21.8,340.9L21.2,343.5L21.0,346.1L21.1,348.8L21.5,351.5L22.0,354.2L22.4,356.8L22.7,359.3L22.7,361.7L22.5,364.1L22.1,366.4L21.4,368.7L20.8,370.9L20.1,373.3L19.6,375.6L19.1,378.0L18.8,380.4L18.6,382.8L18.4,385.2L18.1,387.7L17.7,390.2L17.3,392.8L16.8,395.4L16.4,398.0L16.2,400.7L16.3,403.3L16.7,405.9L17.5,408.4L18.8,410.7L20.3,412.9L22.1,414.9L24.0,416.9L25.9,418.8L27.6,420.8L29.2,422.8L30.6,425.0L31.9,427.1L33.1,429.4L34.5,431.6L35.9,433.7L37.5,435.8L39.3,437.7L41.2,439.5L43.2,441.2L45.2,442.9L47.3,444.6L49.3,446.3L51.2,448.2L53.1,450.1L55.0,452.0L57.0,453.8L59.2,455.6L61.4,457.1L63.9,458.5L66.4,459.6L69.0,460.6L71.6,461.5L74.3,462.5L76.8,463.6L79.3,465.0L81.7,466.6L84.2,468.4L86.6,470.5L89.2,472.6L91.8,474.7L94.6,476.6L97.5,478.3L100.5,479.7L103.6,480.7L106.8,481.5L110.0,482.1L113.2,482.5L116.5,482.8L119.8,483.0L123.1,483.1L126.4,482.9L129.7,482.5L132.8,481.7L135.9,480.5L138.8,478.9L141.6,476.9L144.1,474.6L146.5,472.2L148.8,469.8L151.1,467.4L153.3,465.2L155.5,463.2L157.8,461.3L160.1,459.6L162.3,457.8L164.5,456.0L166.5,454.0L168.4,451.9L170.0,449.6L171.4,447.1L172.7,444.5L173.8,442.0L174.9,439.5L176.1,437.1L177.2,434.8L178.4,432.5L179.6,430.4L180.8,428.2L181.8,426.0L182.7,423.7L183.4,421.4L184.0,419.0L184.5,416.7L184.9,414.4L185.5,412.2L186.4,410.1L187.4,408.1L188.8,406.2L190.4,404.4L192.1,402.6L193.9,400.7L195.5,398.7L196.9,396.6L197.9,394.4L198.6,392.1L199.0,389.8L199.2,387.4L199.1,385.0L199.1,382.7L199.0,380.3Z", "terr": {"r_classic": {"d": "M106.5,290.7L108.3,291.8L104.9,297.5L105.3,299.9L103.3,304.1L104.8,306.0L105.4,307.6L108.7,308.7L113.6,312.4L117.1,313.5L117.1,321.5L110.8,323.3L106.7,329.2L112.5,334.1L112.8,335.7L112.0,341.3L112.0,341.3L112.4,344.1L120.2,347.2L120.8,351.3L125.1,353.6L127.4,357.6L132.3,356.9L133.0,356.4L139.5,356.3L144.6,351.9L149.4,354.5L152.6,355.6L154.4,357.9L156.9,357.9L163.5,350.7L167.1,352.1L170.5,352.6L171.7,353.6L173.8,353.6L174.0,353.5L178.5,354.3L178.7,354.3L184.8,355.3L186.2,354.1L185.9,343.4L192.9,347.5L194.2,347.1L194.4,345.2L194.9,342.3L195.3,339.4L195.5,336.5L195.4,333.6L195.1,330.8L194.4,328.1L193.4,325.5L192.2,323.0L191.0,320.6L189.7,318.1L188.3,315.6L187.0,313.0L185.7,310.3L184.3,307.7L182.7,305.1L181.0,302.6L179.1,300.3L176.9,298.2L174.6,296.2L172.1,294.4L169.6,292.7L167.0,291.1L164.4,289.3L161.9,287.5L159.3,285.7L156.7,283.9L154.0,282.2L151.1,280.8L148.1,279.6L145.0,278.9L141.7,278.7L138.3,278.9L134.9,279.5L131.5,280.4L128.2,281.4L124.9,282.5L121.8,283.5L118.7,284.4L115.8,285.3L112.9,286.1L110.0,286.9L107.2,287.7L105.6,288.3Z", "x": 150.7, "y": 319.6}, "r_80s": {"d": "M116.1,370.7L114.5,370.7L107.7,369.0L105.3,371.0L101.9,372.5L97.7,378.3L107.0,382.4L107.0,387.0L107.4,390.0L107.9,390.3L111.7,395.7L112.2,396.9L110.1,402.9L111.1,404.2L114.6,405.5L120.1,414.6L120.8,416.4L128.3,414.6L130.6,411.8L136.1,410.8L140.6,412.1L140.6,412.2L140.9,416.6L141.7,419.1L143.7,422.5L146.5,423.1L151.0,420.3L157.1,421.8L158.9,427.8L158.9,429.3L163.5,431.9L165.4,431.0L169.3,430.5L175.6,438.1L176.1,437.1L177.2,434.8L178.4,432.5L179.6,430.4L180.8,428.2L181.8,426.0L182.7,423.7L183.4,421.4L184.0,419.0L184.5,416.7L184.9,414.4L185.5,412.2L186.4,410.1L187.4,408.1L188.8,406.2L190.4,404.4L192.1,402.6L193.9,400.7L195.5,398.7L196.9,396.6L197.9,394.4L198.6,392.1L199.0,389.8L199.2,387.4L199.1,385.0L199.1,382.7L199.0,380.3L198.9,378.0L198.9,375.7L198.9,373.3L198.8,371.0L198.5,368.7L198.0,366.4L197.4,364.1L196.6,361.9L195.7,359.7L195.0,357.5L194.3,355.2L194.0,352.9L193.9,350.5L194.0,347.9L194.2,347.1L192.9,347.5L185.9,343.4L186.2,354.1L184.8,355.3L178.7,354.3L178.5,354.3L174.0,353.5L173.8,353.6L171.7,353.6L170.5,352.6L167.1,352.1L163.5,350.7L156.9,357.9L154.4,357.9L152.6,355.6L149.4,354.5L144.6,351.9L139.5,356.3L133.0,356.4L132.3,356.9L127.4,357.6L125.1,353.6L120.8,351.3L115.9,354.8L115.6,358.1L112.5,359.6Z", "x": 162.1, "y": 389.0}, "r_metal": {"d": "M80.3,451.3L76.8,455.7L72.2,455.7L68.0,460.2L69.0,460.6L71.6,461.5L74.3,462.5L76.8,463.6L79.3,465.0L81.7,466.6L84.2,468.4L86.6,470.5L89.2,472.6L91.8,474.7L94.6,476.6L97.5,478.3L100.5,479.7L103.6,480.7L106.8,481.5L110.0,482.1L113.2,482.5L116.5,482.8L119.8,483.0L123.1,483.1L126.4,482.9L129.7,482.5L132.8,481.7L135.9,480.5L138.8,478.9L141.6,476.9L144.1,474.6L146.5,472.2L148.8,469.8L151.1,467.4L153.3,465.2L155.5,463.2L157.8,461.3L160.1,459.6L162.3,457.8L164.5,456.0L166.5,454.0L168.4,451.9L170.0,449.6L171.4,447.1L172.7,444.5L173.8,442.0L174.9,439.5L175.6,438.1L169.3,430.5L165.4,431.0L163.5,431.9L158.9,429.3L158.9,427.8L157.1,421.8L151.0,420.3L146.5,423.1L143.7,422.5L141.7,419.1L140.9,416.6L140.6,412.2L140.6,412.1L136.1,410.8L130.6,411.8L128.3,414.6L120.8,416.4L120.1,414.6L114.6,405.5L111.1,404.2L109.1,408.7L101.9,416.1L99.4,416.4L98.7,418.2L95.0,422.0L95.4,429.2L90.4,433.0L87.3,434.4L86.2,436.7L82.5,437.6L77.1,443.4L76.9,444.2Z", "x": 121.6, "y": 449.7}, "r_90s": {"d": "M31.7,357.9L32.4,358.9L31.6,363.7L35.5,369.5L36.2,370.5L40.0,371.8L44.9,369.4L45.7,369.7L49.3,368.9L51.3,366.3L54.5,366.6L59.4,363.3L62.4,367.9L61.7,373.5L61.9,373.8L62.6,374.2L70.7,374.3L73.6,373.0L77.6,374.2L79.0,373.9L80.6,372.5L87.3,371.7L89.2,371.8L95.6,379.1L97.7,378.3L101.9,372.5L105.3,371.0L107.7,369.0L114.5,370.7L116.1,370.7L112.5,359.6L115.6,358.1L115.9,354.8L120.8,351.3L120.2,347.2L112.4,344.1L112.0,341.3L112.0,341.3L112.8,335.7L112.5,334.1L106.7,329.2L110.8,323.3L117.1,321.5L117.1,313.5L113.6,312.4L108.7,308.7L105.4,307.6L104.8,306.0L103.3,304.1L105.3,299.9L104.9,297.5L108.3,291.8L106.5,290.7L105.6,288.3L104.4,288.7L101.8,289.7L99.1,290.8L96.5,291.8L94.0,292.8L91.4,293.6L88.8,294.2L86.2,294.5L83.4,294.7L80.6,294.7L77.7,294.8L74.9,295.0L72.0,295.4L69.3,296.1L66.8,297.1L64.4,298.4L62.1,299.9L59.9,301.6L57.8,303.3L55.7,304.9L53.5,306.5L51.3,308.0L49.0,309.4L46.7,310.8L44.4,312.2L42.2,313.8L40.1,315.5L38.2,317.4L36.5,319.4L34.9,321.5L33.4,323.6L31.9,325.8L30.3,327.9L28.7,330.0L27.1,332.0L25.5,334.1L24.0,336.3L22.8,338.5L21.8,340.9L21.2,343.5L21.0,346.1L21.1,348.8L21.5,351.5L22.0,354.2L22.4,356.8L22.7,359.3Z", "x": 73.7, "y": 333.3}, "r_00s": {"d": "M72.2,455.7L76.8,455.7L80.3,451.3L76.9,444.2L77.1,443.4L82.5,437.6L86.2,436.7L87.3,434.4L90.4,433.0L95.4,429.2L95.0,422.0L98.7,418.2L99.4,416.4L101.9,416.1L109.1,408.7L111.1,404.2L110.1,402.9L112.2,396.9L111.7,395.7L107.9,390.3L107.4,390.0L107.0,387.0L107.0,382.4L97.7,378.3L95.6,379.1L89.2,371.8L87.3,371.7L80.6,372.5L79.0,373.9L77.6,374.2L73.6,373.0L70.7,374.3L62.6,374.2L61.9,373.8L61.7,373.5L62.4,367.9L59.4,363.3L54.5,366.6L51.3,366.3L49.3,368.9L45.7,369.7L44.9,369.4L40.0,371.8L36.2,370.5L35.5,369.5L31.6,363.7L32.4,358.9L31.7,357.9L22.7,359.3L22.7,359.3L22.7,361.7L22.5,364.1L22.1,366.4L21.4,368.7L20.8,370.9L20.1,373.3L19.6,375.6L19.1,378.0L18.8,380.4L18.6,382.8L18.4,385.2L18.1,387.7L17.7,390.2L17.3,392.8L16.8,395.4L16.4,398.0L16.2,400.7L16.3,403.3L16.7,405.9L17.5,408.4L18.8,410.7L20.3,412.9L22.1,414.9L24.0,416.9L25.9,418.8L27.6,420.8L29.2,422.8L30.6,425.0L31.9,427.1L33.1,429.4L34.5,431.6L35.9,433.7L37.5,435.8L39.3,437.7L41.2,439.5L43.2,441.2L45.2,442.9L47.3,444.6L49.3,446.3L51.2,448.2L53.1,450.1L55.0,452.0L57.0,453.8L59.2,455.6L61.4,457.1L63.9,458.5L66.4,459.6L68.0,460.2Z", "x": 62.0, "y": 409.2}}, "top": 278.7, "bottom": 483.1, "cx": 110}, "rap": {"coast": "M367.2,462.0L367.4,460.3L367.6,458.6L367.7,456.8L367.7,455.1L367.5,453.3L367.0,451.6L366.3,450.0L365.4,448.4L364.3,446.9L363.2,445.5L362.1,444.0L361.0,442.6L360.1,441.2L359.3,439.7L358.6,438.2L357.9,436.7L357.2,435.2L356.4,433.8L355.4,432.4L354.4,431.0L353.3,429.7L352.2,428.5L351.0,427.2L349.9,425.9L348.9,424.6L347.9,423.2L347.0,421.8L346.1,420.3L345.0,418.9L343.9,417.6L342.5,416.4L341.1,415.4L339.5,414.6L337.8,413.8L336.1,413.2L334.4,412.6L332.8,411.9L331.2,411.0L329.8,410.0L328.4,408.7L327.1,407.3L325.8,405.9L324.4,404.3L322.9,402.8L321.4,401.3L319.7,399.9L318.0,398.6L316.2,397.3L314.4,396.0L312.5,394.7L310.6,393.4L308.5,392.0L306.4,390.7L304.3,389.4L302.0,388.4L299.7,387.6L297.3,387.1L295.0,387.0L292.7,387.2L290.4,387.6L288.1,388.3L285.9,389.1L283.8,389.8L281.6,390.6L279.4,391.3L277.3,392.0L275.1,392.6L272.9,393.3L270.8,394.2L268.8,395.2L266.9,396.3L265.1,397.7L263.5,399.2L261.9,400.8L260.4,402.5L259.0,404.1L257.6,405.8L256.2,407.4L254.8,408.9L253.5,410.5L252.3,412.2L251.3,414.0L250.4,415.8L249.7,417.8L249.1,419.8L248.7,421.9L248.3,423.9L247.9,425.8L247.3,427.6L246.6,429.2L245.7,430.8L244.6,432.2L243.4,433.5L242.1,434.9L240.8,436.3L239.6,437.8L238.6,439.3L237.7,440.9L237.0,442.6L236.4,444.3L235.9,446.0L235.4,447.7L234.9,449.5L234.4,451.2L233.9,453.0L233.6,454.8L233.4,456.6L233.5,458.4L233.7,460.2L234.3,462.0L235.0,463.8L235.9,465.5L236.8,467.1L237.7,468.8L238.4,470.4L239.0,472.0L239.3,473.7L239.5,475.4L239.6,477.1L239.8,478.8L240.0,480.5L240.3,482.2L240.9,483.9L241.6,485.5L242.4,487.0L243.3,488.5L244.3,490.0L245.2,491.5L246.0,493.1L246.8,494.6L247.6,496.2L248.4,497.8L249.3,499.4L250.3,500.9L251.4,502.3L252.7,503.7L254.0,504.9L255.4,506.1L256.8,507.4L258.1,508.6L259.3,510.0L260.5,511.6L261.6,513.2L262.6,515.0L263.8,516.7L265.0,518.4L266.4,520.0L268.0,521.4L269.7,522.5L271.5,523.4L273.5,524.0L275.6,524.5L277.6,524.8L279.7,525.1L281.8,525.3L283.8,525.5L285.9,525.7L287.9,525.9L290.0,525.9L292.0,525.8L294.1,525.5L296.1,525.1L298.1,524.6L300.1,524.1L302.0,523.7L303.9,523.3L305.8,523.2L307.7,523.3L309.7,523.5L311.7,523.9L313.7,524.3L315.8,524.7L317.9,525.0L320.0,525.0L322.1,524.9L324.1,524.6L326.1,524.2L328.1,523.7L330.1,523.1L332.1,522.6L334.1,522.1L336.2,521.6L338.3,521.2L340.5,520.8L342.7,520.2L344.8,519.5L346.8,518.7L348.7,517.8L350.6,516.7L352.4,515.5L354.2,514.3L356.0,513.1L357.9,512.0L359.8,510.8L361.7,509.6L363.7,508.4L365.5,507.0L367.1,505.5L368.5,503.9L369.6,502.0L370.4,500.0L370.9,497.8L371.0,495.5L371.0,493.2L370.9,491.0L370.7,488.7L370.6,486.6L370.5,484.5L370.4,482.4L370.3,480.4L370.2,478.5L369.9,476.5L369.6,474.6L369.1,472.7L368.6,470.8L368.1,469.0L367.7,467.2L367.4,465.4L367.2,463.7Z", "terr": {"rap_old": {"d": "M251.5,497.3L251.8,496.8L253.9,491.3L259.4,489.6L261.3,489.5L261.9,489.7L264.4,489.1L270.4,480.8L276.3,482.2L276.9,481.5L278.7,476.1L285.0,477.4L287.2,474.6L287.3,474.6L294.0,469.6L296.5,470.3L298.1,469.1L296.4,461.2L298.4,460.9L303.0,457.9L303.9,453.4L308.7,454.6L312.1,452.0L314.0,451.5L316.3,452.0L319.1,449.6L316.9,443.1L325.6,442.8L326.5,441.9L326.6,441.3L326.5,440.6L326.8,437.6L328.0,435.8L328.4,434.9L331.5,431.8L333.4,432.9L337.7,436.2L340.9,435.3L342.2,429.9L342.5,429.7L342.7,428.7L342.7,425.5L347.7,423.5L348.2,423.5L347.9,423.2L347.0,421.8L346.1,420.3L345.0,418.9L343.9,417.6L342.5,416.4L341.1,415.4L339.5,414.6L337.8,413.8L336.1,413.2L334.4,412.6L332.8,411.9L331.2,411.0L329.8,410.0L328.4,408.7L327.1,407.3L325.8,405.9L324.4,404.3L322.9,402.8L321.4,401.3L319.7,399.9L318.0,398.6L316.2,397.3L314.4,396.0L312.5,394.7L310.6,393.4L308.5,392.0L306.4,390.7L304.3,389.4L302.0,388.4L299.7,387.6L297.3,387.1L295.0,387.0L292.7,387.2L290.4,387.6L288.1,388.3L285.9,389.1L283.8,389.8L281.6,390.6L279.4,391.3L277.3,392.0L275.1,392.6L272.9,393.3L270.8,394.2L268.8,395.2L266.9,396.3L265.1,397.7L263.5,399.2L261.9,400.8L260.4,402.5L259.0,404.1L257.6,405.8L256.2,407.4L254.8,408.9L253.5,410.5L252.3,412.2L251.3,414.0L250.4,415.8L249.7,417.8L249.1,419.8L248.7,421.9L248.3,423.9L247.9,425.8L247.3,427.6L246.6,429.2L245.7,430.8L244.6,432.2L243.4,433.5L242.1,434.9L240.8,436.3L239.6,437.8L238.6,439.3L237.7,440.9L237.0,442.6L236.4,444.3L235.9,446.0L235.4,447.7L234.9,449.5L234.4,451.2L233.9,453.0L233.6,454.8L233.4,456.6L233.5,458.4L233.7,460.2L234.3,462.0L235.0,463.8L235.9,465.5L236.8,467.1L237.7,468.8L238.4,470.4L239.0,472.0L239.3,473.7L239.5,475.4L239.6,477.1L239.8,478.8L240.0,480.5L240.3,482.2L240.9,483.9L241.6,485.5L242.4,487.0L243.3,488.5L244.3,490.0L245.2,491.5L246.0,493.1L246.8,494.6L247.6,496.2L248.4,497.8L249.3,499.4L250.3,500.9L250.7,501.4Z", "x": 286.1, "y": 424.7}, "rap_new": {"d": "M251.5,497.3L250.7,501.4L251.4,502.3L252.7,503.7L254.0,504.9L255.4,506.1L256.8,507.4L258.1,508.6L259.3,510.0L260.5,511.6L261.6,513.2L262.6,515.0L263.8,516.7L265.0,518.4L266.4,520.0L268.0,521.4L269.7,522.5L271.5,523.4L273.5,524.0L275.6,524.5L277.6,524.8L279.7,525.1L281.8,525.3L283.8,525.5L285.9,525.7L287.9,525.9L290.0,525.9L292.0,525.8L294.1,525.5L296.1,525.1L298.1,524.6L300.1,524.1L302.0,523.7L303.9,523.3L305.8,523.2L307.7,523.3L309.7,523.5L311.7,523.9L313.7,524.3L315.8,524.7L317.9,525.0L320.0,525.0L322.1,524.9L324.1,524.6L326.1,524.2L328.1,523.7L330.1,523.1L332.1,522.6L334.1,522.1L336.2,521.6L338.3,521.2L340.5,520.8L342.7,520.2L344.8,519.5L346.8,518.7L348.7,517.8L350.6,516.7L352.4,515.5L354.2,514.3L356.0,513.1L357.9,512.0L359.8,510.8L361.7,509.6L363.7,508.4L365.5,507.0L367.1,505.5L368.5,503.9L369.6,502.0L370.4,500.0L370.9,497.8L371.0,495.5L371.0,493.2L370.9,491.0L370.7,488.7L370.6,486.6L370.5,484.5L370.4,482.4L370.3,480.4L370.2,478.5L369.9,476.5L369.6,474.6L369.1,472.7L368.6,470.8L368.1,469.0L367.7,467.2L367.4,465.4L367.2,463.7L367.2,462.0L367.4,460.3L367.6,458.6L367.7,456.8L367.7,455.1L367.5,453.3L367.0,451.6L366.3,450.0L365.4,448.4L364.3,446.9L363.2,445.5L362.1,444.0L361.0,442.6L360.1,441.2L359.3,439.7L358.6,438.2L357.9,436.7L357.2,435.2L356.4,433.8L355.4,432.4L354.4,431.0L353.3,429.7L352.2,428.5L351.0,427.2L349.9,425.9L348.9,424.6L348.2,423.5L347.7,423.5L342.7,425.5L342.7,428.7L342.5,429.7L342.2,429.9L340.9,435.3L337.7,436.2L333.4,432.9L331.5,431.8L328.4,434.9L328.0,435.8L326.8,437.6L326.5,440.6L326.6,441.3L326.5,441.9L325.6,442.8L316.9,443.1L319.1,449.6L316.3,452.0L314.0,451.5L312.1,452.0L308.7,454.6L303.9,453.4L303.0,457.9L298.4,460.9L296.4,461.2L298.1,469.1L296.5,470.3L294.0,469.6L287.3,474.6L287.2,474.6L285.0,477.4L278.7,476.1L276.9,481.5L276.3,482.2L270.4,480.8L264.4,489.1L261.9,489.7L261.3,489.5L259.4,489.6L253.9,491.3L251.8,496.8Z", "x": 333.0, "y": 484.6}}, "top": 387.0, "bottom": 525.9, "cx": 302}, "pls": {"coast": "M100.6,557.0L100.4,556.2L100.3,555.4L100.1,554.6L99.9,553.8L99.7,553.1L99.4,552.3L99.2,551.6L98.9,550.8L98.6,550.1L98.4,549.3L98.2,548.6L98.1,547.8L98.1,546.9L98.0,546.1L97.9,545.3L97.8,544.4L97.6,543.6L97.2,542.9L96.8,542.1L96.4,541.4L95.9,540.7L95.4,540.0L95.0,539.3L94.6,538.5L94.3,537.7L94.0,536.8L93.7,535.8L93.4,534.8L93.1,533.9L92.7,532.9L92.2,532.0L91.6,531.2L91.0,530.4L90.3,529.7L89.6,529.0L88.8,528.3L88.0,527.6L87.2,527.0L86.4,526.4L85.5,525.8L84.6,525.3L83.6,524.9L82.6,524.6L81.5,524.5L80.4,524.5L79.3,524.5L78.2,524.6L77.1,524.7L76.1,524.8L75.0,524.8L74.0,524.7L73.0,524.6L72.0,524.4L71.0,524.2L70.0,524.1L69.0,524.0L67.9,524.0L66.9,524.0L65.9,524.2L64.9,524.3L63.9,524.6L62.9,524.8L61.9,525.0L60.9,525.2L59.9,525.5L59.0,525.7L58.0,526.1L57.1,526.5L56.2,527.0L55.4,527.7L54.7,528.4L54.0,529.2L53.4,530.0L52.8,530.7L52.2,531.5L51.5,532.1L50.9,532.8L50.2,533.4L49.5,533.9L48.8,534.5L48.2,535.2L47.7,535.9L47.2,536.6L46.9,537.5L46.6,538.3L46.4,539.2L46.2,540.1L46.0,541.0L45.9,541.8L45.7,542.6L45.5,543.4L45.3,544.2L45.2,545.0L45.1,545.7L45.0,546.5L45.0,547.3L45.0,548.1L45.0,548.8L45.0,549.5L44.8,550.2L44.6,550.9L44.2,551.5L43.7,552.1L43.0,552.7L42.3,553.3L41.6,554.0L40.9,554.7L40.3,555.4L39.8,556.2L39.3,557.0L39.0,557.8L38.7,558.6L38.4,559.5L38.2,560.4L37.9,561.2L37.7,562.1L37.5,563.1L37.3,564.0L37.2,564.9L37.2,565.9L37.3,566.8L37.5,567.7L37.7,568.6L38.1,569.4L38.4,570.3L38.8,571.1L39.1,572.0L39.4,572.9L39.7,573.8L39.9,574.8L40.2,575.7L40.6,576.6L41.1,577.5L41.7,578.3L42.4,579.0L43.2,579.6L44.1,580.2L45.0,580.7L45.9,581.1L46.9,581.6L47.7,582.0L48.6,582.5L49.5,583.0L50.3,583.5L51.2,583.9L52.1,584.4L53.0,584.8L53.9,585.1L54.8,585.4L55.7,585.7L56.7,586.1L57.6,586.4L58.4,586.8L59.3,587.3L60.2,587.8L61.0,588.4L61.9,588.9L62.9,589.4L63.8,589.7L64.9,589.9L65.9,590.0L66.9,589.9L68.0,589.7L69.0,589.5L70.0,589.2L71.0,588.9L72.0,588.6L72.9,588.3L73.9,588.0L74.8,587.7L75.7,587.4L76.6,587.1L77.5,586.6L78.3,586.2L79.1,585.6L79.9,585.1L80.7,584.6L81.5,584.2L82.3,583.8L83.1,583.4L83.9,583.1L84.8,582.8L85.7,582.5L86.5,582.2L87.3,581.7L88.0,581.2L88.7,580.6L89.2,580.0L89.8,579.3L90.3,578.6L90.9,577.9L91.4,577.3L92.1,576.7L92.7,576.2L93.4,575.7L94.2,575.2L94.9,574.7L95.7,574.2L96.4,573.6L97.0,573.0L97.6,572.3L98.2,571.6L98.8,571.0L99.3,570.3L99.9,569.6L100.5,568.9L101.2,568.2L101.7,567.4L102.2,566.6L102.6,565.8L102.8,564.9L102.9,564.0L102.8,563.1L102.5,562.2L102.2,561.3L101.8,560.4L101.5,559.5L101.1,558.6L100.8,557.8Z", "terr": {"pls": {"d": "M100.6,557.0L100.4,556.2L100.3,555.4L100.1,554.6L99.9,553.8L99.7,553.1L99.4,552.3L99.2,551.6L98.9,550.8L98.6,550.1L98.4,549.3L98.2,548.6L98.1,547.8L98.1,546.9L98.0,546.1L97.9,545.3L97.8,544.4L97.6,543.6L97.2,542.9L96.8,542.1L96.4,541.4L95.9,540.7L95.4,540.0L95.0,539.3L94.6,538.5L94.3,537.7L94.0,536.8L93.7,535.8L93.4,534.8L93.1,533.9L92.7,532.9L92.2,532.0L91.6,531.2L91.0,530.4L90.3,529.7L89.6,529.0L88.8,528.3L88.0,527.6L87.2,527.0L86.4,526.4L85.5,525.8L84.6,525.3L83.6,524.9L82.6,524.6L81.5,524.5L80.4,524.5L79.3,524.5L78.2,524.6L77.1,524.7L76.1,524.8L75.0,524.8L74.0,524.7L73.0,524.6L72.0,524.4L71.0,524.2L70.0,524.1L69.0,524.0L67.9,524.0L66.9,524.0L65.9,524.2L64.9,524.3L63.9,524.6L62.9,524.8L61.9,525.0L60.9,525.2L59.9,525.5L59.0,525.7L58.0,526.1L57.1,526.5L56.2,527.0L55.4,527.7L54.7,528.4L54.0,529.2L53.4,530.0L52.8,530.7L52.2,531.5L51.5,532.1L50.9,532.8L50.2,533.4L49.5,533.9L48.8,534.5L48.2,535.2L47.7,535.9L47.2,536.6L46.9,537.5L46.6,538.3L46.4,539.2L46.2,540.1L46.0,541.0L45.9,541.8L45.7,542.6L45.5,543.4L45.3,544.2L45.2,545.0L45.1,545.7L45.0,546.5L45.0,547.3L45.0,548.1L45.0,548.8L45.0,549.5L44.8,550.2L44.6,550.9L44.2,551.5L43.7,552.1L43.0,552.7L42.3,553.3L41.6,554.0L40.9,554.7L40.3,555.4L39.8,556.2L39.3,557.0L39.0,557.8L38.7,558.6L38.4,559.5L38.2,560.4L37.9,561.2L37.7,562.1L37.5,563.1L37.3,564.0L37.2,564.9L37.2,565.9L37.3,566.8L37.5,567.7L37.7,568.6L38.1,569.4L38.4,570.3L38.8,571.1L39.1,572.0L39.4,572.9L39.7,573.8L39.9,574.8L40.2,575.7L40.6,576.6L41.1,577.5L41.7,578.3L42.4,579.0L43.2,579.6L44.1,580.2L45.0,580.7L45.9,581.1L46.9,581.6L47.7,582.0L48.6,582.5L49.5,583.0L50.3,583.5L51.2,583.9L52.1,584.4L53.0,584.8L53.9,585.1L54.8,585.4L55.7,585.7L56.7,586.1L57.6,586.4L58.4,586.8L59.3,587.3L60.2,587.8L61.0,588.4L61.9,588.9L62.9,589.4L63.8,589.7L64.9,589.9L65.9,590.0L66.9,589.9L68.0,589.7L69.0,589.5L70.0,589.2L71.0,588.9L72.0,588.6L72.9,588.3L73.9,588.0L74.8,587.7L75.7,587.4L76.6,587.1L77.5,586.6L78.3,586.2L79.1,585.6L79.9,585.1L80.7,584.6L81.5,584.2L82.3,583.8L83.1,583.4L83.9,583.1L84.8,582.8L85.7,582.5L86.5,582.2L87.3,581.7L88.0,581.2L88.7,580.6L89.2,580.0L89.8,579.3L90.3,578.6L90.9,577.9L91.4,577.3L92.1,576.7L92.7,576.2L93.4,575.7L94.2,575.2L94.9,574.7L95.7,574.2L96.4,573.6L97.0,573.0L97.6,572.3L98.2,571.6L98.8,571.0L99.3,570.3L99.9,569.6L100.5,568.9L101.2,568.2L101.7,567.4L102.2,566.6L102.6,565.8L102.8,564.9L102.9,564.0L102.8,563.1L102.5,562.2L102.2,561.3L101.8,560.4L101.5,559.5L101.1,558.6L100.8,557.8Z", "x": 71.8, "y": 557.2}}, "top": 524.0, "bottom": 590.0, "cx": 70}, "islets": ["M386.1,330.0L385.8,329.0L385.0,328.0L383.8,327.4L382.9,326.8L382.4,326.1L381.8,325.5L381.0,325.1L380.3,324.5L379.8,323.9L379.1,323.4L378.6,322.6L378.0,321.6L377.1,320.9L376.1,320.8L375.0,320.7L373.9,320.6L372.8,320.7L371.7,320.5L370.2,320.2L368.9,320.2L367.8,320.9L366.8,321.6L365.8,322.4L365.3,323.5L364.9,324.6L364.6,325.8L365.0,327.0L366.0,328.2L366.7,329.2L367.1,330.0L367.3,330.7L367.3,331.5L367.0,332.4L367.0,333.3L367.5,334.0L367.8,334.8L368.1,335.7L368.6,336.5L369.3,337.2L370.0,338.0L370.9,338.4L372.0,338.4L373.0,338.7L373.9,339.5L375.0,340.0L376.2,340.2L377.4,340.4L378.5,340.0L379.4,339.1L380.2,338.3L381.2,337.8L381.9,337.1L382.5,336.2L383.2,335.5L383.8,334.6L384.1,333.7L384.7,332.9L385.7,332.1L386.2,331.1Z", "M51.2,170.0L52.1,168.8L52.6,167.5L53.2,166.1L53.8,164.4L53.5,162.8L52.3,161.8L51.0,160.9L49.8,160.0L48.4,159.4L47.2,158.6L46.0,157.5L44.6,156.9L43.0,157.0L41.5,157.2L40.0,157.3L38.6,157.8L37.3,158.5L36.1,158.9L35.0,159.8L34.4,161.1L33.7,162.0L32.6,162.5L31.5,162.9L30.2,163.5L28.7,164.0L27.8,165.0L27.7,166.3L27.6,167.6L27.4,168.8L27.5,170.0L28.0,171.2L28.2,172.3L28.8,173.4L29.7,174.2L30.0,175.3L29.8,176.8L29.9,178.4L30.5,179.8L31.2,181.1L32.4,182.1L34.0,182.4L35.5,182.7L36.9,183.4L38.4,183.6L40.0,183.4L41.5,183.3L43.0,182.8L44.2,182.0L45.5,181.3L46.9,180.9L47.9,180.0L48.4,178.6L48.6,177.1L48.6,175.7L48.2,174.4L48.2,173.4L49.1,172.7L49.9,171.9L50.4,171.0Z", "M208.8,560.0L208.3,559.2L208.1,558.4L208.0,557.6L207.5,556.9L206.9,556.3L206.4,555.7L205.7,555.3L205.1,554.8L204.8,554.0L204.5,552.9L203.8,552.2L202.9,551.9L201.9,551.6L201.0,551.7L200.0,552.0L199.1,552.1L198.2,552.0L197.3,552.4L196.5,552.8L195.6,553.1L194.7,553.3L193.7,553.6L192.5,553.8L191.1,554.1L190.4,554.9L190.2,556.0L190.0,557.0L190.1,558.1L190.4,559.1L190.6,560.0L190.7,560.9L191.3,561.7L192.2,562.3L192.7,563.0L193.1,563.7L193.7,564.2L194.2,564.8L194.7,565.4L195.6,565.6L196.6,565.5L197.2,565.7L197.8,566.2L198.4,566.7L199.1,567.5L200.0,568.4L201.0,568.9L202.1,569.0L203.3,569.3L204.6,569.4L205.7,569.0L206.6,568.4L207.4,567.6L207.7,566.4L207.6,565.1L207.9,564.2L208.4,563.4L208.6,562.6L208.8,561.7L209.0,560.9Z", "M128.0,20.0L128.0,19.2L127.9,18.5L127.6,17.7L126.9,17.2L126.3,16.6L126.0,16.0L125.6,15.4L125.0,14.9L124.3,14.5L123.5,14.3L122.6,14.6L121.8,15.0L121.1,15.0L120.6,15.1L120.0,15.3L119.5,15.2L118.9,15.1L118.3,15.1L117.6,15.0L116.6,14.6L115.6,14.4L114.7,14.6L113.9,15.0L113.3,15.5L113.0,16.3L112.8,17.1L112.4,17.7L112.0,18.4L112.1,19.2L112.1,20.0L112.3,20.7L112.6,21.4L113.0,22.1L113.2,22.8L113.6,23.4L114.4,23.7L115.3,23.9L116.0,24.1L116.6,24.3L117.2,24.5L117.5,25.1L118.0,25.7L118.6,26.0L119.3,26.1L120.0,26.4L120.7,26.4L121.4,26.3L122.2,26.2L122.9,25.9L123.3,25.2L123.6,24.6L124.2,24.2L124.7,23.9L125.3,23.6L126.2,23.3L127.0,22.9L127.3,22.2L127.6,21.5L127.9,20.8Z", "M391.4,575.0L391.0,574.4L390.3,574.0L389.8,573.6L389.7,573.1L389.7,572.5L389.6,571.9L389.6,571.2L389.5,570.4L389.1,569.8L388.7,569.1L388.3,568.2L387.7,567.5L386.8,567.3L385.9,567.2L385.0,567.4L384.2,568.0L383.5,568.4L382.7,568.5L381.9,568.7L381.3,569.1L380.7,569.6L380.1,570.0L379.8,570.7L379.5,571.3L379.0,571.8L378.7,572.4L378.8,573.1L378.9,573.8L378.9,574.4L379.0,575.0L378.9,575.6L378.5,576.3L378.3,577.0L378.6,577.6L379.0,578.2L379.4,578.7L380.0,579.1L380.7,579.4L381.1,579.9L381.7,580.2L382.5,580.3L383.1,580.4L383.6,580.9L384.3,581.3L385.0,581.8L385.9,582.5L386.8,582.7L387.6,582.4L388.4,582.0L389.1,581.6L389.8,581.0L390.3,580.4L390.8,579.8L391.1,579.1L391.1,578.2L391.1,577.5L391.3,576.9L391.5,576.3L391.4,575.6Z", "M221.7,300.0L221.5,299.4L221.2,298.8L221.0,298.2L221.0,297.5L220.8,296.9L220.6,296.3L220.6,295.4L220.6,294.3L220.2,293.4L219.6,292.7L218.8,292.1L217.9,291.9L216.9,291.9L215.9,291.7L215.0,291.3L214.0,291.3L213.0,291.5L212.1,291.8L211.3,292.3L210.7,293.1L210.1,293.8L209.5,294.4L209.3,295.3L209.5,296.3L209.5,297.1L209.6,297.8L209.6,298.4L209.2,298.9L208.3,299.4L207.8,300.0L207.6,300.7L207.4,301.5L207.3,302.3L207.5,303.1L207.7,303.9L207.9,304.7L208.6,305.3L209.5,305.6L210.2,306.0L210.9,306.6L211.6,307.0L212.3,307.6L213.1,308.3L214.0,308.4L215.0,308.0L215.9,307.8L216.8,307.6L217.5,307.2L218.3,306.8L219.1,306.5L219.7,306.0L220.1,305.2L220.8,304.8L221.6,304.4L222.2,303.8L222.7,303.1L223.0,302.4L222.7,301.5L222.1,300.7Z"]};
 for (const g of Object.values(LIB)) for (const [k, s] of Object.entries(g.subs))
   s.list = s.songs.trim().split('\n').map(l => { const [a, t, y] = l.split('|'); return { a: a.trim(), t: t.trim(), y: +y, key: k + ':' + a.trim() + '|' + t.trim() }; });
+// צבעי השחקנים במערכה
+const PCOL = ['#ff6b57', '#7cc6ff', '#c39bff', '#3ddc97', '#ffc94a', '#ff8fd1', '#ffa24a', '#e6e1d6'];
+
+/* ============ שפות ============ */
+const NAMES = {
+  he: { he: 'עברית', rock: 'רוק', rap: 'ראפ', pls: 'האי שלי',
+    he_6070: 'עד 1979', he_80s: 'שנות ה־80', he_90s: 'שנות ה־90', he_00s: 'שנות האלפיים', he_10s: '2010 והלאה', he_rock: 'רוק ישראלי', he_med: 'מזרחית',
+    r_classic: 'רוק קלאסי', r_80s: 'שנות ה־80', r_metal: 'מטאל', r_90s: 'גראנג׳ 90', r_00s: '2000 והלאה', rap_old: 'ראפ קלאסי', rap_new: '2000 והלאה' },
+  en: { he: 'Hebrew', rock: 'Rock', rap: 'Rap', pls: 'My Island',
+    he_6070: 'Up to 1979', he_80s: '80s', he_90s: '90s', he_00s: '2000s', he_10s: '2010 on', he_rock: 'Israeli rock', he_med: 'Mizrahi',
+    r_classic: 'Classic rock', r_80s: '80s', r_metal: 'Metal', r_90s: '90s grunge', r_00s: '2000 on', rap_old: 'Classic rap', rap_new: '2000 on' }
+};
+const TX = {
+he: {
+  title: 'פטולי אימפריה', tagline: 'כובשים את מפת המוזיקה, שיר אחרי שיר', install: 'התקנה', close: 'סגירה',
+  installCan: 'אפשר להתקין את פטולי אימפריה כאפליקציה במסך הבית.', installIos: 'להתקנה כאפליקציה: בספארי לחצו על כפתור השיתוף ואז "הוסף למסך הבית".', installOther: 'להתקנה כאפליקציה: בתפריט של הדפדפן בחרו "התקנת אפליקציה" או "הוספה למסך הבית".',
+  modeH: 'סוג המשחק', modeFree: 'קרב חופשי', modeFreeD: 'בוחרים שטחים במפה ומשחקים על כולם יחד.', modeCamp: 'מערכה: כיבוש היבשות', modeCampD: 'כל קרב הוא על שטח אחד. המנצח כובש אותו ובוחר את הקרב הבא, עד שכל היבשות נכבשות.',
+  resume: 'המשך מערכה', playersH: 'השחקנים', addP: '+ שחקן נוסף', playerN: 'שחקן {n}', playerA: 'שם שחקן {n}', remove: 'הסרה',
+  mapH: 'מפת הכיבושים', mapHint: 'לחצו על שטחים כדי לכבוש אותם. לחיצה על שם היבשת כובשת את כולה.', mapCampNote: 'במערכה המפה נכבשת תוך כדי משחק: כל קרב הוא על שטח אחד, והמנצח בוחר את הבא. בודקים קודם את היבשת שבה התחלתם, ורק כשהיא נכבשת עוברים ליבשת הבאה.',
+  clearMap: 'ניקוי המפה', tally: 'נכבשו <b>{t}</b> שטחים · <b>{n}</b> שירים', tallyPls: ' + הפלייליסטים', tallyNone: 'עוד לא כבשתם כלום. לחצו על שטח במפה',
+  nSongs: '{n} שירים', plsChosen: '{n} נבחרו', plsTap: 'לחצו לבחירה', plsNeed: 'דורש ספוטיפיי', plsLabel: 'פלייליסטים', island: 'האי שלי', conquerAll: 'כיבוש כל {c}',
+  srcH: 'מאיפה מגיעה המוזיקה', spotify: 'ספוטיפיי', noAcc: 'בלי חשבון', noAccD: 'עובד מיד, בלי התחברות. הקטעים מתנגנים בתוך המשחק',
+  spOff: 'לפלייליסטים שלכם ולשמיעת השיר המלא אחרי החשיפה', spOn: 'מחובר', spAs: 'מחובר כ־{n}', spExpired: 'החיבור פג. התחברו שוב',
+  spLogin: 'התחברות לספוטיפיי', spCopy: 'העתקת קוד חיבור', spLogout: 'התנתקות', setupSum: 'הגדרה חד־פעמית (כ־5 דקות)',
+  s1: 'היכנסו ל־developer.spotify.com/dashboard עם חשבון ה־Premium ולחצו Create app.', s2: 'בשדה Redirect URI הדביקו בדיוק את הכתובת:', s3: 'סמנו Web API וגם Web Playback SDK ושמרו.', s4: 'העתיקו את ה־Client ID והדביקו כאן:',
+  codeSum: 'התחברתם בדפדפן ורוצים להעביר לאפליקציה?', codeP: 'באייפון, האפליקציה מהמסך הראשי והדפדפן לא חולקים התחברות. התחברו בספארי, לחצו שם "העתקת קוד חיבור", והדביקו כאן:', codePh: 'קוד חיבור', codeGo: 'חיבור',
+  rulesH: 'חוקי הקרב', order: 'מי עונה ראשון', turns: 'לפי תורות', buzz: 'מי שלוחץ ראשון', endL: 'המשחק נגמר', endP: 'בנקודות', endM: 'בטעויות', endR: 'בסבבים',
+  limP: 'עד כמה נקודות', limM: 'כמה טעויות ויוצאים', limR: 'כמה סבבים', battleL: 'כל קרב על שטח: עד כמה נקודות',
+  via: 'ניגון הקטעים', viaGame: 'בתוך המשחק, בלי לחשוף', viaSp: 'דרך ספוטיפיי', stealL: 'גניבה שווה', fullPts: 'ניקוד מלא', half: 'חצי',
+  pA: 'נקודות לזמר', pT: 'נקודות לשם השיר', pD: 'נקודות לעשור', pen: 'פוג: עונש על פספוס של הכל',
+  start: 'לקרב!', startCamp: 'מערכה חדשה!', loading: 'מגייס שירים…', sheetP: 'פלייליסטים שבבעלותכם בספוטיפיי. רוצים פלייליסט של מישהו אחר? העתיקו אותו לפלייליסט חדש משלכם באפליקציית ספוטיפיי.',
+  done: 'סיום', loadingS: 'טוען…', plsFail: 'לא הצלחתי לטעון: {e}', plsNone: 'לא מצאתי פלייליסטים שבבעלותכם.',
+  quit: 'יציאה', fA: 'זמר / להקה', fT: 'שם השיר', fD: 'עשור', year: 'שנה', eSave: 'שמירת תיקון', cancel: 'ביטול',
+  ruler: 'שליט/ת האימפריה', emperor: 'קיסר/ית כל היבשות', again: 'עוד קרב', againCamp: 'מערכה חדשה', toSetup: 'חזרה להגדרות', tie: 'תיקו!',
+  mistakes: '{n} טעויות', metaRound: 'סבב {n}', metaOf: ' מתוך {n}', metaTo: ' · משחקים עד {n}', metaMiss: ' · {n} טעויות ויוצאים', metaBattle: 'קרב על {t} · עד {n} נקודות',
+  searching: 'מחפש את השיר הבא…', sp403: 'ספוטיפיי חסם את הבקשה ({e}). ודאו שהחשבון Premium ושהמשתמש מופיע ב־User Management.', noNet: 'אין חיבור לשירות המוזיקה. בדקו את האינטרנט ונסו שוב.', retry: 'נסו שוב', noSongs: 'לא מצאתי שירים לנגן. נסו מקור אחר או שטחים אחרים במפה.',
+  secs: '{s} שנ׳', stop: 'עצירה', playingOn: 'מנגן ב:', spPlayingOn: 'ספוטיפיי מנגן ב:', auto: 'בחירה אוטומטית', switchDev: 'החלפת מכשיר',
+  buzzMe: 'אני יודע/ת!', nobody: 'אף אחד לא יודע, חשפו', answerFirst: '<b>{n}</b> עונה ראשון/ה: אמרו בקול זמר, שיר ועשור.', stealHint: 'אחר כך השאר יכולים להגיד בקול מה לדעתם נכון בפרטים שבהם לדעתם הוא/היא טעה, וכך לגנוב. כמה שחקנים יכולים לגנוב יחד.',
+  reveal: 'חשפו את הקלף', fullSp: '▶ כל השיר בספוטיפיי', more: '▶ לשמוע עוד',
+  whichDev: 'באיזה מכשיר לנגן?', noDev: 'לא נמצא אף מכשיר. פתחו את אפליקציית ספוטיפיי בטלפון ונסו שוב.', phone: 'טלפון', computer: 'מחשב', active: ' · פעיל', devFail: 'לא הצלחתי לקבל את רשימת המכשירים: {e}', devNow: 'מעכשיו מנגן ב־{d}',
+  eNoDevice: 'לא נמצא מכשיר ספוטיפיי פעיל. פתחו את אפליקציית ספוטיפיי, נגנו משהו לשנייה ועצרו, וחזרו לכאן.', eNotPlaying: 'ספוטיפיי קיבל את השיר אבל הוא לא התחיל להתנגן ב־<b>{d}</b>. פתחו את אפליקציית ספוטיפיי בטלפון, נגנו בה משהו לשנייה, חזרו לכאן ונסו שוב. אם המכשיר לא נכון, לחצו "החלפת מכשיר".',
+  ePremium: 'ספוטיפיי מאפשר לשלוט בניגון רק מחשבון Premium.', eBlocked: 'הטלפון חסם את הניגון. לחצו שוב על הכפתור.', eLoad: 'הקטע לא נטען. לחצו שוב, או עברו לשיר הבא.', eFail: 'הניגון נכשל: {e}', notFoundSp: 'השיר לא נמצא בספוטיפיי', fullNoDev: 'לא נמצא מכשיר ספוטיפיי. פתחו את אפליקציית ספוטיפיי ונסו שוב',
+  edit: 'משהו לא מדויק? תיקון', nobodyKnew: 'אף אחד לא זיהה הפעם. אין נקודות.', next: 'לשיר הבא', whoKnew: 'מי ידע?', right: '{n} צדק/ה \u200E+{p}', stole: '{n} גנב/ה \u200E+{p}', none: 'אף אחד', multiHint: 'אפשר לסמן כמה גונבים',
+  confirm: 'עדכון ניקוד', pfoog: 'פוג! {n} פספס/ה הכל, {p} נקודות', outMsg: '{n} הגיע/ה ל־{l} טעויות ויצא/ה מהמשחק', noChange: 'אין שינוי בניקוד', over: 'הקרב הסתיים!', fixed: 'נשמר. מעכשיו הקלף יציג את התיקון',
+  needCid: 'קודם מדביקים Client ID', cancelled: 'ההתחברות בוטלה', connected: 'מחוברים לספוטיפיי', loginFail: 'ההתחברות נכשלה: {e}', badCode: 'קוד לא תקין', codeCopied: 'הקוד הועתק. פתחו את האפליקציה והדביקו אותו', copyPrompt: 'העתיקו את הקוד:', codeFail: 'הקוד לא עבד: {e}',
+  islandNeedsSp: 'האי נפתח אחרי התחברות לספוטיפיי', need2: 'צריך לפחות שני שחקנים', needSp: 'התחברו לספוטיפיי, או בחרו "בלי חשבון"', needMap: 'כבשו לפחות שטח אחד במפה', oops: 'משהו השתבש: {e}', plFail: 'הפלייליסט "{p}" לא נטען',
+  decade: 'שנות ה־{d}',
+  campTitle: 'המערכה', campPickFirst: 'הגורל בחר: <b>{n}</b> בוחר/ת את השטח הראשון לקרב.', campPick: '<b>{n}</b>, בחר/י את השטח הבא לקרב ב{c}.', campPickNew: 'היבשת {c} נכבשה! <b>{n}</b> בוחר/ת שטח ביבשת חדשה.', campPickAny: '<b>{n}</b>, בחר/י שטח ביבשת חדשה.',
+  campWon: '<b>{n}</b> כבש/ה את {t}!', campGo: 'לקרב על {t}!', campChoose: 'בחרו שטח', campEnd: 'סיום המערכה', campBack: 'להגדרות', campTerrs: '{n} שטחים', campTerr1: 'שטח אחד', campPts: '{n} נק׳', campDone: 'כל היבשות נכבשו!', suddenDeath: 'שוויון בראש! ממשיכים עד שמישהו מוביל', campResumed: 'ממשיכים מאיפה שעצרתם'
+},
+en: {
+  title: 'Fatuli Empire', tagline: 'Conquer the map of music, one song at a time', install: 'Install', close: 'Close',
+  installCan: 'You can install Fatuli Empire as an app on your home screen.', installIos: 'To install as an app: in Safari tap the Share button, then "Add to Home Screen".', installOther: 'To install as an app: in the browser menu choose "Install app" or "Add to Home screen".',
+  modeH: 'Game type', modeFree: 'Free battle', modeFreeD: 'Pick territories on the map and play them all together.', modeCamp: 'Campaign: conquer the continents', modeCampD: 'Each battle is fought over one territory. The winner takes it and picks the next battle, until every continent has fallen.',
+  resume: 'Resume campaign', playersH: 'Players', addP: '+ Add player', playerN: 'Player {n}', playerA: 'Player {n} name', remove: 'Remove',
+  mapH: 'Conquest map', mapHint: 'Tap territories to conquer them. Tap a continent’s name to take all of it.', mapCampNote: 'In a campaign the map is conquered as you play: each battle is over one territory and the winner picks the next. You finish the continent you started on before moving to the next one.',
+  clearMap: 'Clear map', tally: '<b>{t}</b> territories · <b>{n}</b> songs', tallyPls: ' + playlists', tallyNone: 'Nothing conquered yet. Tap a territory on the map',
+  nSongs: '{n} songs', plsChosen: '{n} chosen', plsTap: 'Tap to choose', plsNeed: 'Needs Spotify', plsLabel: 'Playlists', island: 'My Island', conquerAll: 'Conquer all of {c}',
+  srcH: 'Where the music comes from', spotify: 'Spotify', noAcc: 'No account', noAccD: 'Works right away, no sign-in. Clips play inside the game',
+  spOff: 'For your playlists and the full song after the reveal', spOn: 'Connected', spAs: 'Connected as {n}', spExpired: 'Connection expired. Sign in again',
+  spLogin: 'Sign in to Spotify', spCopy: 'Copy connection code', spLogout: 'Sign out', setupSum: 'One-time setup (about 5 minutes)',
+  s1: 'Go to developer.spotify.com/dashboard with your Premium account and click Create app.', s2: 'In Redirect URI, paste exactly this address:', s3: 'Tick Web API and Web Playback SDK, then save.', s4: 'Copy the Client ID and paste it here:',
+  codeSum: 'Signed in in the browser and want to move it to the app?', codeP: 'On iPhone, the home-screen app and the browser don’t share a sign-in. Sign in in Safari, tap "Copy connection code" there, and paste it here:', codePh: 'Connection code', codeGo: 'Connect',
+  rulesH: 'Battle rules', order: 'Who answers first', turns: 'Take turns', buzz: 'First to tap', endL: 'The game ends', endP: 'By points', endM: 'By mistakes', endR: 'By rounds',
+  limP: 'Points to win', limM: 'Mistakes until out', limR: 'Number of rounds', battleL: 'Each territory battle: points to win',
+  via: 'Clip playback', viaGame: 'In the game, no spoilers', viaSp: 'Through Spotify', stealL: 'A steal is worth', fullPts: 'Full points', half: 'Half',
+  pA: 'Points for the artist', pT: 'Points for the title', pD: 'Points for the decade', pen: 'Penalty for missing everything',
+  start: 'To battle!', startCamp: 'New campaign!', loading: 'Gathering songs…', sheetP: 'Playlists you own on Spotify. Want someone else’s playlist? Copy it into a new playlist of your own in the Spotify app.',
+  done: 'Done', loadingS: 'Loading…', plsFail: 'Could not load: {e}', plsNone: 'No playlists that you own were found.',
+  quit: 'Exit', fA: 'Artist / band', fT: 'Title', fD: 'Decade', year: 'Year', eSave: 'Save fix', cancel: 'Cancel',
+  ruler: 'Ruler of the Empire', emperor: 'Emperor of all continents', again: 'Another battle', againCamp: 'New campaign', toSetup: 'Back to settings', tie: 'Tie!',
+  mistakes: '{n} mistakes', metaRound: 'Round {n}', metaOf: ' of {n}', metaTo: ' · playing to {n}', metaMiss: ' · out after {n} mistakes', metaBattle: 'Battle for {t} · first to {n}',
+  searching: 'Finding the next song…', sp403: 'Spotify blocked the request ({e}). Make sure the account is Premium and the user is listed under User Management.', noNet: 'Can’t reach the music service. Check your internet and try again.', retry: 'Try again', noSongs: 'No playable songs found. Try another source or other territories.',
+  secs: '{s}s', stop: 'Stop', playingOn: 'Playing on:', spPlayingOn: 'Spotify plays on:', auto: 'Automatic', switchDev: 'Change device',
+  buzzMe: 'I know it!', nobody: 'Nobody knows, reveal', answerFirst: '<b>{n}</b> answers first: say the artist, title and decade out loud.', stealHint: 'Then the others can call out corrections where they think it was wrong, and steal those points. Several players can steal together.',
+  reveal: 'Reveal the card', fullSp: '▶ Full song on Spotify', more: '▶ Hear more',
+  whichDev: 'Which device should play?', noDev: 'No device found. Open the Spotify app on your phone and try again.', phone: 'Phone', computer: 'Computer', active: ' · active', devFail: 'Could not get the device list: {e}', devNow: 'Now playing on {d}',
+  eNoDevice: 'No active Spotify device. Open the Spotify app, play something for a second, pause, and come back.', eNotPlaying: 'Spotify got the song but it didn’t start playing on <b>{d}</b>. Open the Spotify app, play something for a second, come back and try again. If that’s the wrong device, tap "Change device".',
+  ePremium: 'Spotify only allows playback control from a Premium account.', eBlocked: 'The phone blocked playback. Tap the button again.', eLoad: 'The clip didn’t load. Tap again, or skip to the next song.', eFail: 'Playback failed: {e}', notFoundSp: 'Song not found on Spotify', fullNoDev: 'No Spotify device found. Open the Spotify app and try again',
+  edit: 'Something wrong? Fix it', nobodyKnew: 'Nobody got it this time. No points.', next: 'Next song', whoKnew: 'who knew?', right: '{n} was right +{p}', stole: '{n} stole +{p}', none: 'Nobody', multiHint: 'You can mark several stealers',
+  confirm: 'Update score', pfoog: 'Penalty! {n} missed everything, {p} points', outMsg: '{n} reached {l} mistakes and is out', noChange: 'No change in the score', over: 'The battle is over!', fixed: 'Saved. The card will show your fix from now on',
+  needCid: 'Paste the Client ID first', cancelled: 'Sign-in cancelled', connected: 'Connected to Spotify', loginFail: 'Sign-in failed: {e}', badCode: 'Invalid code', codeCopied: 'Code copied. Open the app and paste it', copyPrompt: 'Copy the code:', codeFail: 'The code didn’t work: {e}',
+  islandNeedsSp: 'The island opens once you sign in to Spotify', need2: 'You need at least two players', needSp: 'Sign in to Spotify, or choose "No account"', needMap: 'Conquer at least one territory on the map', oops: 'Something went wrong: {e}', plFail: 'Playlist "{p}" didn’t load',
+  decade: '{d}s',
+  campTitle: 'The campaign', campPickFirst: 'Fate has chosen: <b>{n}</b> picks the first territory.', campPick: '<b>{n}</b>, choose the next territory to fight for in {c}.', campPickNew: '{c} has fallen! <b>{n}</b> picks a territory on a new continent.', campPickAny: '<b>{n}</b>, pick a territory on a new continent.',
+  campWon: '<b>{n}</b> conquered {t}!', campGo: 'Battle for {t}!', campChoose: 'Pick a territory', campEnd: 'End campaign', campBack: 'Settings', campTerrs: '{n} territories', campTerr1: '1 territory', campPts: '{n} pts', campDone: 'Every continent has been conquered!', suddenDeath: 'Tie at the top! Playing on until someone leads', campResumed: 'Picking up where you left off'
+}};
 
 /* ============ עזרים ============ */
 const $ = id => document.getElementById(id);
@@ -702,28 +835,35 @@ const LS = {
   get(k, d) { try { const v = localStorage.getItem('mg_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('mg_' + k, JSON.stringify(v)); } catch (e) {} }
 };
+let LANG = LS.get('lang', 'he');
+// t('key', {n: ...}) - טקסט בשפה הנוכחית. ערכים מוכנסים כטקסט מוגן
+const t = (k, v = {}) => (TX[LANG][k] ?? TX.he[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => esc(v[x] ?? ''));
+const nm = k => NAMES[LANG][k] || k;
+const terrName = k => nm(contOf(k)) + ' · ' + nm(k);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const norm = s => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9֐-׿]+/g, ' ').trim();
 const firstArtist = a => a.split(/ & | and | feat\.? | ו(?=[א-ת])/)[0];
-const cleanT = t => norm(String(t).replace(/\s*[-–(\[].*$/, '')) || norm(t);
+const cleanT = s => norm(String(s).replace(/\s*[-–(\[].*$/, '')) || norm(s);
 // בוחר את התוצאה הנכונה: זמר ושם שיר תואמים, ואם שם הזמר כתוב אחרת (עברית מול אנגלית) - לפי שם השיר
-function bestHit(items, s, nm, arts) {
+function bestHit(items, s, nameOf, arts) {
   const fa = norm(firstArtist(s.a)), ft = cleanT(s.t);
   const am = i => arts(i).some(x => { const n = norm(x); return n && (n.includes(fa) || fa.includes(n)); });
-  const tm = i => { const n = cleanT(nm(i)); return n && (n === ft || (ft.length >= 3 && n.length >= 3 && (n.startsWith(ft) || ft.startsWith(n)))); };
-  const live = i => /\blive\b|לייב|בהופעה|הופעה חיה|karaoke|קריוקי|cover/i.test(nm(i)) && !/live|לייב|הופעה/i.test(s.t);
+  const tm = i => { const n = cleanT(nameOf(i)); return n && (n === ft || (ft.length >= 3 && n.length >= 3 && (n.startsWith(ft) || ft.startsWith(n)))); };
+  const live = i => /\blive\b|לייב|בהופעה|הופעה חיה|karaoke|קריוקי|cover/i.test(nameOf(i)) && !/live|לייב|הופעה/i.test(s.t);
   const ok = items.filter(i => !live(i));
   return ok.find(i => am(i) && tm(i)) || ok.find(tm) || null;
 }
-const decadeOf = y => !y ? '' : y >= 2000 ? 'שנות ה־' + (y < 2010 ? '2000' : Math.floor(y / 10) * 10) : 'שנות ה־' + (Math.floor(y / 10) * 10 % 100);
+const decadeOf = y => !y ? '' : t('decade', { d: y >= 2000 ? Math.floor(y / 10) * 10 : (LANG === 'en' ? Math.floor(y / 10) * 10 : Math.floor(y / 10) * 10 % 100) });
+const terrsTxt = n => n === 1 ? t('campTerr1') : TX[LANG].campTerrs.replace('{n}', n);
+const contOf = k => CONTS.find(c => LIB[c].subs[k]) || 'pls';
 let toastT;
-function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = msg; t.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hide'), ms); }
+function toast(msg, ms = 2600) { const el = $('toast'); el.innerHTML = msg; el.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('hide'), ms); }
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
 /* ============ הגדרות שנשמרות ============ */
-const DEF = { players: ['אני', 'היא'], src: 'deezer', subs: ['he_6070', 'he_80s', 'he_90s', 'he_rock', 'r_classic', 'r_80s', 'r_90s'], pls: [],
-  cfg: { via: 'game', order: 'turns', end: 'points', limit: 30, steal: 1, pA: 2, pT: 2, pD: 1, pen: 2 } };
+const DEF = { mode: 'free', players: ['אני', 'היא'], src: 'deezer', subs: ['he_6070', 'he_80s', 'he_90s', 'he_rock', 'r_classic', 'r_80s', 'r_90s'], pls: [],
+  cfg: { via: 'game', order: 'turns', end: 'points', limit: 30, battle: 10, steal: 1, pA: 2, pT: 2, pD: 1, pen: 2 } };
 const ST = Object.assign({}, DEF, LS.get('setup', {}));
 ST.cfg = Object.assign({}, DEF.cfg, ST.cfg);
 ST.subs = ST.subs.filter(k => Object.values(LIB).some(g => g.subs[k]));
@@ -737,7 +877,7 @@ const SP = {
   tok: LS.get('sptok', null), user: null, sdk: null, sdkDev: null, sdkTried: false,
   get cid() { return (LS.get('cid', '') || '').trim(); },
   async login() {
-    if (!this.cid) { $('spHelp').open = true; $('cid').focus(); toast('קודם מדביקים Client ID'); return; }
+    if (!this.cid) { $('spHelp').open = true; $('cid').focus(); toast(t('needCid')); return; }
     const v = Array.from(crypto.getRandomValues(new Uint8Array(48)), b => ('0' + b.toString(16)).slice(-2)).join('');
     LS.set('spv', v);
     const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
@@ -755,15 +895,15 @@ const SP = {
     const p = new URLSearchParams(location.search);
     if (!p.get('code') && !p.get('error')) return;
     history.replaceState(null, '', REDIR);
-    if (p.get('error')) { toast('ההתחברות בוטלה'); return; }
-    try { await this.tokenReq({ grant_type: 'authorization_code', code: p.get('code'), redirect_uri: REDIR, code_verifier: LS.get('spv', '') }); ST.src = 'spotify'; save(); toast('מחוברים לספוטיפיי'); }
-    catch (e) { toast('ההתחברות נכשלה: ' + e.message, 5000); }
+    if (p.get('error')) { toast(t('cancelled')); return; }
+    try { await this.tokenReq({ grant_type: 'authorization_code', code: p.get('code'), redirect_uri: REDIR, code_verifier: LS.get('spv', '') }); ST.src = 'spotify'; save(); toast(t('connected')); }
+    catch (e) { toast(t('loginFail', { e: e.message }), 5000); }
   },
   // קוד חיבור: מעביר את ההתחברות מהדפדפן לאפליקציה שהותקנה (באייפון הן לא חולקות אחסון)
   exportCode() { return btoa(JSON.stringify({ c: this.cid, r: this.tok?.rt })); },
   async importCode(code) {
     const o = JSON.parse(atob(code.trim()));
-    if (!o.c || !o.r) throw new Error('קוד לא תקין');
+    if (!o.c || !o.r) throw new Error(t('badCode'));
     LS.set('cid', o.c);
     await this.tokenReq({ grant_type: 'refresh_token', refresh_token: o.r }, o.c);
   },
@@ -797,7 +937,7 @@ const SP = {
     if (this.sdkTried) return; this.sdkTried = true;
     if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return; // בטלפון מנגנים דרך אפליקציית ספוטיפיי עצמה
     window.onSpotifyWebPlaybackSDKReady = () => {
-      this.sdk = new Spotify.Player({ name: 'פטולי אימפריה', volume: 0.9, getOAuthToken: cb => this.token().then(cb).catch(() => {}) });
+      this.sdk = new Spotify.Player({ name: 'Fatuli Empire', volume: 0.9, getOAuthToken: cb => this.token().then(cb).catch(() => {}) });
       this.sdk.addListener('ready', ({ device_id }) => { this.sdkDev = device_id; });
       this.sdk.addListener('not_ready', () => { this.sdkDev = null; });
       this.sdk.connect();
@@ -807,7 +947,7 @@ const SP = {
   async devices() { return (await this.api('/me/player/devices'))?.devices || []; },
   // באיזה מכשיר לנגן: מה שנבחר ידנית, ואם לא - בטלפון קודם הטלפון עצמו
   async device() {
-    if (this.sdkDev && !ST.devName) return { id: this.sdkDev, name: 'הדפדפן הזה' };
+    if (this.sdkDev && !ST.devName) return { id: this.sdkDev, name: 'Fatuli Empire' };
     const d = await this.devices();
     const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
     const phone = d.find(x => x.type === 'Smartphone' && x.is_active) || d.find(x => x.type === 'Smartphone');
@@ -821,8 +961,8 @@ const SP = {
 function jsonp(url) {
   return new Promise((res, rej) => {
     const cb = 'dz' + Date.now() + Math.floor(Math.random() * 1e5), s = document.createElement('script');
-    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
-    const t = setTimeout(() => { done(); rej(new Error('timeout')); }, 9000);
+    const done = () => { clearTimeout(tm); delete window[cb]; s.remove(); };
+    const tm = setTimeout(() => { done(); rej(new Error('timeout')); }, 9000);
     window[cb] = d => { done(); res(d); };
     s.onerror = () => { done(); rej(new Error('net')); };
     s.src = url + (url.includes('?') ? '&' : '?') + 'output=jsonp&callback=' + cb;
@@ -844,7 +984,7 @@ const DZ = {
 /* ============ נגן ============ */
 const aud = $('aud');
 // שהטלפון לא יציג את שם השיר בהתראת הניגון
-function hideMeta() { try { if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: 'פטולי אימפריה', artist: '? ? ?' }); } catch (e) {} }
+function hideMeta() { try { if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t('title'), artist: '? ? ?' }); } catch (e) {} }
 const spOn = () => ST.src === 'spotify' && !!SP.tok;
 const PL = {
   stopT: null, token: 0, seq: 0,
@@ -855,12 +995,12 @@ const PL = {
     const d = await DZ.find(s);
     return d ? { prev: d.prev, img: s.img || d.img, uri: s.uri } : null;
   },
-  async play(t, secs) { // secs = כמה שניות מההתחלה; null = בלי לעצור
+  async play(tr, secs) { // secs = כמה שניות מההתחלה; null = בלי לעצור
     const my = ++this.token; clearTimeout(this.stopT);
     $('front').classList.add('spin');
-    if (t.prev && !(secs == null && spOn())) {
+    if (tr.prev && !(secs == null && spOn())) {
       this.sp = false;
-      aud.src = t.prev; aud.currentTime = 0;
+      aud.src = tr.prev; aud.currentTime = 0;
       hideMeta();
       await aud.play();
       hideMeta();
@@ -868,23 +1008,22 @@ const PL = {
       else aud.onended = () => $('front').classList.remove('spin');
       return;
     }
-    if (!t.uri) { const f = await SP.find(G.cur); if (!f) { $('front').classList.remove('spin'); throw new Error('השיר לא נמצא בספוטיפיי'); } t.uri = f.uri; }
+    if (!tr.uri) { const f = await SP.find(G.cur); if (!f) { $('front').classList.remove('spin'); throw new Error(t('notFoundSp')); } tr.uri = f.uri; }
     this.sp = true; aud.pause();
     if (SP.sdk && SP.sdk.activateElement) { try { await SP.sdk.activateElement(); } catch (e) {} }
     const d = await SP.device(), dev = d.id;
     this.devName = d.name;
-    await SP.api('/me/player/play?device_id=' + encodeURIComponent(dev), { method: 'PUT', body: JSON.stringify({ uris: [t.uri], position_ms: 0 }) });
+    await SP.api('/me/player/play?device_id=' + encodeURIComponent(dev), { method: 'PUT', body: JSON.stringify({ uris: [tr.uri], position_ms: 0 }) });
     this.dev = dev;
     if (!secs) return;
     // סופרים מהרגע שספוטיפיי אישר את הפקודה. העיכוב בהתחלה והעיכוב בעצירה מקזזים זה את זה
     this.stopT = setTimeout(() => { if (my === this.token) this.stop(); }, Math.max(600, secs * 1000 - 150));
-    // במקביל מוודאים שהשיר באמת מתנגן
-    const seq = ++this.seq;
+    const seq = ++this.seq; // במקביל מוודאים שהשיר באמת מתנגן
     for (let i = 0; i < 20 && seq === this.seq; i++) {
       await sleep(300);
       try {
-        if (SP.sdk && dev === SP.sdkDev) { const st = await SP.sdk.getCurrentState(); if (st && st.track_window?.current_track?.uri === t.uri) return; }
-        else { const st = await SP.api('/me/player'); if (st?.item?.uri === t.uri) return; }
+        if (SP.sdk && dev === SP.sdkDev) { const st = await SP.sdk.getCurrentState(); if (st && st.track_window?.current_track?.uri === tr.uri) return; }
+        else { const st = await SP.api('/me/player'); if (st?.item?.uri === tr.uri) return; }
       } catch (e) {}
     }
     if (seq !== this.seq) return;
@@ -900,19 +1039,47 @@ const PL = {
   }
 };
 
+/* ============ שפה ============ */
+function applyLang() {
+  const he = LANG === 'he';
+  document.documentElement.lang = LANG; document.documentElement.dir = he ? 'rtl' : 'ltr';
+  document.title = t('title');
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = t(el.dataset.tp); });
+  document.querySelectorAll('[data-ta]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.ta)); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
+  drawMap($('mapSvg'), false); drawMap($('campSvg'), true);
+  renderAll();
+  if (!$('camp').classList.contains('hide')) renderCamp(campMsgLast);
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; LS.set('lang', LANG); applyLang(); });
+
+/* ============ סוג המשחק ============ */
+function renderMode() {
+  const camp = ST.mode === 'camp';
+  $('modeFree').setAttribute('aria-pressed', !camp); $('modeCamp').setAttribute('aria-pressed', camp);
+  $('freeMap').classList.toggle('hide', camp); $('mapHint').classList.toggle('hide', camp); $('campNote').classList.toggle('hide', !camp);
+  $('endLbl').classList.toggle('hide', camp); $('limLbl').classList.toggle('hide', camp); $('batLbl').classList.toggle('hide', !camp);
+  const C = LS.get('camp', null);
+  $('resume').classList.toggle('hide', !(camp && C && !C.done));
+  $('start').textContent = camp ? t('startCamp') : t('start');
+}
+$('modeFree').onclick = () => { ST.mode = 'free'; save(); renderMode(); };
+$('modeCamp').onclick = () => { ST.mode = 'camp'; save(); renderMode(); };
+
 /* ============ שחקנים ============ */
 function renderPlayers() {
-  $('plist').innerHTML = ST.players.map((n, i) => `<div class="row"><input data-i="${i}" value="${esc(n)}" maxlength="16" aria-label="שם שחקן ${i + 1}"><button class="x" data-del="${i}" aria-label="הסרה" ${ST.players.length <= 2 ? 'disabled' : ''}>✕</button></div>`).join('');
+  $('plist').innerHTML = ST.players.map((n, i) => `<div class="row"><span class="dot" style="background:${PCOL[i % PCOL.length]}"></span><input data-i="${i}" value="${esc(n)}" maxlength="16" aria-label="${t('playerA', { n: i + 1 })}"><button class="x" data-del="${i}" aria-label="${t('remove')}" ${ST.players.length <= 2 ? 'disabled' : ''}>✕</button></div>`).join('');
   $('addP').disabled = ST.players.length >= 8;
 }
 $('plist').addEventListener('input', e => { if (e.target.dataset.i != null) { ST.players[+e.target.dataset.i] = e.target.value; save(); } });
-$('plist').addEventListener('click', e => { const d = e.target.dataset.del; if (d != null) { ST.players.splice(+d, 1); save(); renderPlayers(); } });
-$('addP').onclick = () => { ST.players.push('שחקן ' + (ST.players.length + 1)); save(); renderPlayers(); $('plist').querySelector('.row:last-child input').select(); };
+$('plist').addEventListener('click', e => { const d = e.target.closest('[data-del]')?.dataset.del; if (d != null) { ST.players.splice(+d, 1); save(); renderPlayers(); } });
+$('addP').onclick = () => { ST.players.push(TX[LANG].playerN.replace('{n}', ST.players.length + 1)); save(); renderPlayers(); $('plist').querySelector('.row:last-child input').select(); };
 
 /* ============ המפה ============ */
-const svgNS = 'http://www.w3.org/2000/svg';
-function drawMap() {
-  const conts = [['he', LIB.he.name], ['rock', LIB.rock.name], ['rap', LIB.rap.name], ['pls', 'האי שלי']];
+// אותה מפה משמשת גם לבחירת שטחים וגם למסך המערכה
+function drawMap(svg, camp) {
+  const conts = [['he', nm('he')], ['rock', nm('rock')], ['rap', nm('rap')], ['pls', nm('pls')]];
   let h = `<defs>
     <pattern id="waves" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M2 14q5-6 10 0t10 0" fill="none" stroke="#164756" stroke-width="1.4" stroke-linecap="round"/><path d="M22 4q4-4 8 0" fill="none" stroke="#123d4a" stroke-width="1.2" stroke-linecap="round"/></pattern>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#04141a" flood-opacity=".7"/></filter>
@@ -926,34 +1093,34 @@ function drawMap() {
     h += `<g style="--c:${c}">
       <path d="${m.coast}" fill="none" stroke="#2c6d78" stroke-width="12" stroke-linejoin="round" opacity=".55"/>
       <path d="${m.coast}" fill="var(--land)" filter="url(#shadow)"/>`;
-    for (const [sk, t] of Object.entries(m.terr)) {
-      const label = sk === 'pls' ? 'פלייליסטים' : SHORT[sk];
-      h += `<path class="t" data-sub="${sk}" d="${t.d}" tabindex="0" role="button"></path>
-        <text class="lbl" x="${t.x}" y="${t.y + 2}">${esc(label)}<tspan class="n" x="${t.x}" dy="15" data-n="${sk}"></tspan></text>
-        <path class="flag" d="M${t.x - 1} ${t.y - 12}v-20h1.6v20z M${t.x + .6} ${t.y - 31}h-13l4 5-4 5h13z" fill="#1b1505"/>`;
+    for (const [sk, tr] of Object.entries(m.terr)) {
+      const label = sk === 'pls' ? t('plsLabel') : nm(sk);
+      h += `<path class="t" data-sub="${sk}" d="${tr.d}" tabindex="0" role="button" aria-label="${esc(nm(ck) + ' · ' + label)}"></path>
+        <text class="lbl" x="${tr.x}" y="${tr.y + 2}">${esc(label)}<tspan class="n" x="${tr.x}" dy="15" data-n="${sk}"></tspan></text>
+        <path class="flag" d="M${tr.x - 1} ${tr.y - 12}v-20h1.6v20z M${tr.x + .6} ${tr.y - 31}h-13l4 5-4 5h13z" fill="#1b1505"/>`;
     }
-    if (ck === 'pls') h += `<path id="fog" class="fog" d="${m.coast}"/>`;
-    const by = Math.max(24, m.top - 14), w = cname.length * 15 + 34;
-    h += `<g class="ban" data-cont="${ck}" role="button" tabindex="0" aria-label="כיבוש כל ${esc(cname)}">
+    if (ck === 'pls') h += `<path class="fog" data-fog="1" d="${m.coast}"/>`;
+    const by = Math.max(24, m.top - 14), w = cname.length * (LANG === 'he' ? 15 : 13) + 34;
+    h += `<g class="ban" data-cont="${ck}" ${camp ? '' : `role="button" tabindex="0" aria-label="${t('conquerAll', { c: cname })}"`}>
       <path d="M${m.cx - w / 2} ${by - 17}h${w}l-8 13 8 13h-${w}l8-13z" fill="${c}" stroke="#0b2a35" stroke-width="2"/>
       <text x="${m.cx}" y="${by + 4}">${esc(cname)}</text></g></g>`;
   }
-  $('mapSvg').innerHTML = h;
+  svg.innerHTML = h;
 }
 const subCount = k => { for (const g of Object.values(LIB)) if (g.subs[k]) return g.subs[k].list.length; return 0; };
 function renderMap() {
-  const spOn = ST.src === 'spotify' && !!SP.tok;
-  document.querySelectorAll('#mapSvg .t').forEach(p => {
-    const k = p.dataset.sub, on = k === 'pls' ? (spOn && ST.pls.length > 0) : ST.subs.includes(k);
-    p.classList.toggle('on', on); p.setAttribute('aria-pressed', on);
+  const on = spOn(), svg = $('mapSvg');
+  svg.querySelectorAll('.t').forEach(p => {
+    const k = p.dataset.sub, sel = k === 'pls' ? (on && ST.pls.length > 0) : ST.subs.includes(k);
+    p.classList.toggle('on', sel); p.setAttribute('aria-pressed', sel);
   });
-  document.querySelectorAll('#mapSvg [data-n]').forEach(t => {
-    const k = t.dataset.n;
-    t.textContent = k === 'pls' ? (spOn ? (ST.pls.length ? ST.pls.length + ' נבחרו' : 'לחצו לבחירה') : 'דורש ספוטיפיי') : subCount(k) + ' שירים';
+  svg.querySelectorAll('[data-n]').forEach(x => {
+    const k = x.dataset.n;
+    x.textContent = k === 'pls' ? (on ? (ST.pls.length ? TX[LANG].plsChosen.replace('{n}', ST.pls.length) : t('plsTap')) : t('plsNeed')) : TX[LANG].nSongs.replace('{n}', subCount(k));
   });
-  $('fog').style.display = spOn ? 'none' : '';
-  const n = ST.subs.reduce((a, k) => a + subCount(k), 0), terr = ST.subs.length + (spOn && ST.pls.length ? 1 : 0);
-  $('tally').innerHTML = terr ? `נכבשו <b>${terr}</b> שטחים · <b>${n}</b> שירים` + (spOn && ST.pls.length ? ' + הפלייליסטים' : '') : 'עוד לא כבשתם כלום. לחצו על שטח במפה';
+  svg.querySelector('[data-fog]').style.display = on ? 'none' : '';
+  const n = ST.subs.reduce((a, k) => a + subCount(k), 0), terr = ST.subs.length + (on && ST.pls.length ? 1 : 0);
+  $('tally').innerHTML = terr ? t('tally', { t: terr, n }) + (on && ST.pls.length ? t('tallyPls') : '') : t('tallyNone');
 }
 function toggleSub(k) {
   if (k === 'pls') { openSheet(); return; }
@@ -965,33 +1132,33 @@ function toggleCont(ck) {
   ST.subs = all ? ST.subs.filter(k => !ks.includes(k)) : [...new Set([...ST.subs, ...ks])]; save(); renderMap();
 }
 $('mapSvg').addEventListener('click', e => {
-  const t = e.target.closest('.t'), b = e.target.closest('.ban');
-  if (t) toggleSub(t.dataset.sub); else if (b) toggleCont(b.dataset.cont);
+  const tt = e.target.closest('.t'), b = e.target.closest('.ban');
+  if (tt) toggleSub(tt.dataset.sub); else if (b) toggleCont(b.dataset.cont);
 });
 $('mapSvg').addEventListener('keydown', e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
-  const t = e.target.closest('.t'), b = e.target.closest('.ban');
-  if (t || b) { e.preventDefault(); t ? toggleSub(t.dataset.sub) : toggleCont(b.dataset.cont); }
+  const tt = e.target.closest('.t'), b = e.target.closest('.ban');
+  if (tt || b) { e.preventDefault(); tt ? toggleSub(tt.dataset.sub) : toggleCont(b.dataset.cont); }
 });
 $('clearMap').onclick = () => { ST.subs = []; ST.pls = []; save(); renderMap(); };
 
 /* האי שלי: הפלייליסטים */
 let myPls = null;
 async function openSheet() {
-  if (!(ST.src === 'spotify' && SP.tok)) { toast('האי נפתח אחרי התחברות לספוטיפיי'); $('srcSp').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (!spOn()) { toast(t('islandNeedsSp')); $('srcSp').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   $('scrim').classList.remove('hide'); $('sheet').classList.remove('hide');
   if (!myPls) {
-    $('plsList').innerHTML = '<p class="small mute">טוען…</p>';
+    $('plsList').innerHTML = `<p class="small mute">${t('loadingS')}</p>`;
     try {
       const me = await SP.me(), out = []; let url = '/me/playlists?limit=50';
       while (url && out.length < 200) { const j = await SP.api(url); out.push(...(j.items || [])); url = j.next ? j.next.replace('https://api.spotify.com/v1', '') : null; }
       myPls = out.filter(p => p && p.owner?.id === me.id).map(p => ({ id: p.id, name: p.name, n: (p.items || p.tracks)?.total ?? '' }));
-    } catch (e) { myPls = null; $('plsList').innerHTML = `<p class="small">לא הצלחתי לטעון: ${esc(e.message)}</p>`; return; }
+    } catch (e) { myPls = null; $('plsList').innerHTML = `<p class="small">${t('plsFail', { e: e.message })}</p>`; return; }
   }
   renderSheet();
 }
 function renderSheet() {
-  $('plsList').innerHTML = myPls.length ? myPls.map(p => `<button data-pl="${esc(p.id)}" aria-pressed="${ST.pls.some(x => x.id === p.id)}"><span>${esc(p.name)}</span><span class="mute">${esc(p.n)}</span></button>`).join('') : '<p class="small mute">לא מצאתי פלייליסטים שבבעלותכם.</p>';
+  $('plsList').innerHTML = myPls.length ? myPls.map(p => `<button data-pl="${esc(p.id)}" aria-pressed="${ST.pls.some(x => x.id === p.id)}"><span>${esc(p.name)}</span><span class="mute">${esc(p.n)}</span></button>`).join('') : `<p class="small mute">${t('plsNone')}</p>`;
 }
 $('plsList').addEventListener('click', e => {
   const b = e.target.closest('[data-pl]'); if (!b) return;
@@ -1015,9 +1182,9 @@ async function renderSrc() {
   $('spCopy').classList.toggle('hide', !on || standalone);
   $('codeBox').classList.toggle('hide', on);
   if (!SP.cid && !on) $('spHelp').open = true;
-  $('spStatus').textContent = on ? 'מחובר' : 'לפלייליסטים שלכם ולשמיעת השיר המלא אחרי החשיפה';
+  $('spStatus').textContent = on ? t('spOn') : t('spOff');
   renderMap();
-  if (on) { try { const m = await SP.me(); $('spStatus').textContent = 'מחובר כ־' + (m.display_name || m.id); } catch (e) { $('spStatus').textContent = 'החיבור פג. התחברו שוב'; } }
+  if (on) { try { const m = await SP.me(); $('spStatus').textContent = TX[LANG].spAs.replace('{n}', m.display_name || m.id); } catch (e) { $('spStatus').textContent = t('spExpired'); } }
 }
 $('srcSp').onclick = () => { ST.src = 'spotify'; save(); renderSrc(); };
 $('srcDz').onclick = () => { ST.src = 'deezer'; save(); renderSrc(); };
@@ -1025,20 +1192,21 @@ $('cid').addEventListener('input', e => LS.set('cid', e.target.value.trim()));
 $('spLogin').onclick = () => SP.login();
 $('spLogout').onclick = () => { SP.logout(); ST.pls = []; myPls = null; save(); renderSrc(); };
 $('spCopy').onclick = async () => {
-  try { await navigator.clipboard.writeText(SP.exportCode()); toast('הקוד הועתק. פתחו את האפליקציה והדביקו אותו'); }
-  catch (e) { prompt('העתיקו את הקוד:', SP.exportCode()); }
+  try { await navigator.clipboard.writeText(SP.exportCode()); toast(t('codeCopied')); }
+  catch (e) { prompt(TX[LANG].copyPrompt, SP.exportCode()); }
 };
 $('codeGo').onclick = async () => {
-  try { await SP.importCode($('codeIn').value); ST.src = 'spotify'; save(); $('codeIn').value = ''; toast('מחוברים לספוטיפיי'); renderSrc(); }
-  catch (e) { toast('הקוד לא עבד: ' + e.message, 4000); }
+  try { await SP.importCode($('codeIn').value); ST.src = 'spotify'; save(); $('codeIn').value = ''; toast(t('connected')); renderSrc(); }
+  catch (e) { toast(t('codeFail', { e: e.message }), 4000); }
 };
 
 /* ============ חוקים ============ */
+const NUMS = ['limit', 'battle', 'pA', 'pT', 'pD', 'pen'];
 function renderRules() {
   document.querySelectorAll('.seg').forEach(seg => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(ST.cfg[seg.dataset.k]) === b.dataset.v)));
   const c = ST.cfg;
-  $('limTxt').textContent = c.end === 'points' ? 'עד כמה נקודות' : c.end === 'misses' ? 'כמה טעויות ויוצאים' : 'כמה סבבים';
-  for (const k of ['limit', 'pA', 'pT', 'pD', 'pen']) $(k).value = c[k];
+  $('limTxt').textContent = c.end === 'points' ? t('limP') : c.end === 'misses' ? t('limM') : t('limR');
+  for (const k of NUMS) $(k).value = c[k];
 }
 document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -1046,14 +1214,14 @@ document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e
   if (k === 'end') ST.cfg.limit = { points: 30, misses: 10, rounds: 20 }[b.dataset.v];
   save(); renderRules();
 }));
-for (const k of ['limit', 'pA', 'pT', 'pD', 'pen']) $(k).addEventListener('change', e => { ST.cfg[k] = Math.max(0, parseInt(e.target.value) || 0); if (k === 'limit') ST.cfg.limit ||= 1; save(); renderRules(); });
+for (const k of NUMS) $(k).addEventListener('change', e => { ST.cfg[k] = Math.max(0, parseInt(e.target.value) || 0); if (k === 'limit' || k === 'battle') ST.cfg[k] ||= 1; save(); renderRules(); });
 
 /* ============ התקנה כאפליקציה ============ */
 let deferredPrompt = null;
 function renderInstall() {
   if (standalone || LS.get('installHidden', false)) { $('installBox').classList.add('hide'); return; }
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-  $('installTxt').textContent = deferredPrompt ? 'אפשר להתקין את פטולי אימפריה כאפליקציה במסך הבית.' : ios ? 'להתקנה כאפליקציה: בספארי לחצו על כפתור השיתוף ואז "הוסף למסך הבית".' : 'להתקנה כאפליקציה: בתפריט של הדפדפן בחרו "התקנת אפליקציה" או "הוספה למסך הבית".';
+  $('installTxt').textContent = deferredPrompt ? t('installCan') : ios ? t('installIos') : t('installOther');
   $('installBtn').classList.toggle('hide', !deferredPrompt);
   $('installBox').classList.toggle('hide', !(deferredPrompt || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)));
 }
@@ -1068,15 +1236,15 @@ async function keepAwake() { try { if ('wakeLock' in navigator && !$('game').cla
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(); });
 
 /* ============ המשחק ============ */
-const G = { players: [], deck: [], cur: null, track: null, round: 0, turn: 0, first: null, level: 0, marks: {}, busy: false };
-const FIELDS = [['a', 'זמר / להקה', 'pA'], ['t', 'שם השיר', 'pT'], ['d', 'עשור', 'pD']];
+const G = { players: [], deck: [], cur: null, track: null, round: 0, turn: 0, first: null, level: 0, marks: {}, busy: false, camp: false, terr: null };
+const FIELDS = [['a', 'fA', 'pA'], ['t', 'fT', 'pT'], ['d', 'fD', 'pD']];
 
-// החפיסה: כל שטח שנכבש (וכל פלייליסט) מקבל משקל שווה, ובתוכו השירים מעורבבים
-async function buildDeck() {
+// החפיסה: כל שטח (וכל פלייליסט) מקבל משקל שווה, ובתוכו השירים מעורבבים
+async function buildDeck(subs = ST.subs, withPls = true) {
   const recent = new Set(LS.get('recent', [])), miss = new Set(LS.get('miss_' + PL.mode(), []));
   const groups = [];
-  for (const g of Object.values(LIB)) for (const [k, s] of Object.entries(g.subs)) if (ST.subs.includes(k)) groups.push(s.list);
-  if (ST.src === 'spotify' && SP.tok && ST.pls.length) {
+  for (const g of Object.values(LIB)) for (const [k, s] of Object.entries(g.subs)) if (subs.includes(k)) groups.push(s.list);
+  if (withPls && spOn() && ST.pls.length) {
     for (const p of ST.pls) {
       try {
         let url = `/playlists/${p.id}/items?limit=100`; const got = [];
@@ -1087,7 +1255,7 @@ async function buildDeck() {
           url = j.next ? j.next.replace('https://api.spotify.com/v1', '') : null;
         }
         if (got.length) groups.push(got);
-      } catch (e) { toast(`הפלייליסט "${p.name}" לא נטען`, 4000); }
+      } catch (e) { toast(t('plFail', { p: p.name }), 4000); }
     }
   }
   const seen = new Set();
@@ -1100,32 +1268,39 @@ async function buildDeck() {
   while (pools.length) { const i = Math.floor(Math.random() * pools.length); deck.push(pools[i].pop()); if (!pools[i].length) pools.splice(i, 1); }
   return deck;
 }
+const deckAgain = () => G.camp ? buildDeck([G.terr], false) : buildDeck();
 const songOf = s => { const o = overrides[s.key]; return o ? Object.assign({}, s, o) : s; };
 
-$('start').onclick = async () => {
+function checkPlayers() {
   ST.players = ST.players.map(n => n.trim()).filter(Boolean);
-  if (ST.players.length < 2) { toast('צריך לפחות שני שחקנים'); renderPlayers(); return; }
-  if (ST.src === 'spotify' && !SP.tok) { toast('התחברו לספוטיפיי, או בחרו "בלי חשבון"'); $('srcSp').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-  save();
-  $('start').disabled = true; $('start').textContent = 'מגייס שירים…';
+  if (ST.players.length < 2) { toast(t('need2')); renderPlayers(); return false; }
+  if (ST.src === 'spotify' && !SP.tok) { toast(t('needSp')); $('srcSp').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  save(); return true;
+}
+$('start').onclick = async () => {
+  if (!checkPlayers()) return;
+  if (ST.mode === 'camp') { newCampaign(); return; }
+  $('start').disabled = true; $('start').textContent = t('loading');
   try {
     if (ST.src === 'spotify') SP.loadSDK();
     G.deck = await buildDeck();
-    if (!G.deck.length) { toast('כבשו לפחות שטח אחד במפה'); $('mapSvg').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (!G.deck.length) { toast(t('needMap')); $('mapSvg').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    G.camp = false; G.terr = null;
     G.players = ST.players.map(n => ({ name: n, score: 0, miss: 0, out: false }));
     G.round = 0; G.turn = -1;
     show('game'); keepAwake(); nextRound();
-  } catch (e) { toast('משהו השתבש: ' + e.message, 5000); }
-  finally { $('start').disabled = false; $('start').textContent = 'לקרב!'; }
+  } catch (e) { toast(t('oops', { e: e.message }), 5000); }
+  finally { $('start').disabled = false; renderMode(); }
 };
 
-function show(id) { for (const s of ['setup', 'game', 'end']) $(s).classList.toggle('hide', s !== id); scrollTo(0, 0); if (id !== 'game' && wake) { wake.release().catch(() => {}); wake = null; } }
+function show(id) { for (const s of ['setup', 'camp', 'game', 'end']) $(s).classList.toggle('hide', s !== id); scrollTo(0, 0); if (id !== 'game' && wake) { wake.release().catch(() => {}); wake = null; } }
 const alive = () => G.players.filter(p => !p.out);
 
 function renderBoard() {
   const c = ST.cfg;
-  $('board').innerHTML = G.players.map((p, i) => `<div class="pl ${G.first === i ? 'on' : ''} ${p.out ? 'out' : ''}"><span>${esc(p.name)}</span><b>${p.score}</b><i>${p.miss ? p.miss + ' טעויות' : '&nbsp;'}</i></div>`).join('');
-  $('meta').textContent = `סבב ${G.round}` + (c.end === 'rounds' ? ` מתוך ${c.limit}` : c.end === 'points' ? ` · משחקים עד ${c.limit}` : ` · ${c.limit} טעויות ויוצאים`);
+  $('board').innerHTML = G.players.map((p, i) => `<div class="pl ${G.first === i ? 'on' : ''} ${p.out ? 'out' : ''}" ${G.camp ? `style="border-top:4px solid ${PCOL[i % PCOL.length]}"` : ''}><span>${esc(p.name)}</span><b>${p.score}</b><i>${p.miss ? TX[LANG].mistakes.replace('{n}', p.miss) : '&nbsp;'}</i></div>`).join('');
+  $('meta').textContent = G.camp ? TX[LANG].metaBattle.replace('{t}', terrName(G.terr)).replace('{n}', c.battle)
+    : TX[LANG].metaRound.replace('{n}', G.round) + (c.end === 'rounds' ? TX[LANG].metaOf.replace('{n}', c.limit) : c.end === 'points' ? TX[LANG].metaTo.replace('{n}', c.limit) : TX[LANG].metaMiss.replace('{n}', c.limit));
 }
 
 async function nextRound() {
@@ -1134,48 +1309,49 @@ async function nextRound() {
   G.round++; G.first = null; G.level = 0; G.marks = {}; G.track = null;
   if (ST.cfg.order === 'turns') { do { G.turn = (G.turn + 1) % G.players.length; } while (G.players[G.turn].out); G.first = G.turn; }
   renderBoard();
-  $('ui').innerHTML = '<div class="hint">מחפש את השיר הבא…</div>';
+  $('ui').innerHTML = `<div class="hint">${t('searching')}</div>`;
   for (let tries = 0; tries < 15; tries++) {
-    if (!G.deck.length) G.deck = await buildDeck();
+    if (!G.deck.length) G.deck = await deckAgain();
     const s = G.deck.shift();
     if (!s) break;
     try {
-      const t = await PL.prep(s);
-      if (t) { G.cur = s; G.track = t; break; }
+      const tr = await PL.prep(s);
+      if (tr) { G.cur = s; G.track = tr; break; }
       if (!s.uri) { const m = LS.get('miss_' + PL.mode(), []); m.push(s.key); LS.set('miss_' + PL.mode(), m.slice(-500)); }
     } catch (e) {
-      if (e.status === 403 && ST.src === 'spotify') { $('ui').innerHTML = `<div class="hint">ספוטיפיי חסם את הבקשה (${esc(e.message)}). ודאו שהחשבון Premium ושהמשתמש מופיע ב־User Management.</div>`; return; }
-      if (e.message === 'net' || e.message === 'timeout' || e instanceof TypeError) { $('ui').innerHTML = '<div class="hint">אין חיבור לשירות המוזיקה. בדקו את האינטרנט ונסו שוב.</div><div class="acts"><button class="main" id="retry">נסו שוב</button></div>'; $('retry').onclick = () => { G.round--; G.deck.unshift(s); nextRound(); }; return; }
+      if (e.status === 403 && ST.src === 'spotify') { $('ui').innerHTML = `<div class="hint">${t('sp403', { e: e.message })}</div>`; return; }
+      if (e.message === 'net' || e.message === 'timeout' || e instanceof TypeError) { $('ui').innerHTML = `<div class="hint">${t('noNet')}</div><div class="acts"><button class="main" id="retry">${t('retry')}</button></div>`; $('retry').onclick = () => { G.round--; G.deck.unshift(s); nextRound(); }; return; }
     }
   }
-  if (!G.track) { $('ui').innerHTML = '<div class="hint">לא מצאתי שירים לנגן. נסו מקור אחר או שטחים אחרים במפה.</div>'; return; }
+  if (!G.track) { $('ui').innerHTML = `<div class="hint">${t('noSongs')}</div>`; return; }
   const r = LS.get('recent', []); r.push(G.cur.key); LS.set('recent', r.slice(-400));
   renderListen();
 }
 
-const LEVELS = [3, 7, 15];
+const LEVELS = [3, 7, 15, 20];
+const devLine = label => `<div class="row small mute" style="justify-content:center">${label} <b style="color:var(--ink)">${esc(ST.devName || PL.devName || t('auto'))}</b><button class="x" id="pickDev" style="min-width:auto;color:var(--gold)">${t('switchDev')}</button></div>`;
 function renderListen(msg) {
   const c = ST.cfg, who = G.first != null ? G.players[G.first].name : null;
-  let html = `<div class="plays">${LEVELS.map((s, i) => `<button data-lv="${i}" class="${i < G.level ? 'lit' : ''}" ${i > G.level ? 'disabled' : ''}>▶ ${s} שנ׳</button>`).join('')}<button id="stop" aria-label="עצירה">■</button></div>`;
+  let html = `<div class="plays">${LEVELS.map((s, i) => `<button data-lv="${i}" class="${i < G.level ? 'lit' : ''}" ${i > G.level ? 'disabled' : ''}>▶ ${t('secs', { s })}</button>`).join('')}<button id="stop" aria-label="${t('stop')}">■</button></div>`;
   if (msg) html += `<div class="hint">${msg}</div>`;
-  if (PL.mode() === 'spotify') html += `<div class="row small mute" style="justify-content:center">מנגן ב: <b style="color:var(--ink)">${esc(ST.devName || PL.devName || 'בחירה אוטומטית')}</b><button class="x" id="pickDev" style="min-width:auto;color:var(--gold)">החלפת מכשיר</button></div>`;
+  if (PL.mode() === 'spotify') html += devLine(t('playingOn'));
   if (c.order === 'buzz' && G.first == null) {
-    html += `<div class="buzz">${G.players.map((p, i) => p.out ? '' : `<button data-buzz="${i}">${esc(p.name)}<br><small>אני יודע/ת!</small></button>`).join('')}</div>
-      <div class="acts"><button id="nobody">אף אחד לא יודע, חשפו</button></div>`;
+    html += `<div class="buzz">${G.players.map((p, i) => p.out ? '' : `<button data-buzz="${i}">${esc(p.name)}<br><small>${t('buzzMe')}</small></button>`).join('')}</div>
+      <div class="acts"><button id="nobody">${t('nobody')}</button></div>`;
   } else {
-    html += `<div class="hint"><b>${esc(who)}</b> עונה ראשון/ה: אמרו בקול זמר, שיר ועשור.<br><span class="small mute">אחר כך השאר יכולים להגיד בקול מה לדעתם נכון בפרטים שבהם לדעתם הוא/היא טעה, וכך לגנוב.</span></div>
-      <div class="acts"><button class="main" id="reveal">חשפו את הקלף</button></div>`;
+    html += `<div class="hint">${t('answerFirst', { n: who })}<br><span class="small mute">${t('stealHint')}</span></div>
+      <div class="acts"><button class="main" id="reveal">${t('reveal')}</button></div>`;
   }
   $('ui').innerHTML = html;
 }
 
-const fullBtn = () => spOn() ? '<button id="full">▶ כל השיר בספוטיפיי</button>' : '<button id="full">▶ לשמוע עוד</button>';
-const devRow = () => spOn() ? `<div class="row small mute" style="justify-content:center">ספוטיפיי מנגן ב: <b style="color:var(--ink)">${esc(ST.devName || PL.devName || 'בחירה אוטומטית')}</b><button class="x" id="pickDev" style="min-width:auto;color:var(--gold)">החלפת מכשיר</button></div>` : '';
+const fullBtn = () => `<button id="full">${spOn() ? t('fullSp') : t('more')}</button>`;
+const devRow = () => spOn() ? devLine(t('spPlayingOn')) : '';
 async function pickDevice() {
   let d = [];
-  try { d = await SP.devices(); } catch (e) { toast('לא הצלחתי לקבל את רשימת המכשירים: ' + e.message, 4000); return; }
-  const list = d.map(x => `<button data-dev="${esc(x.name)}" aria-pressed="${x.name === ST.devName}">${esc(x.name)} <span class="mute small">${x.type === 'Smartphone' ? 'טלפון' : x.type === 'Computer' ? 'מחשב' : esc(x.type)}${x.is_active ? ' · פעיל' : ''}</span></button>`).join('');
-  $('ui').insertAdjacentHTML('afterbegin', `<div class="hint"><b>באיזה מכשיר לנגן?</b><div class="opts" style="margin-top:10px;flex-direction:column">${list || '<span class="small">לא נמצא אף מכשיר. פתחו את אפליקציית ספוטיפיי בטלפון ונסו שוב.</span>'}<button data-dev="">בחירה אוטומטית</button></div></div>`);
+  try { d = await SP.devices(); } catch (e) { toast(t('devFail', { e: e.message }), 4000); return; }
+  const list = d.map(x => `<button data-dev="${esc(x.name)}" aria-pressed="${x.name === ST.devName}">${esc(x.name)} <span class="mute small">${x.type === 'Smartphone' ? t('phone') : x.type === 'Computer' ? t('computer') : esc(x.type)}${x.is_active ? t('active') : ''}</span></button>`).join('');
+  $('ui').insertAdjacentHTML('afterbegin', `<div class="hint"><b>${t('whichDev')}</b><div class="opts" style="margin-top:10px;flex-direction:column">${list || `<span class="small">${t('noDev')}</span>`}<button data-dev="">${t('auto')}</button></div></div>`);
 }
 
 async function doPlay(lv) {
@@ -1183,13 +1359,24 @@ async function doPlay(lv) {
   try { await PL.play(G.track, LEVELS[lv]); G.level = Math.max(G.level, lv + 1); renderListen(); }
   catch (e) {
     $('front').classList.remove('spin');
-    if (e.nodevice) renderListen('לא נמצא מכשיר ספוטיפיי פעיל. פתחו את אפליקציית ספוטיפיי, נגנו משהו לשנייה ועצרו, וחזרו לכאן.');
-    else if (e.notplaying) renderListen(`ספוטיפיי קיבל את השיר אבל הוא לא התחיל להתנגן ב־<b>${esc(PL.devName)}</b>. פתחו את אפליקציית ספוטיפיי בטלפון, נגנו בה משהו לשנייה, חזרו לכאן ונסו שוב. אם המכשיר לא נכון, לחצו "החלפת מכשיר".`);
-    else if (e.reason === 'PREMIUM_REQUIRED') renderListen('ספוטיפיי מאפשר לשלוט בניגון רק מחשבון Premium.');
-    else if (e.name === 'NotAllowedError') renderListen('הטלפון חסם את הניגון. לחצו שוב על הכפתור.');
-    else if (e.name === 'NotSupportedError' || e.name === 'AbortError') renderListen('הקטע לא נטען. לחצו שוב, או עברו לשיר הבא.');
-    else renderListen('הניגון נכשל: ' + esc(e.message));
+    if (e.nodevice) renderListen(t('eNoDevice'));
+    else if (e.notplaying) renderListen(t('eNotPlaying', { d: PL.devName }));
+    else if (e.reason === 'PREMIUM_REQUIRED') renderListen(t('ePremium'));
+    else if (e.name === 'NotAllowedError') renderListen(t('eBlocked'));
+    else if (e.name === 'NotSupportedError' || e.name === 'AbortError') renderListen(t('eLoad'));
+    else renderListen(t('eFail', { e: e.message }));
   } finally { G.busy = false; }
+}
+
+// סימון מי ידע: 'first' / 'none' / רשימת גונבים (אפשר כמה)
+function mark(f, v) {
+  if (v === 'first' || v === 'none') G.marks[f] = v;
+  else {
+    const i = +v, cur = Array.isArray(G.marks[f]) ? G.marks[f] : [];
+    const nx = cur.includes(i) ? cur.filter(x => x !== i) : [...cur, i];
+    G.marks[f] = nx.length ? nx : undefined;
+  }
+  renderScore();
 }
 
 $('ui').addEventListener('click', e => {
@@ -1198,23 +1385,23 @@ $('ui').addEventListener('click', e => {
   else if (b.id === 'stop') PL.stop();
   else if (b.dataset.buzz != null) { PL.stop(); G.first = +b.dataset.buzz; renderBoard(); renderListen(); }
   else if (b.id === 'reveal' || b.id === 'nobody') reveal();
-  else if (b.dataset.f) { G.marks[b.dataset.f] = b.dataset.v; renderScore(); }
+  else if (b.dataset.f) mark(b.dataset.f, b.dataset.v);
   else if (b.id === 'confirm') applyScore();
   else if (b.id === 'next') nextRound();
   else if (b.id === 'pickDev') pickDevice();
-  else if (b.dataset.dev != null) { ST.devName = b.dataset.dev; save(); PL.devName = ''; renderListen(); toast(ST.devName ? 'מעכשיו מנגן ב־' + ST.devName : 'בחירה אוטומטית'); }
-  else if (b.id === 'full') PL.play(G.track, null).catch(err => { $('front').classList.remove('spin'); toast(err.nodevice ? 'לא נמצא מכשיר ספוטיפיי. פתחו את אפליקציית ספוטיפיי ונסו שוב' : err.message, 4500); });
+  else if (b.dataset.dev != null) { ST.devName = b.dataset.dev; save(); PL.devName = ''; renderListen(); toast(ST.devName ? t('devNow', { d: ST.devName }) : t('auto')); }
+  else if (b.id === 'full') PL.play(G.track, null).catch(err => { $('front').classList.remove('spin'); toast(err.nodevice ? t('fullNoDev') : esc(err.message), 4500); });
 });
 
 function reveal() {
   PL.stop();
   const s = songOf(G.cur);
   $('back').innerHTML = `${G.track.img ? `<img src="${esc(G.track.img)}" alt="">` : '<div class="noimg"></div>'}
-    <div><h3 dir="auto">${esc(s.t)}</h3><div class="ar" dir="auto">${esc(s.a)}</div>${s.y ? `<span class="yr">${esc(decadeOf(s.y))} · ${s.y}</span>` : ''}
-    <button class="ed" id="edBtn">משהו לא מדויק? תיקון</button></div>`;
+    <div><h3 dir="auto">${esc(s.t)}</h3><div class="ar" dir="auto">${esc(s.a)}</div>${s.y ? `<span class="yr">${decadeOf(s.y)} · ${s.y}</span>` : ''}
+    <button class="ed" id="edBtn">${t('edit')}</button></div>`;
   $('flip').classList.add('open');
   $('edBtn').onclick = () => { $('eA').value = s.a; $('eT').value = s.t; $('eY').value = s.y || ''; $('editBox').classList.remove('hide'); };
-  if (G.first == null) { $('ui').innerHTML = `<div class="hint">אף אחד לא זיהה הפעם. אין נקודות.</div><div class="acts">${fullBtn()}<button class="main" id="next">לשיר הבא</button></div>${devRow()}`; return; }
+  if (G.first == null) { $('ui').innerHTML = `<div class="hint">${t('nobodyKnew')}</div><div class="acts">${fullBtn()}<button class="main" id="next">${t('next')}</button></div>${devRow()}`; return; }
   renderScore();
 }
 $('eCancel').onclick = () => $('editBox').classList.add('hide');
@@ -1223,21 +1410,21 @@ $('eSave').onclick = () => {
   LS.set('fix', overrides);
   $('editBox').classList.add('hide');
   const marks = G.marks; reveal(); G.marks = marks; if (G.first != null) renderScore();
-  toast('נשמר. מעכשיו הקלף יציג את התיקון');
+  toast(t('fixed'));
 };
 
+const stealPts = v => Math.round(v * ST.cfg.steal * 10) / 10;
 function renderScore() {
-  const c = ST.cfg, f = G.first, fn = G.players[f].name;
-  const stealPts = v => Math.round(v * c.steal * 10) / 10;
+  const c = ST.cfg, f = G.first, fn = G.players[f].name, others = G.players.filter((p, i) => i !== f && !p.out).length;
   const rows = FIELDS.map(([k, label, pk]) => {
-    const m = G.marks[k];
-    const opts = [`<button data-f="${k}" data-v="first" aria-pressed="${m === 'first'}">${esc(fn)} צדק/ה +${c[pk]}</button>`]
-      .concat(G.players.map((p, i) => i === f || p.out ? '' : `<button data-f="${k}" data-v="${i}" aria-pressed="${m === String(i)}">${esc(p.name)} גנב/ה +${stealPts(c[pk])}</button>`))
-      .concat(`<button class="none" data-f="${k}" data-v="none" aria-pressed="${m === 'none'}">אף אחד</button>`);
-    return `<div class="srow"><h4><b>${label}</b> · מי ידע?</h4><div class="opts">${opts.join('')}</div></div>`;
+    const m = G.marks[k], stl = Array.isArray(m) ? m : [];
+    const opts = [`<button data-f="${k}" data-v="first" aria-pressed="${m === 'first'}">${t('right', { n: fn, p: c[pk] })}</button>`]
+      .concat(G.players.map((p, i) => i === f || p.out ? '' : `<button data-f="${k}" data-v="${i}" aria-pressed="${stl.includes(i)}">${t('stole', { n: p.name, p: stealPts(c[pk]) })}</button>`))
+      .concat(`<button class="none" data-f="${k}" data-v="none" aria-pressed="${m === 'none'}">${t('none')}</button>`);
+    return `<div class="srow"><h4><b>${t(label)}</b> · ${t('whoKnew')}${others > 1 ? ` <span class="small">(${t('multiHint')})</span>` : ''}</h4><div class="opts">${opts.join('')}</div></div>`;
   }).join('');
   const ready = FIELDS.every(([k]) => G.marks[k]);
-  $('ui').innerHTML = `<div class="score">${rows}</div><div class="acts">${fullBtn()}<button class="main" id="confirm" ${ready ? '' : 'disabled'}>עדכון ניקוד</button></div>${devRow()}`;
+  $('ui').innerHTML = `<div class="score">${rows}</div><div class="acts">${fullBtn()}<button class="main" id="confirm" ${ready ? '' : 'disabled'}>${t('confirm')}</button></div>${devRow()}`;
 }
 
 function applyScore() {
@@ -1246,35 +1433,123 @@ function applyScore() {
   for (const [k, , pk] of FIELDS) {
     const m = G.marks[k];
     if (m === 'first') { delta[f] += c[pk]; firstHits++; }
-    else if (m !== 'none') delta[+m] += Math.round(c[pk] * c.steal * 10) / 10;
+    else if (Array.isArray(m)) for (const i of m) delta[i] += stealPts(c[pk]);
   }
   P[f].miss += 3 - firstHits;
   let msg = '';
-  if (firstHits === 0 && c.pen) { delta[f] -= c.pen; msg = `פוג! ${P[f].name} פספס/ה הכל, ${-c.pen} נקודות`; }
+  if (firstHits === 0 && c.pen) { delta[f] -= c.pen; msg = t('pfoog', { n: P[f].name, p: -c.pen }); }
   P.forEach((p, i) => p.score = Math.round((p.score + delta[i]) * 10) / 10);
-  const gains = P.map((p, i) => delta[i] ? `${p.name} ${delta[i] > 0 ? '+' : ''}${delta[i]}` : '').filter(Boolean).join(' · ');
-  if (c.end === 'misses' && P[f].miss >= c.limit && !P[f].out) { P[f].out = true; msg = `${P[f].name} הגיע/ה ל־${c.limit} טעויות ויצא/ה מהמשחק`; }
+  const gains = P.map((p, i) => delta[i] ? `${esc(p.name)} \u200E${delta[i] > 0 ? '+' : ''}${delta[i]}` : '').filter(Boolean).join(' · ');
+  if (!G.camp && c.end === 'misses' && P[f].miss >= c.limit && !P[f].out) { P[f].out = true; msg = t('outMsg', { n: P[f].name, l: c.limit }); }
   renderBoard();
-  toast(msg || gains || 'אין שינוי בניקוד', 3200);
-  const done = (c.end === 'points' && P.some(p => p.score >= c.limit)) || (c.end === 'rounds' && G.round >= c.limit) || (c.end === 'misses' && alive().length <= 1);
-  if (done) { setTimeout(finish, 1400); $('ui').innerHTML = '<div class="hint">הקרב הסתיים!</div>'; return; }
-  $('ui').innerHTML = `<div class="acts">${fullBtn()}<button class="main" id="next">לשיר הבא</button></div>${devRow()}`;
+  toast(msg || gains || t('noChange'), 3200);
+  let done;
+  if (G.camp) {
+    const top = Math.max(...P.map(p => p.score));
+    done = top >= c.battle && P.filter(p => p.score === top).length === 1;
+    if (top >= c.battle && !done) setTimeout(() => toast(t('suddenDeath'), 3200), 3300);
+  } else done = (c.end === 'points' && P.some(p => p.score >= c.limit)) || (c.end === 'rounds' && G.round >= c.limit) || (c.end === 'misses' && alive().length <= 1);
+  if (done) { setTimeout(finish, 1400); $('ui').innerHTML = `<div class="hint">${t('over')}</div>`; return; }
+  $('ui').innerHTML = `<div class="acts">${fullBtn()}<button class="main" id="next">${t('next')}</button></div>${devRow()}`;
 }
 
 function finish() {
   PL.stop();
+  if (G.camp) { battleWon(); return; }
   const order = [...G.players].sort((a, b) => (a.out - b.out) || (b.score - a.score));
   const tie = order.length > 1 && !order[1].out && order[1].score === order[0].score;
-  $('winner').textContent = tie ? 'תיקו!' : order[0].name;
+  $('endLabel').textContent = t('ruler');
+  $('winner').textContent = tie ? t('tie') : order[0].name;
   $('final').innerHTML = order.map(p => `<li><span>${esc(p.name)}</span><b>${p.score}</b></li>`).join('');
+  $('again').textContent = t('again'); $('again').dataset.camp = '';
   show('end');
 }
-$('again').onclick = () => $('start').click();
+$('again').onclick = () => { if ($('again').dataset.camp) { ST.mode = 'camp'; newCampaign(); } else $('start').click(); };
 $('toSetup').onclick = () => { show('setup'); renderAll(); };
-$('quit').onclick = () => { PL.stop(); show('setup'); renderAll(); };
+$('quit').onclick = () => { PL.stop(); if (G.camp) { show('camp'); renderCamp(campMsgLast); } else { show('setup'); renderAll(); } };
 
-function renderAll() { renderPlayers(); renderSrc(); renderRules(); renderInstall(); }
-drawMap();
+/* ============ המערכה ============ */
+// C = { players:[{name,terrs,pts}], owners:{שטח:שחקן}, picker, cont, pick, done }
+let C = LS.get('camp', null), campMsgLast = '';
+const saveC = () => LS.set('camp', C);
+const remaining = cont => Object.keys(LIB[cont].subs).filter(k => C.owners[k] == null);
+function selectable() {
+  if (C.cont && remaining(C.cont).length) return remaining(C.cont);
+  return CONTS.flatMap(remaining);
+}
+function newCampaign() {
+  C = { players: ST.players.map(n => ({ name: n, terrs: 0, pts: 0 })), owners: {}, picker: Math.floor(Math.random() * ST.players.length), cont: null, pick: null, done: false };
+  saveC();
+  show('camp');
+  renderCamp(t('campPickFirst', { n: C.players[C.picker].name }));
+}
+$('resume').onclick = () => { if (!checkPlayers()) return; C = LS.get('camp', null); if (!C) return; show('camp'); renderCamp(defaultPickMsg()); toast(t('campResumed')); };
+function defaultPickMsg() {
+  const n = C.players[C.picker].name;
+  return C.cont && remaining(C.cont).length ? t('campPick', { n, c: nm(C.cont) }) : t('campPickAny', { n });
+}
+function renderCamp(msg) {
+  campMsgLast = msg || defaultPickMsg();
+  $('campMsg').innerHTML = campMsgLast;
+  const svg = $('campSvg'), sel = C.done ? [] : selectable();
+  svg.querySelectorAll('.t').forEach(p => {
+    const k = p.dataset.sub, o = C.owners[k];
+    p.classList.toggle('on', o != null);
+    p.style.fill = o != null ? PCOL[o % PCOL.length] : '';
+    p.classList.toggle('sel', sel.includes(k) && C.pick !== k);
+    p.classList.toggle('pick', C.pick === k);
+    p.setAttribute('aria-pressed', C.pick === k);
+  });
+  svg.querySelectorAll('[data-n]').forEach(x => { const o = C.owners[x.dataset.n]; x.textContent = o != null ? C.players[o].name : ''; });
+  const fog = svg.querySelector('[data-fog]'); if (fog) fog.style.display = '';
+  const order = C.players.map((p, i) => ({ ...p, i })).sort((a, b) => b.terrs - a.terrs || b.pts - a.pts);
+  $('stand').innerHTML = order.map(p => `<div><span><span class="dot" style="background:${PCOL[p.i % PCOL.length]}"></span>${esc(p.name)}</span><span><b>${terrsTxt(p.terrs)}</b> <span class="small mute">· ${TX[LANG].campPts.replace('{n}', p.pts)}</span></span></div>`).join('');
+  $('campGo').disabled = !C.pick || C.done;
+  $('campGo').textContent = C.pick ? TX[LANG].campGo.replace('{t}', terrName(C.pick)) : t('campChoose');
+}
+function pickTerr(k) {
+  if (C.done || !selectable().includes(k)) return;
+  C.pick = k; saveC(); renderCamp(campMsgLast);
+}
+$('campSvg').addEventListener('click', e => { const p = e.target.closest('.t'); if (p) pickTerr(p.dataset.sub); });
+$('campSvg').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.t')) { e.preventDefault(); pickTerr(e.target.closest('.t').dataset.sub); } });
+$('campBack').onclick = () => { show('setup'); renderAll(); };
+$('campEnd').onclick = () => campaignOver();
+$('campGo').onclick = async () => {
+  if (!C.pick) return;
+  $('campGo').disabled = true;
+  try {
+    if (ST.src === 'spotify') SP.loadSDK();
+    G.camp = true; G.terr = C.pick; C.cont = contOf(C.pick); saveC();
+    G.deck = await buildDeck([G.terr], false);
+    G.players = C.players.map(p => ({ name: p.name, score: 0, miss: 0, out: false }));
+    G.round = 0; G.turn = C.picker; // הקרב נפתח בשחקן שאחרי מי שבחר את השטח
+    show('game'); keepAwake(); nextRound();
+  } catch (e) { toast(t('oops', { e: e.message }), 5000); $('campGo').disabled = false; }
+};
+function battleWon() {
+  const P = G.players, top = Math.max(...P.map(p => p.score)), w = P.findIndex(p => p.score === top);
+  P.forEach((p, i) => { C.players[i].pts = Math.round((C.players[i].pts + p.score) * 10) / 10; });
+  C.owners[G.terr] = w; C.players[w].terrs++; C.picker = w; C.pick = null;
+  let msg = t('campWon', { n: C.players[w].name, t: terrName(G.terr) });
+  if (CONTS.every(c => !remaining(c).length)) { C.done = true; saveC(); show('camp'); renderCamp(msg + ' ' + t('campDone')); setTimeout(campaignOver, 2600); return; }
+  if (!remaining(C.cont).length) { msg += ' ' + t('campPickNew', { c: nm(C.cont), n: C.players[w].name }); C.cont = null; }
+  else msg += ' ' + t('campPick', { n: C.players[w].name, c: nm(C.cont) });
+  saveC(); show('camp'); renderCamp(msg);
+}
+function campaignOver() {
+  const order = C.players.map((p, i) => ({ ...p, i })).sort((a, b) => b.terrs - a.terrs || b.pts - a.pts);
+  const tie = order.length > 1 && order[1].terrs === order[0].terrs && order[1].pts === order[0].pts;
+  $('endLabel').textContent = t('emperor');
+  $('winner').textContent = tie ? t('tie') : order[0].name;
+  $('final').innerHTML = order.map(p => `<li><span><span class="dot" style="background:${PCOL[p.i % PCOL.length]}"></span>${esc(p.name)}</span><b>${terrsTxt(p.terrs)}</b></li>`).join('');
+  $('again').textContent = t('againCamp'); $('again').dataset.camp = '1';
+  C.done = true; saveC();
+  show('end');
+}
+
+function renderAll() { renderMode(); renderPlayers(); renderSrc(); renderRules(); renderInstall(); }
+applyLang();
 SP.handleRedirect().then(renderAll);
 }
 </script>
