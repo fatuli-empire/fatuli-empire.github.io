@@ -133,7 +133,7 @@ code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:
       <div id="campNote" class="note hide" data-t="mapCampNote"></div>
       <div id="albNote" class="note hide" data-t="mapAlbNote"></div>
       <div id="freeMap">
-        <svg id="mapSvg" class="mapsvg" viewBox="0 0 400 600" role="group" data-ta="mapH"></svg>
+        <svg id="mapSvg" class="mapsvg" viewBox="0 0 400 800" role="group" data-ta="mapH"></svg>
         <div class="maptally"><span id="tally"></span><button id="clearMap" class="x" style="min-width:auto;font-size:14px" data-t="clearMap"></button></div>
       </div>
     </div>
@@ -224,7 +224,7 @@ code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:
 </style>
 <section id="camp" class="hide">
   <div class="camphead"><h2 data-t="campTitle"></h2><p id="campMsg"></p></div>
-  <div style="padding:0 10px;max-width:560px;margin:0 auto;width:100%"><svg id="campSvg" class="mapsvg" viewBox="0 0 400 600" role="group" data-ta="campTitle"></svg></div>
+  <div style="padding:0 10px;max-width:560px;margin:0 auto;width:100%"><svg id="campSvg" class="mapsvg" viewBox="0 0 400 800" role="group" data-ta="campTitle"></svg></div>
   <div class="stand" id="stand"></div>
   <div class="campbar"><button id="campBack" data-t="campBack"></button><button id="campEnd" data-t="campEnd"></button><button class="main" id="campGo" disabled></button></div>
 </section>
@@ -316,8 +316,8 @@ code{overflow-wrap:anywhere;background:var(--sea);padding:2px 6px;border-radius:
 /* ============ ספריית השירים ============
    כל שורה: זמר|שם השיר|שנת יציאה מקורית */
 const LIB = {
-  he: { name: 'עברית', subs: {
-    he_6070: { name: 'עד 1979', songs: `
+  he: { subs: {
+    he_6070: { songs: `
 שושנה דמארי|כלניות|1945
 שולי נתן|ירושלים של זהב|1967
 החלונות הגבוהים|זמר נוגה|1967
@@ -349,7 +349,7 @@ const LIB = {
 שלמה ארצי|אף פעם לא תדעי|1979
 שלמה ארצי|אחרי הכל את שיר|1979
 שלמה ארצי|צוותא|1979` },
-    he_80s: { name: 'שנות ה־80', songs: `
+    he_80s: { songs: `
 שלמה ארצי|לא עוזב את העיר|1981
 שלמה ארצי|יום אחד|1981
 שלמה ארצי|במטוס סילון|1981
@@ -379,7 +379,7 @@ const LIB = {
 שלמה ארצי|חום יולי אוגוסט|1988
 דני רובס|איך הוא שר|1989
 חוה אלברשטיין|חד גדיא|1989` },
-    he_90s: { name: 'שנות ה־90', songs: `
+    he_90s: { songs: `
 נוער שוליים|ציירי לך שפם|1990
 דאז|כאן|1991
 יהודית תמיר|רומיאו|1991
@@ -396,7 +396,7 @@ const LIB = {
 שלמה ארצי|מנגב לך ת'דמעות|1996
 דנה אינטרנשיונל|דיווה|1998
 נמרוד לב ואורלי פרל|זה כל הקסם|1999` },
-    he_00s: { name: 'שנות האלפיים', songs: `
+    he_00s: { songs: `
 טיפקס|יושבים בבית קפה|2001
 ארקדי דוכין|היא לא דומה|2001
 ארקדי דוכין|אוהבת לא אוהבת|2001
@@ -409,9 +409,10 @@ const LIB = {
 הדג נחש|שיר הסטיקר|2004
 שירי מימון|השקט שנשאר|2005
 עידן רייכל|ממעמקים|2005
+Asaf Avidan & the Mojos|Reckoning Song|2008|The Reckoning|2008
 אביתר בנאי|עד מחר|2009
 דור דניאל|מקום לצידך|2009` },
-    he_10s: { name: '2010 והלאה', songs: `
+    he_10s: { songs: `
 קרולינה|אף אחד לא בא לי|2010
 עידן עמדי|כאב של לוחמים|2011
 נתן גושן|כל מה שיש לי|2011
@@ -422,6 +423,7 @@ const LIB = {
 עברי לידר|מישהו פעם|2012
 אביב גפן ומתי כספי|מסתובב|2015
 שלמה ארצי וישי ריבו|והאמת|2016
+סטטיק ובן אל תבורי|טודו בום|2016
 חנן בן ארי|ויקיפדיה|2017
 ישי ריבו ומוטי שטיינמץ|נפשי|2018
 ישי ריבו|אחת ולתמיד|2018
@@ -441,7 +443,7 @@ const LIB = {
 נס וסטילה|תיק קטן|2023
 נס וסטילה|חרבו דרבו|2024
 איתי לוי|אין לי מקום אחר|2024` },
-    he_rock: { name: 'רוק ישראלי', songs: `
+    he_rock: { songs: `
 תיסלם|תנו לי רוקנרול|1980
 תיסלם|רדיו חזק|1982
 בנזין|יום שישי|1982
@@ -457,7 +459,7 @@ const LIB = {
 אביב גפן והתעויוט|עונות|1996
 מוניקה סקס|איש קש|2001
 כנסיית השכל|תגידי שטוב|2001` },
-    he_med: { name: 'מזרחית וים תיכוני', songs: `
+    he_med: { songs: `
 זוהר ארגוב|בדד|1982
 זוהר ארגוב|הפרח בגני|1982
 שימי תבורי|עוד סיפור אחד של אהבה|1982
@@ -480,8 +482,13 @@ const LIB = {
 אייל גולן|עם ישראל חי|2023
 אושר כהן|מנגן ושר|2024` }
   }},
-  rock: { name: 'רוק', subs: {
-    r_classic: { name: 'רוק קלאסי, שנות ה־60 וה־70', songs: `
+  rock: { subs: {
+    r_classic: { songs: `
+Elvis Presley|Hound Dog|1956
+Elvis Presley|Jailhouse Rock|1957
+Chuck Berry|Johnny B. Goode|1958
+The Beatles|Twist and Shout|1963|Please Please Me|1963
+Bob Dylan|Blowin' in the Wind|1963|The Freewheelin' Bob Dylan|1963
 The Animals|The House of the Rising Sun|1964
 The Kinks|You Really Got Me|1964
 The Beatles|Help!|1965
@@ -489,63 +496,129 @@ The Rolling Stones|(I Can't Get No) Satisfaction|1965
 Bob Dylan|Like a Rolling Stone|1965
 The Who|My Generation|1965
 Simon & Garfunkel|The Sound of Silence|1965
+The Beatles|Yesterday|1965|Help!|1965
 The Rolling Stones|Paint It Black|1966
+The Jimi Hendrix Experience|Hey Joe|1966|Are You Experienced|1967
 The Jimi Hendrix Experience|Purple Haze|1967
 The Doors|Light My Fire|1967
+The Beatles|A Day in the Life|1967|Sgt. Pepper's Lonely Hearts Club Band|1967
+The Kinks|Waterloo Sunset|1967|Something Else by the Kinks|1967
+The Doors|Break On Through (To the Other Side)|1967|The Doors|1967
+The Doors|People Are Strange|1967|Strange Days|1967
 The Beatles|Hey Jude|1968
 The Jimi Hendrix Experience|All Along the Watchtower|1968
 Steppenwolf|Born to Be Wild|1968
+The Rolling Stones|Jumpin' Jack Flash|1968
+Big Brother and the Holding Company|Piece of My Heart|1968|Cheap Thrills|1968
 The Beatles|Come Together|1969
 Led Zeppelin|Whole Lotta Love|1969
 Creedence Clearwater Revival|Fortunate Son|1969
 Creedence Clearwater Revival|Bad Moon Rising|1969
 David Bowie|Space Oddity|1969
 The Rolling Stones|Gimme Shelter|1969
+Elvis Presley|Suspicious Minds|1969
+The Beatles|Here Comes the Sun|1969|Abbey Road|1969
+King Crimson|21st Century Schizoid Man|1969|In the Court of the Crimson King|1969
+The Who|Pinball Wizard|1969|Tommy|1969
+Creedence Clearwater Revival|Proud Mary|1969|Bayou Country|1969
 The Beatles|Let It Be|1970
 Santana|Black Magic Woman|1970
 Creedence Clearwater Revival|Have You Ever Seen the Rain|1970
+Led Zeppelin|Immigrant Song|1970|Led Zeppelin III|1970
+Black Sabbath|War Pigs|1970|Paranoid|1970
+Santana|Oye Como Va|1970|Abraxas|1970
+Derek and the Dominos|Layla|1970|Layla and Other Assorted Love Songs|1970
+The Kinks|Lola|1970|Lola Versus Powerman and the Moneygoround, Part One|1970
+Elton John|Your Song|1970|Elton John|1970
 Led Zeppelin|Stairway to Heaven|1971
 The Who|Baba O'Riley|1971
 The Doors|Riders on the Storm|1971
+Janis Joplin|Me and Bobby McGee|1971|Pearl|1971
+Led Zeppelin|Black Dog|1971|Led Zeppelin IV|1971
+David Bowie|Life on Mars?|1971|Hunky Dory|1971
+Yes|Roundabout|1971|Fragile|1971
+Jethro Tull|Aqualung|1971|Aqualung|1971
+Elton John|Tiny Dancer|1971|Madman Across the Water|1971
 David Bowie|Starman|1972
 Elton John|Rocket Man|1972
+Deep Purple|Highway Star|1972|Machine Head|1972
+Eagles|Take It Easy|1972|Eagles|1972
 Pink Floyd|Money|1973
 Lynyrd Skynyrd|Free Bird|1973
+Aerosmith|Dream On|1973|Aerosmith|1973
+The Rolling Stones|Angie|1973|Goats Head Soup|1973
+Pink Floyd|Time|1973|The Dark Side of the Moon|1973
+Bob Dylan|Knockin' on Heaven's Door|1973|Pat Garrett & Billy the Kid|1973
+Lynyrd Skynyrd|Simple Man|1973|(Pronounced 'Lĕh-'nérd 'Skin-'nérd)|1973
 Lynyrd Skynyrd|Sweet Home Alabama|1974
+ABBA|Waterloo|1974|Waterloo|1974
+Queen|Killer Queen|1974|Sheer Heart Attack|1974
 Queen|Bohemian Rhapsody|1975
 Pink Floyd|Wish You Were Here|1975
 Bruce Springsteen|Born to Run|1975
 Led Zeppelin|Kashmir|1975
+Aerosmith|Walk This Way|1975|Toys in the Attic|1975
+Pink Floyd|Shine On You Crazy Diamond|1975|Wish You Were Here|1975
+Bruce Springsteen|Thunder Road|1975|Born to Run|1975
+Fleetwood Mac|Landslide|1975|Fleetwood Mac|1975
 Eagles|Hotel California|1976
 Boston|More Than a Feeling|1976
 Kansas|Carry On Wayward Son|1976
+Kiss|Detroit Rock City|1976|Destroyer|1976
+Queen|Somebody to Love|1976|A Day at the Races|1976
+Eagles|Life in the Fast Lane|1976|Hotel California|1976
+Boston|Peace of Mind|1976|Boston|1976
 Fleetwood Mac|Go Your Own Way|1977
 Fleetwood Mac|Dreams|1977
 David Bowie|Heroes|1977
 Queen|We Will Rock You|1977
+Fleetwood Mac|The Chain|1977|Rumours|1977
+Eric Clapton|Wonderful Tonight|1977|Slowhand|1977
+Eric Clapton|Cocaine|1977|Slowhand|1977
 Queen|Don't Stop Me Now|1978
 Dire Straits|Sultans of Swing|1978
 The Police|Roxanne|1978
+Toto|Hold the Line|1978|Toto|1978
+Van Halen|Eruption|1978|Van Halen|1978
 Pink Floyd|Another Brick in the Wall, Pt. 2|1979
 Pink Floyd|Comfortably Numb|1979
-The Clash|London Calling|1979` },
-    r_80s: { name: 'רוק של שנות ה־80', songs: `
+The Clash|London Calling|1979
+The Police|Message in a Bottle|1979|Reggatta de Blanc|1979` },
+    r_80s: { songs: `
 Queen|Another One Bites the Dust|1980
+Rush|The Spirit of Radio|1980|Permanent Waves|1980
+Journey|Any Way You Want It|1980|Departure|1980
+AC/DC|You Shook Me All Night Long|1980|Back in Black|1980
 Queen & David Bowie|Under Pressure|1981
 Journey|Don't Stop Believin'|1981
 Joan Jett & the Blackhearts|I Love Rock 'n' Roll|1981
+Rush|Tom Sawyer|1981|Moving Pictures|1981
+The Rolling Stones|Start Me Up|1981|Tattoo You|1981
 Survivor|Eye of the Tiger|1982
 Toto|Africa|1982
 The Clash|Should I Stay or Should I Go|1982
+The Clash|Rock the Casbah|1982|Combat Rock|1982
+Toto|Rosanna|1982|Toto IV|1982
 The Police|Every Breath You Take|1983
 U2|Sunday Bloody Sunday|1983
+Def Leppard|Photograph|1983|Pyromania|1983
+David Bowie|Let's Dance|1983|Let's Dance|1983
+Yes|Owner of a Lonely Heart|1983|90125|1983
 Van Halen|Jump|1984
 Bruce Springsteen|Born in the U.S.A.|1984
 Bryan Adams|Summer of '69|1984
+Van Halen|Panama|1984|1984|1984
+Bruce Springsteen|Dancing in the Dark|1984|Born in the U.S.A.|1984
+Scorpions|Still Loving You|1984|Love at First Sting|1984
 Dire Straits|Money for Nothing|1985
+Dire Straits|Walk of Life|1985|Brothers in Arms|1985
 Bon Jovi|Livin' on a Prayer|1986
 Europe|The Final Countdown|1986
 The Smiths|There Is a Light That Never Goes Out|1986
+Bon Jovi|You Give Love a Bad Name|1986|Slippery When Wet|1986
+Bon Jovi|Wanted Dead or Alive|1986|Slippery When Wet|1986
+Genesis|Invisible Touch|1986|Invisible Touch|1986
+Genesis|Land of Confusion|1986|Invisible Touch|1986
 Guns N' Roses|Sweet Child o' Mine|1987
 Guns N' Roses|Welcome to the Jungle|1987
 Guns N' Roses|Paradise City|1987
@@ -553,40 +626,12 @@ U2|With or Without You|1987
 Def Leppard|Pour Some Sugar on Me|1987
 Whitesnake|Here I Go Again|1987
 The Cure|Just Like Heaven|1987
+U2|Where the Streets Have No Name|1987|The Joshua Tree|1987
+U2|I Still Haven't Found What I'm Looking For|1987|The Joshua Tree|1987
 Pixies|Where Is My Mind?|1988
 Tom Petty|Free Fallin'|1989
 Scorpions|Wind of Change|1990` },
-    r_metal: { name: 'הארד רוק ומטאל', songs: `
-Black Sabbath|Paranoid|1970
-Black Sabbath|Iron Man|1970
-Deep Purple|Smoke on the Water|1972
-Kiss|Rock and Roll All Nite|1975
-AC/DC|Highway to Hell|1979
-Kiss|I Was Made for Lovin' You|1979
-AC/DC|Back in Black|1980
-Ozzy Osbourne|Crazy Train|1980
-Motörhead|Ace of Spades|1980
-Judas Priest|Breaking the Law|1980
-Iron Maiden|Run to the Hills|1982
-Iron Maiden|The Trooper|1983
-Scorpions|Rock You Like a Hurricane|1984
-Metallica|Master of Puppets|1986
-Metallica|One|1988
-AC/DC|Thunderstruck|1990
-Metallica|Enter Sandman|1991
-Metallica|Nothing Else Matters|1991
-Guns N' Roses|November Rain|1991
-Rage Against the Machine|Killing in the Name|1992
-Iron Maiden|Fear of the Dark|1992
-Pantera|Walk|1992
-Rammstein|Du hast|1997
-Linkin Park|In the End|2000
-System of a Down|Chop Suey!|2001
-System of a Down|Toxicity|2001
-Evanescence|Bring Me to Life|2003
-Linkin Park|Numb|2003
-Slipknot|Duality|2004` },
-    r_90s: { name: 'אלטרנטיב וגראנג׳, שנות ה־90', songs: `
+    r_90s: { songs: `
 Alice in Chains|Man in the Box|1990
 Nirvana|Smells Like Teen Spirit|1991
 Nirvana|Come as You Are|1991
@@ -595,31 +640,54 @@ Pearl Jam|Black|1991
 R.E.M.|Losing My Religion|1991
 Red Hot Chili Peppers|Give It Away|1991
 U2|One|1991
+Pearl Jam|Even Flow|1991|Ten|1991
+Pearl Jam|Jeremy|1991|Ten|1991
+Nirvana|Lithium|1991|Nevermind|1991
+Nirvana|In Bloom|1991|Nevermind|1991
+Temple of the Dog|Hunger Strike|1991|Temple of the Dog|1991
 Red Hot Chili Peppers|Under the Bridge|1992
 Radiohead|Creep|1992
 Stone Temple Pilots|Plush|1992
+Alice in Chains|Would?|1992|Dirt|1992
+Alice in Chains|Rooster|1992|Dirt|1992
+Screaming Trees|Nearly Lost You|1992|Sweet Oblivion|1992
 Nirvana|Heart-Shaped Box|1993
+Nirvana|All Apologies|1993|In Utero|1993
 Soundgarden|Black Hole Sun|1994
 The Cranberries|Zombie|1994
 Green Day|Basket Case|1994
 The Offspring|Self Esteem|1994
 Weezer|Buddy Holly|1994
 Bush|Glycerine|1994
+Soundgarden|Spoonman|1994|Superunknown|1994
+Soundgarden|Fell on Black Days|1994|Superunknown|1994
+Stone Temple Pilots|Interstate Love Song|1994|Purple|1994
+Silverchair|Tomorrow|1994|Frogstomp|1995
+Bush|Comedown|1994|Sixteen Stone|1994
 Oasis|Wonderwall|1995
 Oasis|Don't Look Back in Anger|1995
 No Doubt|Don't Speak|1995
 The Smashing Pumpkins|Bullet with Butterfly Wings|1995
+Mad Season|River of Deceit|1995|Above|1995
 The Smashing Pumpkins|1979|1996
 Blur|Song 2|1997
 Radiohead|Karma Police|1997
 Foo Fighters|Everlong|1997
 The Verve|Bitter Sweet Symphony|1997
 The Offspring|The Kids Aren't Alright|1998
+Hole|Celebrity Skin|1998|Celebrity Skin|1998
 Red Hot Chili Peppers|Californication|1999
 Red Hot Chili Peppers|Scar Tissue|1999
 Blink-182|All the Small Things|1999
-Foo Fighters|Learn to Fly|1999` },
-    r_00s: { name: 'רוק מ־2000 והלאה', songs: `
+Foo Fighters|Learn to Fly|1999
+Creed|Higher|1999|Human Clay|1999
+Creed|With Arms Wide Open|1999|Human Clay|1999
+Puddle of Mudd|Blurry|2001|Come Clean|2001
+Puddle of Mudd|She Hates Me|2001|Come Clean|2001
+Audioslave|Cochise|2002|Audioslave|2002
+Nickelback|Photograph|2005|All the Right Reasons|2005
+Nickelback|Rockstar|2005|All the Right Reasons|2005` },
+    r_00s: { songs: `
 Coldplay|Yellow|2000
 U2|Beautiful Day|2000
 Bon Jovi|It's My Life|2000
@@ -654,10 +722,245 @@ The Black Keys|Lonely Boy|2011
 Imagine Dragons|Radioactive|2012
 Arctic Monkeys|Do I Wanna Know?|2013
 Imagine Dragons|Believer|2017
-Måneskin|I Wanna Be Your Slave|2021` }
+Måneskin|I Wanna Be Your Slave|2021` },
+    r_alt: { songs: `
+Sonic Youth|Teen Age Riot|1988|Daydream Nation|1988
+Pixies|Debaser|1989|Doolittle|1989
+Pixies|Here Comes Your Man|1989|Doolittle|1989
+Faith No More|Epic|1989|The Real Thing|1989
+The Cure|Lovesong|1989|Disintegration|1989
+Jane's Addiction|Been Caught Stealing|1990|Ritual de lo habitual|1990
+R.E.M.|Everybody Hurts|1992|Automatic for the People|1992
+R.E.M.|Man on the Moon|1992|Automatic for the People|1992
+The Cure|Friday I'm in Love|1992|Wish|1992
+Faith No More|Midlife Crisis|1992|Angel Dust|1992
+The Smashing Pumpkins|Today|1993|Siamese Dream|1993
+The Smashing Pumpkins|Disarm|1993|Siamese Dream|1993
+Weezer|Say It Ain't So|1994|Weezer (Blue Album)|1994
+The Smashing Pumpkins|Tonight, Tonight|1995|Mellon Collie and the Infinite Sadness|1995
+Rage Against the Machine|Bulls on Parade|1996|Evil Empire|1996
+Foo Fighters|My Hero|1997|The Colour and the Shape|1997
+Placebo|Pure Morning|1998|Without You I'm Nothing|1998
+Placebo|Every You Every Me|1998|Without You I'm Nothing|1998
+Red Hot Chili Peppers|Otherside|1999|Californication|1999
+Rage Against the Machine|Guerrilla Radio|1999|The Battle of Los Angeles|1999
+Incubus|Drive|1999|Make Yourself|1999
+Gorillaz|Clint Eastwood|2001|Gorillaz|2001
+Muse|Plug In Baby|2001|Origin of Symmetry|2001
+The Strokes|Someday|2001|Is This It|2001
+The White Stripes|Fell in Love with a Girl|2001|White Blood Cells|2001
+Weezer|Island in the Sun|2001|Weezer (Green Album)|2001
+Incubus|Wish You Were Here|2001|Morning View|2001
+Queens of the Stone Age|Go with the Flow|2002|Songs for the Deaf|2002
+The Strokes|Reptilia|2003|Room on Fire|2003
+Muse|Time Is Running Out|2003|Absolution|2003
+The White Stripes|The Hardest Button to Button|2003|Elephant|2003
+Interpol|Slow Hands|2004|Antics|2004
+Arcade Fire|Wake Up|2004|Funeral|2004
+Foo Fighters|Best of You|2005|In Your Honor|2005
+Thirty Seconds to Mars|The Kill|2005|A Beautiful Lie|2005
+Franz Ferdinand|Do You Want To|2005|You Could Have It So Much Better|2005
+The Killers|When You Were Young|2006|Sam's Town|2006
+Red Hot Chili Peppers|Dani California|2006|Stadium Arcadium|2006
+Red Hot Chili Peppers|Snow (Hey Oh)|2006|Stadium Arcadium|2006
+Queens of the Stone Age|Make It wit Chu|2007|Era Vulgaris|2007
+The Killers|Human|2008|Day & Age|2008
+Arcade Fire|The Suburbs|2010|The Suburbs|2010
+Imagine Dragons|Demons|2012|Night Visions|2012
+Twenty One Pilots|Stressed Out|2015|Blurryface|2015
+Twenty One Pilots|Ride|2015|Blurryface|2015
+Twenty One Pilots|Heathens|2016
+Imagine Dragons|Thunder|2017|Evolve|2017` },
+    r_brit: { songs: `
+Sex Pistols|Anarchy in the U.K.|1976|Never Mind the Bollocks, Here's the Sex Pistols|1977
+Sex Pistols|God Save the Queen|1977|Never Mind the Bollocks, Here's the Sex Pistols|1977
+Joy Division|Love Will Tear Us Apart|1980
+Duran Duran|Hungry Like the Wolf|1982|Rio|1982
+Duran Duran|Rio|1982|Rio|1982
+New Order|Blue Monday|1983
+The Smiths|This Charming Man|1983
+Tears for Fears|Shout|1984|Songs from the Big Chair|1985
+Tears for Fears|Everybody Wants to Rule the World|1985|Songs from the Big Chair|1985
+Simple Minds|Don't You (Forget About Me)|1985
+Depeche Mode|Personal Jesus|1989|Violator|1990
+Depeche Mode|Enjoy the Silence|1990|Violator|1990
+Suede|Animal Nitrate|1993|Suede|1993
+Oasis|Live Forever|1994|Definitely Maybe|1994
+Blur|Girls & Boys|1994|Parklife|1994
+Blur|Parklife|1994|Parklife|1994
+Pulp|Common People|1995|Different Class|1995
+Radiohead|High and Dry|1995|The Bends|1995
+Oasis|Champagne Supernova|1995|(What's the Story) Morning Glory?|1995
+Radiohead|Paranoid Android|1997|OK Computer|1997
+Radiohead|No Surprises|1997|OK Computer|1997
+The Verve|The Drugs Don't Work|1997|Urban Hymns|1997
+Travis|Why Does It Always Rain on Me?|1999|The Man Who|1999
+Coldplay|Clocks|2002|A Rush of Blood to the Head|2002
+Snow Patrol|Run|2003|Final Straw|2003
+Keane|Somewhere Only We Know|2004|Hopes and Fears|2004
+Stereophonics|Dakota|2005|Language. Sex. Violence. Other?|2005
+Muse|Starlight|2006|Black Holes and Revelations|2006
+Arctic Monkeys|Fluorescent Adolescent|2007|Favourite Worst Nightmare|2007
+Kasabian|Fire|2009|West Ryder Pauper Lunatic Asylum|2009
+Coldplay|Paradise|2011|Mylo Xyloto|2011
+Arctic Monkeys|R U Mine?|2012|AM|2013
+Bring Me the Horizon|Can You Feel My Heart|2013|Sempiternal|2013
+Bring Me the Horizon|Throne|2015|That's the Spirit|2015` },
+    r_punk: { songs: `
+Ramones|Blitzkrieg Bop|1976|Ramones|1976
+Ramones|Sheena Is a Punk Rocker|1977|Rocket to Russia|1977
+Ramones|I Wanna Be Sedated|1978|Road to Ruin|1978
+Bad Religion|21st Century (Digital Boy)|1990|Against the Grain|1990
+Bad Religion|American Jesus|1993|Recipe for Hate|1993
+Green Day|Longview|1994|Dookie|1994
+Green Day|When I Come Around|1994|Dookie|1994
+The Offspring|Come Out and Play|1994|Smash|1994
+Bad Religion|Punk Rock Song|1996|The Gray Race|1996
+Green Day|Good Riddance (Time of Your Life)|1997|Nimrod|1997
+The Offspring|Pretty Fly (for a White Guy)|1998|Americana|1998
+The Offspring|Why Don't You Get a Job?|1998|Americana|1998
+Blink-182|What's My Age Again?|1999|Enema of the State|1999
+Blink-182|Adam's Song|1999|Enema of the State|1999
+Blink-182|First Date|2001|Take Off Your Pants and Jacket|2001
+Sum 41|Fat Lip|2001|All Killer No Filler|2001
+Sum 41|In Too Deep|2001|All Killer No Filler|2001
+Sum 41|Still Waiting|2002|Does This Look Infected?|2002
+Blink-182|I Miss You|2003|Blink-182|2003
+My Chemical Romance|I'm Not Okay (I Promise)|2004|Three Cheers for Sweet Revenge|2004
+My Chemical Romance|Helena|2004|Three Cheers for Sweet Revenge|2004
+Green Day|Holiday|2004|American Idiot|2004
+Green Day|Wake Me Up When September Ends|2004|American Idiot|2004
+Fall Out Boy|Dance, Dance|2005|From Under the Cork Tree|2005
+My Chemical Romance|Famous Last Words|2006|The Black Parade|2006
+Fall Out Boy|Thnks fr th Mmrs|2007|Infinity on High|2007
+Fall Out Boy|This Ain't a Scene, It's an Arms Race|2007|Infinity on High|2007
+Paramore|crushcrushcrush|2007|Riot!|2007
+Paramore|Still Into You|2013|Paramore|2013
+Paramore|Ain't It Fun|2013|Paramore|2013
+Fall Out Boy|Centuries|2014|American Beauty/American Psycho|2015` }
   }},
-  rap: { name: 'ראפ', subs: {
-    rap_old: { name: 'ראפ קלאסי, שנות ה־80 וה־90', songs: `
+  metal: { subs: {
+    r_metal: { songs: `
+Black Sabbath|Paranoid|1970
+Black Sabbath|Iron Man|1970
+Deep Purple|Smoke on the Water|1972
+Kiss|Rock and Roll All Nite|1975
+AC/DC|Highway to Hell|1979
+Kiss|I Was Made for Lovin' You|1979
+AC/DC|Back in Black|1980
+Ozzy Osbourne|Crazy Train|1980
+Motörhead|Ace of Spades|1980
+Judas Priest|Breaking the Law|1980
+Iron Maiden|Run to the Hills|1982
+Iron Maiden|The Trooper|1983
+Scorpions|Rock You Like a Hurricane|1984
+Metallica|Master of Puppets|1986
+Metallica|One|1988
+AC/DC|Thunderstruck|1990
+Metallica|Enter Sandman|1991
+Metallica|Nothing Else Matters|1991
+Guns N' Roses|November Rain|1991
+Rage Against the Machine|Killing in the Name|1992
+Iron Maiden|Fear of the Dark|1992
+Pantera|Walk|1992
+Rammstein|Du hast|1997
+Linkin Park|In the End|2000
+System of a Down|Chop Suey!|2001
+System of a Down|Toxicity|2001
+Evanescence|Bring Me to Life|2003
+Linkin Park|Numb|2003
+Slipknot|Duality|2004` },
+    r_nu: { songs: `
+Korn|Blind|1994|Korn|1994
+Deftones|My Own Summer (Shove It)|1997|Around the Fur|1997
+Deftones|Be Quiet and Drive (Far Away)|1997|Around the Fur|1997
+Korn|Freak on a Leash|1998|Follow the Leader|1998
+System of a Down|Sugar|1998|System of a Down|1998
+Limp Bizkit|Nookie|1999|Significant Other|1999
+Limp Bizkit|Break Stuff|1999|Significant Other|1999
+Slipknot|Wait and Bleed|1999|Slipknot|1999
+Korn|Falling Away from Me|1999|Issues|1999
+Linkin Park|Crawling|2000|Hybrid Theory|2000
+Linkin Park|Papercut|2000|Hybrid Theory|2000
+Limp Bizkit|My Way|2000|Chocolate Starfish and the Hot Dog Flavored Water|2000
+Limp Bizkit|Rollin' (Air Raid Vehicle)|2000|Chocolate Starfish and the Hot Dog Flavored Water|2000
+Deftones|Change (In the House of Flies)|2000|White Pony|2000
+Disturbed|Down with the Sickness|2000|The Sickness|2000
+System of a Down|Aerials|2002|Toxicity|2001
+Linkin Park|Faint|2003|Meteora|2003
+Slipknot|Before I Forget|2005|Vol. 3: (The Subliminal Verses)|2004
+System of a Down|B.Y.O.B.|2005|Mezmerize|2005
+Avenged Sevenfold|Bat Country|2005|City of Evil|2005
+Korn|Twisted Transistor|2005|See You on the Other Side|2005
+Linkin Park|What I've Done|2007|Minutes to Midnight|2007
+Disturbed|Indestructible|2008|Indestructible|2008
+Slipknot|Psychosocial|2008|All Hope Is Gone|2008
+Avenged Sevenfold|Nightmare|2010|Nightmare|2010
+Avenged Sevenfold|Hail to the King|2013|Hail to the King|2013
+Disturbed|The Sound of Silence|2015|Immortalized|2015` },
+    r_heavy: { songs: `
+Black Sabbath|Children of the Grave|1971|Master of Reality|1971
+Motörhead|Overkill|1979|Overkill|1979
+Saxon|Wheels of Steel|1980|Wheels of Steel|1980
+Saxon|747 (Strangers in the Night)|1980|Wheels of Steel|1980
+Ozzy Osbourne|Mr. Crowley|1980|Blizzard of Ozz|1980
+Iron Maiden|Hallowed Be Thy Name|1982|The Number of the Beast|1982
+Judas Priest|You've Got Another Thing Comin'|1982|Screaming for Vengeance|1982
+Dio|Holy Diver|1983|Holy Diver|1983
+Dio|Rainbow in the Dark|1983|Holy Diver|1983
+Metallica|Seek & Destroy|1983|Kill 'Em All|1983
+Metallica|Fade to Black|1984|Ride the Lightning|1984
+Iron Maiden|Aces High|1984|Powerslave|1984
+Anthrax|Madhouse|1985|Spreading the Disease|1985
+Slayer|Raining Blood|1986|Reign in Blood|1986
+Slayer|Angel of Death|1986|Reign in Blood|1986
+Megadeth|Peace Sells|1986|Peace Sells... but Who's Buying?|1986
+Iron Maiden|Wasted Years|1986|Somewhere in Time|1986
+Anthrax|Indians|1987|Among the Living|1987
+Helloween|I Want Out|1988|Keeper of the Seven Keys: Part II|1988
+Death|Pull the Plug|1988|Leprosy|1988
+Testament|Practice What You Preach|1989|Practice What You Preach|1989
+Megadeth|Holy Wars... The Punishment Due|1990|Rust in Peace|1990
+Pantera|Cowboys from Hell|1990|Cowboys from Hell|1990
+Pantera|Cemetery Gates|1990|Cowboys from Hell|1990
+Judas Priest|Painkiller|1990|Painkiller|1990
+Metallica|The Unforgiven|1991|Metallica|1991
+Ozzy Osbourne|Mama, I'm Coming Home|1991|No More Tears|1991
+Megadeth|Symphony of Destruction|1992|Countdown to Extinction|1992
+Dream Theater|Pull Me Under|1992|Images and Words|1992
+Blind Guardian|The Bard's Song – In the Forest|1992|Somewhere Far Beyond|1992
+Tool|Sober|1993|Undertow|1993
+Sepultura|Refuse/Resist|1993|Chaos A.D.|1993
+Pantera|5 Minutes Alone|1994|Far Beyond Driven|1994
+Death|Crystal Mountain|1995|Symbolic|1995
+Sepultura|Roots Bloody Roots|1996|Roots|1996
+Tool|Forty Six & 2|1996|Ænima|1996
+Blind Guardian|Mirror Mirror|1998|Nightfall in Middle-Earth|1998
+Children of Bodom|Downfall|1999|Hatebreeder|1999
+Nightwish|Wishmaster|2000|Wishmaster|2000
+In Flames|Only for the Weak|2000|Clayman|2000
+Children of Bodom|Hate Me!|2000|Follow the Reaper|2000
+Tool|Schism|2001|Lateralus|2001
+Within Temptation|Ice Queen|2001|Mother Earth|2000
+Opeth|Windowpane|2003|Damnation|2003
+Arch Enemy|We Will Rise|2003|Anthems of Rebellion|2003
+Epica|Cry for the Moon|2003|The Phantom Agony|2003
+Nightwish|Nemo|2004|Once|2004
+Mastodon|Blood and Thunder|2004|Leviathan|2004
+Lamb of God|Laid to Rest|2004|Ashes of the Wake|2004
+Orphaned Land|Norra el Norra (Entering the Ark)|2004|Mabool|2004
+Opeth|Ghost of Perdition|2005|Ghost Reveries|2005
+Arch Enemy|Nemesis|2005|Doomsday Machine|2005
+Sabaton|Primo Victoria|2005|Primo Victoria|2005
+Gojira|Flying Whales|2005|From Mars to Sirius|2005
+Lamb of God|Redneck|2006|Sacrament|2006
+Within Temptation|What Have You Done|2007|The Heart of Everything|2007
+Mastodon|Oblivion|2009|Crack the Skye|2009
+Orphaned Land|Sapari|2010|The Never Ending Way of ORwarriOR|2010
+Gojira|Stranded|2016|Magma|2016` }
+  }},
+  rap: { subs: {
+    rap_old: { songs: `
 The Sugarhill Gang|Rapper's Delight|1979
 Grandmaster Flash and the Furious Five|The Message|1982
 Run-D.M.C. & Aerosmith|Walk This Way|1986
@@ -672,77 +975,238 @@ House of Pain|Jump Around|1992
 Dr. Dre & Snoop Dogg|Nuthin' but a G Thang|1992
 Cypress Hill|Insane in the Brain|1993
 Wu-Tang Clan|C.R.E.A.M.|1993
+Snoop Dogg|Who Am I (What's My Name)?|1993|Doggystyle|1993
+2Pac|Keep Ya Head Up|1993|Strictly 4 My N.I.G.G.A.Z...|1993
 Snoop Dogg|Gin and Juice|1994
 The Notorious B.I.G.|Juicy|1994
 The Notorious B.I.G.|Big Poppa|1994
 Nas|N.Y. State of Mind|1994
 Warren G & Nate Dogg|Regulate|1994
 Beastie Boys|Sabotage|1994
+The Notorious B.I.G.|One More Chance|1994|Ready to Die|1994
 Coolio|Gangsta's Paradise|1995
 2Pac|California Love|1995
 2Pac|Dear Mama|1995
 Fugees|Killing Me Softly|1996
 Fugees|Ready or Not|1996
+2Pac|Ambitionz Az a Ridah|1996|All Eyez on Me|1996
+2Pac|Hit 'Em Up|1996
+2Pac|Hail Mary|1996|The Don Killuminati: The 7 Day Theory|1996
 The Notorious B.I.G.|Hypnotize|1997
 Puff Daddy & Faith Evans|I'll Be Missing You|1997
 Will Smith|Gettin' Jiggy wit It|1997
+The Notorious B.I.G.|Mo Money Mo Problems|1997|Life After Death|1997
 2Pac|Changes|1998
 Beastie Boys|Intergalactic|1998
+Jay-Z|Hard Knock Life (Ghetto Anthem)|1998|Vol. 2... Hard Knock Life|1998
 Eminem|My Name Is|1999
 Dr. Dre & Snoop Dogg|Still D.R.E.|1999
-DMX|Party Up|1999` },
-    rap_new: { name: 'ראפ מ־2000 והלאה', songs: `
+DMX|Party Up|1999
+Dr. Dre|Forgot About Dre|1999|2001|1999
+Dr. Dre|The Next Episode|1999|2001|1999` },
+    rap_new: { songs: `
 Eminem|The Real Slim Shady|2000
 Eminem|Stan|2000
 OutKast|Ms. Jackson|2000
 Missy Elliott|Get Ur Freak On|2001
+Jay-Z|Izzo (H.O.V.A.)|2001|The Blueprint|2001
 Eminem|Lose Yourself|2002
 Eminem|Without Me|2002
 Nelly|Hot in Herre|2002
 Missy Elliott|Work It|2002
+Eminem|Till I Collapse|2002|The Eminem Show|2002
+Eminem|Sing for the Moment|2002|The Eminem Show|2002
 50 Cent|In Da Club|2003
 OutKast|Hey Ya!|2003
 Jay-Z|99 Problems|2003
 DMX|X Gon' Give It to Ya|2003
 Black Eyed Peas|Where Is the Love?|2003
+50 Cent|21 Questions|2003|Get Rich or Die Tryin'|2003
+50 Cent|P.I.M.P.|2003|Get Rich or Die Tryin'|2003
+Kanye West|Through the Wire|2003|The College Dropout|2004
 Snoop Dogg|Drop It Like It's Hot|2004
 Eminem|Mockingbird|2004
+Jay-Z|Dirt Off Your Shoulder|2004|The Black Album|2003
 Kanye West|Gold Digger|2005
 50 Cent|Candy Shop|2005
+Kanye West|Touch the Sky|2005|Late Registration|2005
 Kanye West|Stronger|2007
 Flo Rida|Low|2007
 Lil Wayne|Lollipop|2008
 Lil Wayne|A Milli|2008
 T.I.|Whatever You Like|2008
+Kanye West|Heartless|2008|808s & Heartbreak|2008
 Jay-Z & Alicia Keys|Empire State of Mind|2009
 Eminem|Love the Way You Lie|2010
 Kanye West|Power|2010
 Wiz Khalifa|Black and Yellow|2010
+Eminem|Not Afraid|2010|Recovery|2010
+Kanye West|All of the Lights|2010|My Beautiful Dark Twisted Fantasy|2010
 Nicki Minaj|Super Bass|2011
 Macklemore & Ryan Lewis|Can't Hold Us|2011
 Macklemore & Ryan Lewis|Thrift Shop|2012
 Kendrick Lamar|Swimming Pools (Drank)|2012
+Kendrick Lamar|Bitch, Don't Kill My Vibe|2012|good kid, m.A.A.d city|2012
+Kendrick Lamar|Money Trees|2012|good kid, m.A.A.d city|2012
 Drake|Started from the Bottom|2013
+Drake|Hold On, We're Going Home|2013|Nothing Was the Same|2013
+Eminem|Rap God|2013|The Marshall Mathers LP 2|2013
 J. Cole|No Role Modelz|2014
 Kendrick Lamar|Alright|2015
 Drake|Hotline Bling|2015
 Wiz Khalifa|See You Again|2015
+Travis Scott|Antidote|2015|Rodeo|2015
+Post Malone|White Iverson|2015|Stoney|2016
 Post Malone|Congratulations|2016
+Drake|One Dance|2016|Views|2016
+Travis Scott|goosebumps|2016|Birds in the Trap Sing McKnight|2016
 Kendrick Lamar|HUMBLE.|2017
 Cardi B|Bodak Yellow|2017
 Post Malone|rockstar|2017
+Kendrick Lamar|DNA.|2017|DAMN.|2017
 Drake|God's Plan|2018
 Travis Scott|SICKO MODE|2018
 Childish Gambino|This Is America|2018
 Juice WRLD|Lucid Dreams|2018
-Lil Nas X|Old Town Road|2019` }
+Post Malone|Psycho|2018|Beerbongs & Bentleys|2018
+Drake|In My Feelings|2018|Scorpion|2018
+Lil Nas X|Old Town Road|2019
+Post Malone|Circles|2019|Hollywood's Bleeding|2019
+Kendrick Lamar|Not Like Us|2024` }
+  }},
+  pop: { subs: {
+    p_legends: { songs: `
+Elvis Presley|Can't Help Falling in Love|1961|Blue Hawaii|1961
+Frank Sinatra|Fly Me to the Moon|1964|It Might as Well Be Swing|1964
+Frank Sinatra|Strangers in the Night|1966|Strangers in the Night|1966
+Frank Sinatra|My Way|1969|My Way|1969
+Stevie Wonder|Superstition|1972|Talking Book|1972
+ABBA|Mamma Mia|1975|ABBA|1975
+Stevie Wonder|Sir Duke|1976|Songs in the Key of Life|1976
+Stevie Wonder|Isn't She Lovely|1976|Songs in the Key of Life|1976
+ABBA|Dancing Queen|1976|Arrival|1976
+Bee Gees|Stayin' Alive|1977
+Bee Gees|How Deep Is Your Love|1977
+ABBA|Chiquitita|1979|Voulez-Vous|1979
+ABBA|The Winner Takes It All|1980|Super Trouper|1980
+Frank Sinatra|New York, New York|1980|Trilogy: Past Present Future|1980
+Michael Jackson|Billie Jean|1983|Thriller|1982
+Michael Jackson|Beat It|1983|Thriller|1982
+Michael Jackson|Thriller|1983|Thriller|1982
+Madonna|Like a Virgin|1984|Like a Virgin|1984
+Prince|When Doves Cry|1984|Purple Rain|1984
+Prince|Purple Rain|1984|Purple Rain|1984
+Tina Turner|What's Love Got to Do with It|1984|Private Dancer|1984
+Wham!|Wake Me Up Before You Go-Go|1984|Make It Big|1984
+Wham!|Last Christmas|1984
+George Michael|Careless Whisper|1984|Make It Big|1984
+Madonna|Material Girl|1985|Like a Virgin|1984
+Whitney Houston|How Will I Know|1985|Whitney Houston|1985
+Prince|Kiss|1986|Parade|1986
+George Michael|Faith|1987|Faith|1987
+Whitney Houston|I Wanna Dance with Somebody (Who Loves Me)|1987|Whitney|1987
+Michael Jackson|Smooth Criminal|1988|Bad|1987
+Michael Jackson|Man in the Mirror|1988|Bad|1987
+Madonna|Like a Prayer|1989|Like a Prayer|1989
+Tina Turner|The Best|1989|Foreign Affair|1989
+Madonna|Vogue|1990|I'm Breathless|1990
+George Michael|Freedom! '90|1990|Listen Without Prejudice Vol. 1|1990
+Michael Jackson|Black or White|1991|Dangerous|1991
+Whitney Houston|I Will Always Love You|1992
+Mariah Carey|Hero|1993|Music Box|1993
+Mariah Carey|All I Want for Christmas Is You|1994|Merry Christmas|1994
+Mariah Carey|Fantasy|1995|Daydream|1995
+Celine Dion|Because You Loved Me|1996|Falling into You|1996
+Celine Dion|It's All Coming Back to Me Now|1996|Falling into You|1996
+Celine Dion|My Heart Will Go On|1997|Let's Talk About Love|1997
+Madonna|Hung Up|2005|Confessions on a Dance Floor|2005
+Mariah Carey|We Belong Together|2005|The Emancipation of Mimi|2005` },
+    p_now: { songs: `
+Shakira|Whenever, Wherever|2001|Laundry Service|2001
+Beyoncé|Crazy in Love|2003|Dangerously in Love|2003
+Shakira|Hips Don't Lie|2006|Oral Fixation, Vol. 2|2006
+Rihanna|Umbrella|2007|Good Girl Gone Bad|2007
+Katy Perry|I Kissed a Girl|2008|One of the Boys|2008
+Taylor Swift|Love Story|2008|Fearless|2008
+Lady Gaga|Just Dance|2008|The Fame|2008
+Lady Gaga|Poker Face|2008|The Fame|2008
+Beyoncé|Single Ladies (Put a Ring on It)|2008|I Am... Sasha Fierce|2008
+Beyoncé|Halo|2009|I Am... Sasha Fierce|2008
+Lady Gaga|Bad Romance|2009|The Fame Monster|2009
+Justin Bieber|Baby|2010|My World 2.0|2010
+Bruno Mars|Just the Way You Are|2010|Doo-Wops & Hooligans|2010
+Bruno Mars|Grenade|2010|Doo-Wops & Hooligans|2010
+Katy Perry|Teenage Dream|2010|Teenage Dream|2010
+Katy Perry|Firework|2010|Teenage Dream|2010
+Adele|Rolling in the Deep|2010|21|2011
+Adele|Someone Like You|2011|21|2011
+Rihanna|We Found Love|2011|Talk That Talk|2011
+Rihanna|Diamonds|2012|Unapologetic|2012
+Katy Perry|Roar|2013|Prism|2013
+Ed Sheeran|Thinking Out Loud|2014|x|2014
+Taylor Swift|Shake It Off|2014|1989|2014
+Taylor Swift|Blank Space|2014|1989|2014
+Mark Ronson & Bruno Mars|Uptown Funk|2014|Uptown Special|2015
+Coldplay|A Sky Full of Stars|2014|Ghost Stories|2014
+Adele|Hello|2015|25|2015
+Justin Bieber|Sorry|2015|Purpose|2015
+Justin Bieber|Love Yourself|2015|Purpose|2015
+The Weeknd|Can't Feel My Face|2015|Beauty Behind the Madness|2015
+Rihanna|Work|2016|Anti|2016
+The Weeknd|Starboy|2016|Starboy|2016
+Bruno Mars|24K Magic|2016|24K Magic|2016
+Ed Sheeran|Shape of You|2017|÷|2017
+Ed Sheeran|Perfect|2017|÷|2017
+Dua Lipa|New Rules|2017|Dua Lipa|2017
+Harry Styles|Sign of the Times|2017|Harry Styles|2017
+Ariana Grande|No Tears Left to Cry|2018|Sweetener|2018
+Ariana Grande|thank u, next|2018|thank u, next|2019
+Ariana Grande|7 rings|2019|thank u, next|2019
+Billie Eilish|bad guy|2019|When We All Fall Asleep, Where Do We Go?|2019
+Taylor Swift|Cruel Summer|2019|Lover|2019
+The Weeknd|Blinding Lights|2019|After Hours|2020
+Dua Lipa|Don't Start Now|2019|Future Nostalgia|2020
+Harry Styles|Watermelon Sugar|2019|Fine Line|2019
+Dua Lipa|Levitating|2020|Future Nostalgia|2020
+Olivia Rodrigo|drivers license|2021|SOUR|2021
+Olivia Rodrigo|good 4 u|2021|SOUR|2021
+Ed Sheeran|Bad Habits|2021|=|2021
+Adele|Easy on Me|2021|30|2021
+Harry Styles|As It Was|2022|Harry's House|2022
+Taylor Swift|Anti-Hero|2022|Midnights|2022
+Olivia Rodrigo|vampire|2023|GUTS|2023
+Sabrina Carpenter|Espresso|2024|Short n' Sweet|2024
+Sabrina Carpenter|Please Please Please|2024|Short n' Sweet|2024
+Billie Eilish|Birds of a Feather|2024|Hit Me Hard and Soft|2024` },
+    p_dance: { songs: `
+The Prodigy|Out of Space|1992|Experience|1992
+The Prodigy|Firestarter|1996|The Fat of the Land|1997
+The Prodigy|Breathe|1996|The Fat of the Land|1997
+Daft Punk|Around the World|1997|Homework|1997
+The Chemical Brothers|Block Rockin' Beats|1997|Dig Your Own Hole|1997
+The Chemical Brothers|Hey Boy Hey Girl|1999|Surrender|1999
+Daft Punk|One More Time|2000|Discovery|2001
+Daft Punk|Harder, Better, Faster, Stronger|2001|Discovery|2001
+The Chemical Brothers|Galvanize|2005|Push the Button|2005
+Infected Mushroom|Becoming Insane|2007|Vicious Delicious|2007
+David Guetta|When Love Takes Over|2009|One Love|2009
+Calvin Harris|Feel So Close|2011|18 Months|2012
+David Guetta|Titanium|2011|Nothing but the Beat|2011
+Avicii|Levels|2011
+Swedish House Mafia|Don't You Worry Child|2012
+Daft Punk|Get Lucky|2013|Random Access Memories|2013
+Avicii|Wake Me Up|2013|True|2013
+Avicii|Hey Brother|2013|True|2013
+Martin Garrix|Animals|2013
+Calvin Harris|Summer|2014|Motion|2014
+Martin Garrix|In the Name of Love|2016` }
   }}
 };
-const COLORS = { he: '#ffc94a', rock: '#ff7a59', rap: '#7cc6ff', pls: '#6fe3a5' };
-const CONTS = ['he', 'rock', 'rap'];
-const MAP = {"he": {"coast": "M373.6,168.0L373.3,165.0L372.8,162.0L372.3,159.0L371.9,156.0L371.6,153.0L371.6,149.9L371.8,146.8L372.1,143.6L372.4,140.3L372.5,137.1L372.4,133.8L371.9,130.6L370.9,127.6L369.6,124.6L367.9,121.8L366.0,119.1L363.9,116.6L361.7,114.1L359.5,111.7L357.1,109.4L354.6,107.2L352.0,105.2L349.0,103.4L345.8,101.9L342.3,100.8L338.6,99.9L334.8,99.3L331.0,98.9L327.4,98.5L323.9,98.0L320.7,97.4L317.8,96.6L315.2,95.6L312.7,94.4L310.4,93.0L308.0,91.7L305.6,90.4L303.2,89.3L300.6,88.3L298.0,87.5L295.3,86.8L292.6,86.2L290.0,85.5L287.4,84.7L284.9,83.8L282.3,82.8L279.8,81.7L277.2,80.7L274.6,79.8L271.9,79.2L269.1,78.7L266.4,78.5L263.6,78.4L260.8,78.3L258.0,78.1L255.2,77.8L252.4,77.2L249.4,76.4L246.4,75.4L243.3,74.3L240.2,73.2L236.9,72.3L233.7,71.7L230.4,71.5L227.3,71.7L224.2,72.2L221.2,73.0L218.2,74.0L215.3,75.0L212.4,76.1L209.4,77.1L206.5,78.1L203.5,79.1L200.5,80.3L197.6,81.5L194.8,82.9L192.1,84.5L189.5,86.3L187.0,88.1L184.4,89.9L181.8,91.6L178.9,93.2L175.9,94.6L172.5,95.8L169.0,97.0L165.3,98.3L161.6,99.6L158.0,101.2L154.7,103.0L151.8,105.2L149.2,107.6L146.9,110.3L145.0,113.2L143.3,116.1L141.8,119.2L140.3,122.3L138.9,125.4L137.6,128.5L136.4,131.7L135.5,134.9L134.8,138.2L134.5,141.6L134.6,145.0L135.0,148.4L135.7,151.8L136.6,155.2L137.5,158.5L138.3,161.7L139.0,164.9L139.6,168.0L140.2,171.1L140.8,174.2L141.6,177.2L142.8,180.2L144.3,183.0L146.3,185.8L148.7,188.4L151.4,190.8L154.2,193.1L157.1,195.3L159.9,197.3L162.4,199.4L164.7,201.4L166.8,203.5L168.7,205.5L170.4,207.6L172.1,209.7L173.9,211.7L175.6,213.7L177.4,215.7L179.1,217.6L180.8,219.6L182.2,221.8L183.5,224.1L184.6,226.5L185.5,229.2L186.4,232.1L187.3,234.9L188.4,237.7L189.8,240.4L191.5,242.8L193.6,244.9L195.9,246.6L198.5,248.1L201.2,249.4L203.9,250.5L206.6,251.7L209.3,252.8L212.0,254.1L214.6,255.5L217.2,256.9L219.8,258.2L222.5,259.4L225.4,260.4L228.2,261.2L231.2,261.8L234.2,262.3L237.1,262.8L240.1,263.3L243.0,263.8L246.0,264.6L248.9,265.4L251.9,266.3L254.9,267.1L258.0,267.7L261.1,268.0L264.2,267.9L267.3,267.5L270.3,266.8L273.3,265.8L276.2,264.8L279.1,263.7L282.0,262.9L284.9,262.3L288.0,261.9L291.1,261.7L294.3,261.6L297.6,261.5L300.9,261.3L304.2,261.0L307.4,260.4L310.6,259.7L313.7,258.8L316.8,257.8L320.0,256.7L323.1,255.6L326.3,254.5L329.6,253.4L332.8,252.1L335.9,250.7L338.7,248.9L341.3,246.9L343.5,244.5L345.3,241.7L346.8,238.8L347.9,235.6L348.9,232.5L349.8,229.4L350.8,226.4L352.0,223.6L353.3,220.9L354.8,218.3L356.3,215.7L357.9,213.2L359.4,210.6L360.8,208.0L362.0,205.2L363.0,202.5L363.9,199.7L364.8,196.8L365.7,194.0L366.8,191.3L367.9,188.5L369.2,185.7L370.5,182.9L371.7,180.0L372.7,177.1L373.3,174.1L373.7,171.0Z", "terr": {"he_6070": {"d": "M291.2,91.1L291.4,91.8L288.8,98.5L285.5,99.6L285.1,100.1L279.7,101.3L275.1,111.1L274.7,111.4L274.7,117.2L271.2,126.6L274.3,128.9L276.0,133.7L280.4,135.6L281.5,141.9L287.7,141.2L285.4,153.9L286.3,154.1L290.5,154.8L292.1,159.5L299.1,168.0L299.8,168.4L301.7,168.9L305.6,164.2L307.5,162.0L312.2,161.9L315.9,158.9L325.5,162.2L326.2,163.5L336.1,162.5L337.6,160.3L337.3,152.4L350.8,155.6L353.9,151.5L359.5,150.0L364.3,150.5L366.6,148.9L370.2,142.8L370.8,142.2L372.2,142.8L372.4,140.3L372.5,137.1L372.4,133.8L371.9,130.6L370.9,127.6L369.6,124.6L367.9,121.8L366.0,119.1L363.9,116.6L361.7,114.1L359.5,111.7L357.1,109.4L354.6,107.2L352.0,105.2L349.0,103.4L345.8,101.9L342.3,100.8L338.6,99.9L334.8,99.3L331.0,98.9L327.4,98.5L323.9,98.0L320.7,97.4L317.8,96.6L315.2,95.6L312.7,94.4L310.4,93.0L308.0,91.7L305.6,90.4L303.2,89.3L300.6,88.3L298.0,87.5L295.3,86.8L293.6,86.4Z", "x": 316.7, "y": 128.0}, "he_80s": {"d": "M249.1,261.2L246.6,257.7L247.1,255.9L250.0,250.7L245.4,245.6L246.8,243.0L249.4,241.3L252.5,235.4L253.6,234.4L263.4,232.5L264.1,231.4L264.1,230.5L262.3,226.3L252.1,220.4L250.6,219.0L253.4,210.6L256.8,207.7L253.7,197.7L252.1,197.8L238.8,206.5L236.5,199.1L240.9,192.1L240.7,190.7L231.4,188.4L229.9,183.1L228.5,182.2L223.5,183.5L221.3,176.5L217.5,176.8L214.6,173.2L210.5,173.6L208.8,175.8L208.7,177.0L205.0,180.1L199.3,179.9L197.3,182.8L197.2,182.9L197.0,183.2L195.4,187.7L190.3,190.6L189.5,192.0L188.3,193.4L185.4,195.1L182.8,193.6L180.3,192.3L179.2,191.5L164.7,195.8L164.7,195.8L165.9,200.5L164.4,201.2L164.7,201.4L166.8,203.5L168.7,205.5L170.4,207.6L172.1,209.7L173.9,211.7L175.6,213.7L177.4,215.7L179.1,217.6L180.8,219.6L182.2,221.8L183.5,224.1L184.6,226.5L185.5,229.2L186.4,232.1L187.3,234.9L188.4,237.7L189.8,240.4L191.5,242.8L193.6,244.9L195.9,246.6L198.5,248.1L201.2,249.4L203.9,250.5L206.6,251.7L209.3,252.8L212.0,254.1L214.6,255.5L217.2,256.9L219.8,258.2L222.5,259.4L225.4,260.4L228.2,261.2L231.2,261.8L234.2,262.3L237.1,262.8L240.1,263.3L243.0,263.8L243.4,263.9Z", "x": 214.5, "y": 223.1}, "he_90s": {"d": "M165.9,200.5L164.7,195.8L164.7,195.8L179.2,191.5L180.3,192.3L182.8,193.6L185.4,195.1L188.3,193.4L189.5,192.0L190.3,190.6L195.4,187.7L197.0,183.2L197.2,182.9L197.3,182.8L199.3,179.9L205.0,180.1L208.7,177.0L208.8,175.8L210.5,173.6L214.6,173.2L217.0,171.4L218.1,168.9L215.8,162.7L217.9,161.3L218.0,160.3L215.0,150.4L220.3,146.7L220.2,146.4L208.8,134.7L209.1,131.7L210.9,129.4L211.0,129.2L210.9,127.4L208.1,117.7L201.8,118.2L200.4,117.8L195.8,117.1L197.1,108.3L195.2,108.7L185.6,107.0L186.3,105.4L185.1,93.8L182.9,90.9L181.8,91.6L178.9,93.2L175.9,94.6L172.5,95.8L169.0,97.0L165.3,98.3L161.6,99.6L158.0,101.2L154.7,103.0L151.8,105.2L149.2,107.6L146.9,110.3L145.0,113.2L143.3,116.1L141.8,119.2L140.3,122.3L138.9,125.4L137.6,128.5L136.4,131.7L135.5,134.9L134.8,138.2L134.5,141.6L134.6,145.0L135.0,148.4L135.7,151.8L136.6,155.2L137.5,158.5L138.3,161.7L139.0,164.9L139.6,168.0L140.2,171.1L140.8,174.2L141.6,177.2L142.8,180.2L144.3,183.0L146.3,185.8L148.7,188.4L151.4,190.8L154.2,193.1L157.1,195.3L159.9,197.3L162.4,199.4L164.4,201.2Z", "x": 174.6, "y": 151.0}, "he_00s": {"d": "M295.3,185.0L296.9,186.0L301.1,194.7L299.3,199.6L296.0,204.0L297.0,204.8L303.9,209.3L308.4,210.4L310.3,211.6L310.7,215.9L319.3,220.6L321.7,224.5L321.8,225.6L323.0,228.3L321.1,235.8L323.9,237.1L331.8,235.2L336.7,238.3L337.0,241.7L335.8,243.4L332.1,252.4L332.8,252.1L335.9,250.7L338.7,248.9L341.3,246.9L343.5,244.5L345.3,241.7L346.8,238.8L347.9,235.6L348.9,232.5L349.8,229.4L350.8,226.4L352.0,223.6L353.3,220.9L354.8,218.3L356.3,215.7L357.9,213.2L359.4,210.6L360.8,208.0L362.0,205.2L363.0,202.5L363.9,199.7L364.8,196.8L365.7,194.0L366.8,191.3L367.9,188.5L369.2,185.7L370.5,182.9L371.7,180.0L372.7,177.1L373.3,174.1L373.7,171.0L373.6,168.0L373.3,165.0L372.8,162.0L372.3,159.0L371.9,156.0L371.6,153.0L371.6,149.9L371.8,146.8L372.1,143.6L372.2,142.8L370.8,142.2L370.2,142.8L366.6,148.9L364.3,150.5L359.5,150.0L353.9,151.5L350.8,155.6L337.3,152.4L337.6,160.3L336.1,162.5L326.2,163.5L325.5,162.2L315.9,158.9L312.2,161.9L307.5,162.0L305.6,164.2L301.7,168.9L302.6,172.5Z", "x": 334.3, "y": 193.2}, "he_10s": {"d": "M218.0,160.3L217.9,161.3L215.8,162.7L218.1,168.9L217.0,171.4L214.6,173.2L217.5,176.8L221.3,176.5L223.5,183.5L228.5,182.2L229.9,183.1L231.4,188.4L240.7,190.7L240.9,192.1L236.5,199.1L238.8,206.5L252.1,197.8L253.7,197.7L256.8,207.7L263.7,210.0L271.8,201.9L274.3,201.4L278.2,197.3L287.9,199.1L294.3,185.1L295.3,185.0L302.6,172.5L301.7,168.9L299.8,168.4L299.1,168.0L292.1,159.5L290.5,154.8L286.3,154.1L285.4,153.9L287.7,141.2L281.5,141.9L280.4,135.6L276.0,133.7L274.3,128.9L271.2,126.6L260.3,128.6L260.3,129.0L250.3,139.8L245.6,137.0L245.1,137.2L242.1,139.6L242.1,139.6L240.9,145.7L239.6,146.6L232.1,139.9L231.5,142.8L221.0,147.1L220.3,146.7L215.0,150.4Z", "x": 260.3, "y": 168.7}, "he_rock": {"d": "M185.1,93.8L186.3,105.4L185.6,107.0L195.2,108.7L197.1,108.3L195.8,117.1L200.4,117.8L201.8,118.2L208.1,117.7L210.9,127.4L211.0,129.2L210.9,129.4L209.1,131.7L208.8,134.7L220.2,146.4L220.3,146.7L221.0,147.1L231.5,142.8L232.1,139.9L239.6,146.6L240.9,145.7L242.1,139.6L242.1,139.6L245.1,137.2L245.6,137.0L250.3,139.8L260.3,129.0L260.3,128.6L271.2,126.6L274.7,117.2L274.7,111.4L275.1,111.1L279.7,101.3L285.1,100.1L285.5,99.6L288.8,98.5L291.4,91.8L291.2,91.1L293.6,86.4L292.6,86.2L290.0,85.5L287.4,84.7L284.9,83.8L282.3,82.8L279.8,81.7L277.2,80.7L274.6,79.8L271.9,79.2L269.1,78.7L266.4,78.5L263.6,78.4L260.8,78.3L258.0,78.1L255.2,77.8L252.4,77.2L249.4,76.4L246.4,75.4L243.3,74.3L240.2,73.2L236.9,72.3L233.7,71.7L230.4,71.5L227.3,71.7L224.2,72.2L221.2,73.0L218.2,74.0L215.3,75.0L212.4,76.1L209.4,77.1L206.5,78.1L203.5,79.1L200.5,80.3L197.6,81.5L194.8,82.9L192.1,84.5L189.5,86.3L187.0,88.1L184.4,89.9L182.9,90.9Z", "x": 238.0, "y": 106.1}, "he_med": {"d": "M264.1,230.5L264.1,231.4L263.4,232.5L253.6,234.4L252.5,235.4L249.4,241.3L246.8,243.0L245.4,245.6L250.0,250.7L247.1,255.9L246.6,257.7L249.1,261.2L243.4,263.9L246.0,264.6L248.9,265.4L251.9,266.3L254.9,267.1L258.0,267.7L261.1,268.0L264.2,267.9L267.3,267.5L270.3,266.8L273.3,265.8L276.2,264.8L279.1,263.7L282.0,262.9L284.9,262.3L288.0,261.9L291.1,261.7L294.3,261.6L297.6,261.5L300.9,261.3L304.2,261.0L307.4,260.4L310.6,259.7L313.7,258.8L316.8,257.8L320.0,256.7L323.1,255.6L326.3,254.5L329.6,253.4L332.1,252.4L335.8,243.4L337.0,241.7L336.7,238.3L331.8,235.2L323.9,237.1L321.1,235.8L323.0,228.3L321.8,225.6L321.7,224.5L319.3,220.6L310.7,215.9L310.3,211.6L308.4,210.4L303.9,209.3L297.0,204.8L296.0,204.0L299.3,199.6L301.1,194.7L296.9,186.0L295.3,185.0L294.3,185.1L287.9,199.1L278.2,197.3L274.3,201.4L271.8,201.9L263.7,210.0L256.8,207.7L253.4,210.6L250.6,219.0L252.1,220.4L262.3,226.3Z", "x": 291.0, "y": 234.5}}, "top": 71.5, "bottom": 268.0, "cx": 258}, "rock": {"coast": "M198.9,378.0L198.9,375.7L198.9,373.3L198.8,371.0L198.5,368.7L198.0,366.4L197.4,364.1L196.6,361.9L195.7,359.7L195.0,357.5L194.3,355.2L194.0,352.9L193.9,350.5L194.0,347.9L194.4,345.2L194.9,342.3L195.3,339.4L195.5,336.5L195.4,333.6L195.1,330.8L194.4,328.1L193.4,325.5L192.2,323.0L191.0,320.6L189.7,318.1L188.3,315.6L187.0,313.0L185.7,310.3L184.3,307.7L182.7,305.1L181.0,302.6L179.1,300.3L176.9,298.2L174.6,296.2L172.1,294.4L169.6,292.7L167.0,291.1L164.4,289.3L161.9,287.5L159.3,285.7L156.7,283.9L154.0,282.2L151.1,280.8L148.1,279.6L145.0,278.9L141.7,278.7L138.3,278.9L134.9,279.5L131.5,280.4L128.2,281.4L124.9,282.5L121.8,283.5L118.7,284.4L115.8,285.3L112.9,286.1L110.0,286.9L107.2,287.7L104.4,288.7L101.8,289.7L99.1,290.8L96.5,291.8L94.0,292.8L91.4,293.6L88.8,294.2L86.2,294.5L83.4,294.7L80.6,294.7L77.7,294.8L74.9,295.0L72.0,295.4L69.3,296.1L66.8,297.1L64.4,298.4L62.1,299.9L59.9,301.6L57.8,303.3L55.7,304.9L53.5,306.5L51.3,308.0L49.0,309.4L46.7,310.8L44.4,312.2L42.2,313.8L40.1,315.5L38.2,317.4L36.5,319.4L34.9,321.5L33.4,323.6L31.9,325.8L30.3,327.9L28.7,330.0L27.1,332.0L25.5,334.1L24.0,336.3L22.8,338.5L21.8,340.9L21.2,343.5L21.0,346.1L21.1,348.8L21.5,351.5L22.0,354.2L22.4,356.8L22.7,359.3L22.7,361.7L22.5,364.1L22.1,366.4L21.4,368.7L20.8,370.9L20.1,373.3L19.6,375.6L19.1,378.0L18.8,380.4L18.6,382.8L18.4,385.2L18.1,387.7L17.7,390.2L17.3,392.8L16.8,395.4L16.4,398.0L16.2,400.7L16.3,403.3L16.7,405.9L17.5,408.4L18.8,410.7L20.3,412.9L22.1,414.9L24.0,416.9L25.9,418.8L27.6,420.8L29.2,422.8L30.6,425.0L31.9,427.1L33.1,429.4L34.5,431.6L35.9,433.7L37.5,435.8L39.3,437.7L41.2,439.5L43.2,441.2L45.2,442.9L47.3,444.6L49.3,446.3L51.2,448.2L53.1,450.1L55.0,452.0L57.0,453.8L59.2,455.6L61.4,457.1L63.9,458.5L66.4,459.6L69.0,460.6L71.6,461.5L74.3,462.5L76.8,463.6L79.3,465.0L81.7,466.6L84.2,468.4L86.6,470.5L89.2,472.6L91.8,474.7L94.6,476.6L97.5,478.3L100.5,479.7L103.6,480.7L106.8,481.5L110.0,482.1L113.2,482.5L116.5,482.8L119.8,483.0L123.1,483.1L126.4,482.9L129.7,482.5L132.8,481.7L135.9,480.5L138.8,478.9L141.6,476.9L144.1,474.6L146.5,472.2L148.8,469.8L151.1,467.4L153.3,465.2L155.5,463.2L157.8,461.3L160.1,459.6L162.3,457.8L164.5,456.0L166.5,454.0L168.4,451.9L170.0,449.6L171.4,447.1L172.7,444.5L173.8,442.0L174.9,439.5L176.1,437.1L177.2,434.8L178.4,432.5L179.6,430.4L180.8,428.2L181.8,426.0L182.7,423.7L183.4,421.4L184.0,419.0L184.5,416.7L184.9,414.4L185.5,412.2L186.4,410.1L187.4,408.1L188.8,406.2L190.4,404.4L192.1,402.6L193.9,400.7L195.5,398.7L196.9,396.6L197.9,394.4L198.6,392.1L199.0,389.8L199.2,387.4L199.1,385.0L199.1,382.7L199.0,380.3Z", "terr": {"r_classic": {"d": "M106.5,290.7L108.3,291.8L104.9,297.5L105.3,299.9L103.3,304.1L104.8,306.0L105.4,307.6L108.7,308.7L113.6,312.4L117.1,313.5L117.1,321.5L110.8,323.3L106.7,329.2L112.5,334.1L112.8,335.7L112.0,341.3L112.0,341.3L112.4,344.1L120.2,347.2L120.8,351.3L125.1,353.6L127.4,357.6L132.3,356.9L133.0,356.4L139.5,356.3L144.6,351.9L149.4,354.5L152.6,355.6L154.4,357.9L156.9,357.9L163.5,350.7L167.1,352.1L170.5,352.6L171.7,353.6L173.8,353.6L174.0,353.5L178.5,354.3L178.7,354.3L184.8,355.3L186.2,354.1L185.9,343.4L192.9,347.5L194.2,347.1L194.4,345.2L194.9,342.3L195.3,339.4L195.5,336.5L195.4,333.6L195.1,330.8L194.4,328.1L193.4,325.5L192.2,323.0L191.0,320.6L189.7,318.1L188.3,315.6L187.0,313.0L185.7,310.3L184.3,307.7L182.7,305.1L181.0,302.6L179.1,300.3L176.9,298.2L174.6,296.2L172.1,294.4L169.6,292.7L167.0,291.1L164.4,289.3L161.9,287.5L159.3,285.7L156.7,283.9L154.0,282.2L151.1,280.8L148.1,279.6L145.0,278.9L141.7,278.7L138.3,278.9L134.9,279.5L131.5,280.4L128.2,281.4L124.9,282.5L121.8,283.5L118.7,284.4L115.8,285.3L112.9,286.1L110.0,286.9L107.2,287.7L105.6,288.3Z", "x": 150.7, "y": 319.6}, "r_80s": {"d": "M116.1,370.7L114.5,370.7L107.7,369.0L105.3,371.0L101.9,372.5L97.7,378.3L107.0,382.4L107.0,387.0L107.4,390.0L107.9,390.3L111.7,395.7L112.2,396.9L110.1,402.9L111.1,404.2L114.6,405.5L120.1,414.6L120.8,416.4L128.3,414.6L130.6,411.8L136.1,410.8L140.6,412.1L140.6,412.2L140.9,416.6L141.7,419.1L143.7,422.5L146.5,423.1L151.0,420.3L157.1,421.8L158.9,427.8L158.9,429.3L163.5,431.9L165.4,431.0L169.3,430.5L175.6,438.1L176.1,437.1L177.2,434.8L178.4,432.5L179.6,430.4L180.8,428.2L181.8,426.0L182.7,423.7L183.4,421.4L184.0,419.0L184.5,416.7L184.9,414.4L185.5,412.2L186.4,410.1L187.4,408.1L188.8,406.2L190.4,404.4L192.1,402.6L193.9,400.7L195.5,398.7L196.9,396.6L197.9,394.4L198.6,392.1L199.0,389.8L199.2,387.4L199.1,385.0L199.1,382.7L199.0,380.3L198.9,378.0L198.9,375.7L198.9,373.3L198.8,371.0L198.5,368.7L198.0,366.4L197.4,364.1L196.6,361.9L195.7,359.7L195.0,357.5L194.3,355.2L194.0,352.9L193.9,350.5L194.0,347.9L194.2,347.1L192.9,347.5L185.9,343.4L186.2,354.1L184.8,355.3L178.7,354.3L178.5,354.3L174.0,353.5L173.8,353.6L171.7,353.6L170.5,352.6L167.1,352.1L163.5,350.7L156.9,357.9L154.4,357.9L152.6,355.6L149.4,354.5L144.6,351.9L139.5,356.3L133.0,356.4L132.3,356.9L127.4,357.6L125.1,353.6L120.8,351.3L115.9,354.8L115.6,358.1L112.5,359.6Z", "x": 162.1, "y": 389.0}, "r_metal": {"d": "M80.3,451.3L76.8,455.7L72.2,455.7L68.0,460.2L69.0,460.6L71.6,461.5L74.3,462.5L76.8,463.6L79.3,465.0L81.7,466.6L84.2,468.4L86.6,470.5L89.2,472.6L91.8,474.7L94.6,476.6L97.5,478.3L100.5,479.7L103.6,480.7L106.8,481.5L110.0,482.1L113.2,482.5L116.5,482.8L119.8,483.0L123.1,483.1L126.4,482.9L129.7,482.5L132.8,481.7L135.9,480.5L138.8,478.9L141.6,476.9L144.1,474.6L146.5,472.2L148.8,469.8L151.1,467.4L153.3,465.2L155.5,463.2L157.8,461.3L160.1,459.6L162.3,457.8L164.5,456.0L166.5,454.0L168.4,451.9L170.0,449.6L171.4,447.1L172.7,444.5L173.8,442.0L174.9,439.5L175.6,438.1L169.3,430.5L165.4,431.0L163.5,431.9L158.9,429.3L158.9,427.8L157.1,421.8L151.0,420.3L146.5,423.1L143.7,422.5L141.7,419.1L140.9,416.6L140.6,412.2L140.6,412.1L136.1,410.8L130.6,411.8L128.3,414.6L120.8,416.4L120.1,414.6L114.6,405.5L111.1,404.2L109.1,408.7L101.9,416.1L99.4,416.4L98.7,418.2L95.0,422.0L95.4,429.2L90.4,433.0L87.3,434.4L86.2,436.7L82.5,437.6L77.1,443.4L76.9,444.2Z", "x": 121.6, "y": 449.7}, "r_90s": {"d": "M31.7,357.9L32.4,358.9L31.6,363.7L35.5,369.5L36.2,370.5L40.0,371.8L44.9,369.4L45.7,369.7L49.3,368.9L51.3,366.3L54.5,366.6L59.4,363.3L62.4,367.9L61.7,373.5L61.9,373.8L62.6,374.2L70.7,374.3L73.6,373.0L77.6,374.2L79.0,373.9L80.6,372.5L87.3,371.7L89.2,371.8L95.6,379.1L97.7,378.3L101.9,372.5L105.3,371.0L107.7,369.0L114.5,370.7L116.1,370.7L112.5,359.6L115.6,358.1L115.9,354.8L120.8,351.3L120.2,347.2L112.4,344.1L112.0,341.3L112.0,341.3L112.8,335.7L112.5,334.1L106.7,329.2L110.8,323.3L117.1,321.5L117.1,313.5L113.6,312.4L108.7,308.7L105.4,307.6L104.8,306.0L103.3,304.1L105.3,299.9L104.9,297.5L108.3,291.8L106.5,290.7L105.6,288.3L104.4,288.7L101.8,289.7L99.1,290.8L96.5,291.8L94.0,292.8L91.4,293.6L88.8,294.2L86.2,294.5L83.4,294.7L80.6,294.7L77.7,294.8L74.9,295.0L72.0,295.4L69.3,296.1L66.8,297.1L64.4,298.4L62.1,299.9L59.9,301.6L57.8,303.3L55.7,304.9L53.5,306.5L51.3,308.0L49.0,309.4L46.7,310.8L44.4,312.2L42.2,313.8L40.1,315.5L38.2,317.4L36.5,319.4L34.9,321.5L33.4,323.6L31.9,325.8L30.3,327.9L28.7,330.0L27.1,332.0L25.5,334.1L24.0,336.3L22.8,338.5L21.8,340.9L21.2,343.5L21.0,346.1L21.1,348.8L21.5,351.5L22.0,354.2L22.4,356.8L22.7,359.3Z", "x": 73.7, "y": 333.3}, "r_00s": {"d": "M72.2,455.7L76.8,455.7L80.3,451.3L76.9,444.2L77.1,443.4L82.5,437.6L86.2,436.7L87.3,434.4L90.4,433.0L95.4,429.2L95.0,422.0L98.7,418.2L99.4,416.4L101.9,416.1L109.1,408.7L111.1,404.2L110.1,402.9L112.2,396.9L111.7,395.7L107.9,390.3L107.4,390.0L107.0,387.0L107.0,382.4L97.7,378.3L95.6,379.1L89.2,371.8L87.3,371.7L80.6,372.5L79.0,373.9L77.6,374.2L73.6,373.0L70.7,374.3L62.6,374.2L61.9,373.8L61.7,373.5L62.4,367.9L59.4,363.3L54.5,366.6L51.3,366.3L49.3,368.9L45.7,369.7L44.9,369.4L40.0,371.8L36.2,370.5L35.5,369.5L31.6,363.7L32.4,358.9L31.7,357.9L22.7,359.3L22.7,359.3L22.7,361.7L22.5,364.1L22.1,366.4L21.4,368.7L20.8,370.9L20.1,373.3L19.6,375.6L19.1,378.0L18.8,380.4L18.6,382.8L18.4,385.2L18.1,387.7L17.7,390.2L17.3,392.8L16.8,395.4L16.4,398.0L16.2,400.7L16.3,403.3L16.7,405.9L17.5,408.4L18.8,410.7L20.3,412.9L22.1,414.9L24.0,416.9L25.9,418.8L27.6,420.8L29.2,422.8L30.6,425.0L31.9,427.1L33.1,429.4L34.5,431.6L35.9,433.7L37.5,435.8L39.3,437.7L41.2,439.5L43.2,441.2L45.2,442.9L47.3,444.6L49.3,446.3L51.2,448.2L53.1,450.1L55.0,452.0L57.0,453.8L59.2,455.6L61.4,457.1L63.9,458.5L66.4,459.6L68.0,460.2Z", "x": 62.0, "y": 409.2}}, "top": 278.7, "bottom": 483.1, "cx": 110}, "rap": {"coast": "M367.2,462.0L367.4,460.3L367.6,458.6L367.7,456.8L367.7,455.1L367.5,453.3L367.0,451.6L366.3,450.0L365.4,448.4L364.3,446.9L363.2,445.5L362.1,444.0L361.0,442.6L360.1,441.2L359.3,439.7L358.6,438.2L357.9,436.7L357.2,435.2L356.4,433.8L355.4,432.4L354.4,431.0L353.3,429.7L352.2,428.5L351.0,427.2L349.9,425.9L348.9,424.6L347.9,423.2L347.0,421.8L346.1,420.3L345.0,418.9L343.9,417.6L342.5,416.4L341.1,415.4L339.5,414.6L337.8,413.8L336.1,413.2L334.4,412.6L332.8,411.9L331.2,411.0L329.8,410.0L328.4,408.7L327.1,407.3L325.8,405.9L324.4,404.3L322.9,402.8L321.4,401.3L319.7,399.9L318.0,398.6L316.2,397.3L314.4,396.0L312.5,394.7L310.6,393.4L308.5,392.0L306.4,390.7L304.3,389.4L302.0,388.4L299.7,387.6L297.3,387.1L295.0,387.0L292.7,387.2L290.4,387.6L288.1,388.3L285.9,389.1L283.8,389.8L281.6,390.6L279.4,391.3L277.3,392.0L275.1,392.6L272.9,393.3L270.8,394.2L268.8,395.2L266.9,396.3L265.1,397.7L263.5,399.2L261.9,400.8L260.4,402.5L259.0,404.1L257.6,405.8L256.2,407.4L254.8,408.9L253.5,410.5L252.3,412.2L251.3,414.0L250.4,415.8L249.7,417.8L249.1,419.8L248.7,421.9L248.3,423.9L247.9,425.8L247.3,427.6L246.6,429.2L245.7,430.8L244.6,432.2L243.4,433.5L242.1,434.9L240.8,436.3L239.6,437.8L238.6,439.3L237.7,440.9L237.0,442.6L236.4,444.3L235.9,446.0L235.4,447.7L234.9,449.5L234.4,451.2L233.9,453.0L233.6,454.8L233.4,456.6L233.5,458.4L233.7,460.2L234.3,462.0L235.0,463.8L235.9,465.5L236.8,467.1L237.7,468.8L238.4,470.4L239.0,472.0L239.3,473.7L239.5,475.4L239.6,477.1L239.8,478.8L240.0,480.5L240.3,482.2L240.9,483.9L241.6,485.5L242.4,487.0L243.3,488.5L244.3,490.0L245.2,491.5L246.0,493.1L246.8,494.6L247.6,496.2L248.4,497.8L249.3,499.4L250.3,500.9L251.4,502.3L252.7,503.7L254.0,504.9L255.4,506.1L256.8,507.4L258.1,508.6L259.3,510.0L260.5,511.6L261.6,513.2L262.6,515.0L263.8,516.7L265.0,518.4L266.4,520.0L268.0,521.4L269.7,522.5L271.5,523.4L273.5,524.0L275.6,524.5L277.6,524.8L279.7,525.1L281.8,525.3L283.8,525.5L285.9,525.7L287.9,525.9L290.0,525.9L292.0,525.8L294.1,525.5L296.1,525.1L298.1,524.6L300.1,524.1L302.0,523.7L303.9,523.3L305.8,523.2L307.7,523.3L309.7,523.5L311.7,523.9L313.7,524.3L315.8,524.7L317.9,525.0L320.0,525.0L322.1,524.9L324.1,524.6L326.1,524.2L328.1,523.7L330.1,523.1L332.1,522.6L334.1,522.1L336.2,521.6L338.3,521.2L340.5,520.8L342.7,520.2L344.8,519.5L346.8,518.7L348.7,517.8L350.6,516.7L352.4,515.5L354.2,514.3L356.0,513.1L357.9,512.0L359.8,510.8L361.7,509.6L363.7,508.4L365.5,507.0L367.1,505.5L368.5,503.9L369.6,502.0L370.4,500.0L370.9,497.8L371.0,495.5L371.0,493.2L370.9,491.0L370.7,488.7L370.6,486.6L370.5,484.5L370.4,482.4L370.3,480.4L370.2,478.5L369.9,476.5L369.6,474.6L369.1,472.7L368.6,470.8L368.1,469.0L367.7,467.2L367.4,465.4L367.2,463.7Z", "terr": {"rap_old": {"d": "M251.5,497.3L251.8,496.8L253.9,491.3L259.4,489.6L261.3,489.5L261.9,489.7L264.4,489.1L270.4,480.8L276.3,482.2L276.9,481.5L278.7,476.1L285.0,477.4L287.2,474.6L287.3,474.6L294.0,469.6L296.5,470.3L298.1,469.1L296.4,461.2L298.4,460.9L303.0,457.9L303.9,453.4L308.7,454.6L312.1,452.0L314.0,451.5L316.3,452.0L319.1,449.6L316.9,443.1L325.6,442.8L326.5,441.9L326.6,441.3L326.5,440.6L326.8,437.6L328.0,435.8L328.4,434.9L331.5,431.8L333.4,432.9L337.7,436.2L340.9,435.3L342.2,429.9L342.5,429.7L342.7,428.7L342.7,425.5L347.7,423.5L348.2,423.5L347.9,423.2L347.0,421.8L346.1,420.3L345.0,418.9L343.9,417.6L342.5,416.4L341.1,415.4L339.5,414.6L337.8,413.8L336.1,413.2L334.4,412.6L332.8,411.9L331.2,411.0L329.8,410.0L328.4,408.7L327.1,407.3L325.8,405.9L324.4,404.3L322.9,402.8L321.4,401.3L319.7,399.9L318.0,398.6L316.2,397.3L314.4,396.0L312.5,394.7L310.6,393.4L308.5,392.0L306.4,390.7L304.3,389.4L302.0,388.4L299.7,387.6L297.3,387.1L295.0,387.0L292.7,387.2L290.4,387.6L288.1,388.3L285.9,389.1L283.8,389.8L281.6,390.6L279.4,391.3L277.3,392.0L275.1,392.6L272.9,393.3L270.8,394.2L268.8,395.2L266.9,396.3L265.1,397.7L263.5,399.2L261.9,400.8L260.4,402.5L259.0,404.1L257.6,405.8L256.2,407.4L254.8,408.9L253.5,410.5L252.3,412.2L251.3,414.0L250.4,415.8L249.7,417.8L249.1,419.8L248.7,421.9L248.3,423.9L247.9,425.8L247.3,427.6L246.6,429.2L245.7,430.8L244.6,432.2L243.4,433.5L242.1,434.9L240.8,436.3L239.6,437.8L238.6,439.3L237.7,440.9L237.0,442.6L236.4,444.3L235.9,446.0L235.4,447.7L234.9,449.5L234.4,451.2L233.9,453.0L233.6,454.8L233.4,456.6L233.5,458.4L233.7,460.2L234.3,462.0L235.0,463.8L235.9,465.5L236.8,467.1L237.7,468.8L238.4,470.4L239.0,472.0L239.3,473.7L239.5,475.4L239.6,477.1L239.8,478.8L240.0,480.5L240.3,482.2L240.9,483.9L241.6,485.5L242.4,487.0L243.3,488.5L244.3,490.0L245.2,491.5L246.0,493.1L246.8,494.6L247.6,496.2L248.4,497.8L249.3,499.4L250.3,500.9L250.7,501.4Z", "x": 286.1, "y": 424.7}, "rap_new": {"d": "M251.5,497.3L250.7,501.4L251.4,502.3L252.7,503.7L254.0,504.9L255.4,506.1L256.8,507.4L258.1,508.6L259.3,510.0L260.5,511.6L261.6,513.2L262.6,515.0L263.8,516.7L265.0,518.4L266.4,520.0L268.0,521.4L269.7,522.5L271.5,523.4L273.5,524.0L275.6,524.5L277.6,524.8L279.7,525.1L281.8,525.3L283.8,525.5L285.9,525.7L287.9,525.9L290.0,525.9L292.0,525.8L294.1,525.5L296.1,525.1L298.1,524.6L300.1,524.1L302.0,523.7L303.9,523.3L305.8,523.2L307.7,523.3L309.7,523.5L311.7,523.9L313.7,524.3L315.8,524.7L317.9,525.0L320.0,525.0L322.1,524.9L324.1,524.6L326.1,524.2L328.1,523.7L330.1,523.1L332.1,522.6L334.1,522.1L336.2,521.6L338.3,521.2L340.5,520.8L342.7,520.2L344.8,519.5L346.8,518.7L348.7,517.8L350.6,516.7L352.4,515.5L354.2,514.3L356.0,513.1L357.9,512.0L359.8,510.8L361.7,509.6L363.7,508.4L365.5,507.0L367.1,505.5L368.5,503.9L369.6,502.0L370.4,500.0L370.9,497.8L371.0,495.5L371.0,493.2L370.9,491.0L370.7,488.7L370.6,486.6L370.5,484.5L370.4,482.4L370.3,480.4L370.2,478.5L369.9,476.5L369.6,474.6L369.1,472.7L368.6,470.8L368.1,469.0L367.7,467.2L367.4,465.4L367.2,463.7L367.2,462.0L367.4,460.3L367.6,458.6L367.7,456.8L367.7,455.1L367.5,453.3L367.0,451.6L366.3,450.0L365.4,448.4L364.3,446.9L363.2,445.5L362.1,444.0L361.0,442.6L360.1,441.2L359.3,439.7L358.6,438.2L357.9,436.7L357.2,435.2L356.4,433.8L355.4,432.4L354.4,431.0L353.3,429.7L352.2,428.5L351.0,427.2L349.9,425.9L348.9,424.6L348.2,423.5L347.7,423.5L342.7,425.5L342.7,428.7L342.5,429.7L342.2,429.9L340.9,435.3L337.7,436.2L333.4,432.9L331.5,431.8L328.4,434.9L328.0,435.8L326.8,437.6L326.5,440.6L326.6,441.3L326.5,441.9L325.6,442.8L316.9,443.1L319.1,449.6L316.3,452.0L314.0,451.5L312.1,452.0L308.7,454.6L303.9,453.4L303.0,457.9L298.4,460.9L296.4,461.2L298.1,469.1L296.5,470.3L294.0,469.6L287.3,474.6L287.2,474.6L285.0,477.4L278.7,476.1L276.9,481.5L276.3,482.2L270.4,480.8L264.4,489.1L261.9,489.7L261.3,489.5L259.4,489.6L253.9,491.3L251.8,496.8Z", "x": 333.0, "y": 484.6}}, "top": 387.0, "bottom": 525.9, "cx": 302}, "pls": {"coast": "M100.6,557.0L100.4,556.2L100.3,555.4L100.1,554.6L99.9,553.8L99.7,553.1L99.4,552.3L99.2,551.6L98.9,550.8L98.6,550.1L98.4,549.3L98.2,548.6L98.1,547.8L98.1,546.9L98.0,546.1L97.9,545.3L97.8,544.4L97.6,543.6L97.2,542.9L96.8,542.1L96.4,541.4L95.9,540.7L95.4,540.0L95.0,539.3L94.6,538.5L94.3,537.7L94.0,536.8L93.7,535.8L93.4,534.8L93.1,533.9L92.7,532.9L92.2,532.0L91.6,531.2L91.0,530.4L90.3,529.7L89.6,529.0L88.8,528.3L88.0,527.6L87.2,527.0L86.4,526.4L85.5,525.8L84.6,525.3L83.6,524.9L82.6,524.6L81.5,524.5L80.4,524.5L79.3,524.5L78.2,524.6L77.1,524.7L76.1,524.8L75.0,524.8L74.0,524.7L73.0,524.6L72.0,524.4L71.0,524.2L70.0,524.1L69.0,524.0L67.9,524.0L66.9,524.0L65.9,524.2L64.9,524.3L63.9,524.6L62.9,524.8L61.9,525.0L60.9,525.2L59.9,525.5L59.0,525.7L58.0,526.1L57.1,526.5L56.2,527.0L55.4,527.7L54.7,528.4L54.0,529.2L53.4,530.0L52.8,530.7L52.2,531.5L51.5,532.1L50.9,532.8L50.2,533.4L49.5,533.9L48.8,534.5L48.2,535.2L47.7,535.9L47.2,536.6L46.9,537.5L46.6,538.3L46.4,539.2L46.2,540.1L46.0,541.0L45.9,541.8L45.7,542.6L45.5,543.4L45.3,544.2L45.2,545.0L45.1,545.7L45.0,546.5L45.0,547.3L45.0,548.1L45.0,548.8L45.0,549.5L44.8,550.2L44.6,550.9L44.2,551.5L43.7,552.1L43.0,552.7L42.3,553.3L41.6,554.0L40.9,554.7L40.3,555.4L39.8,556.2L39.3,557.0L39.0,557.8L38.7,558.6L38.4,559.5L38.2,560.4L37.9,561.2L37.7,562.1L37.5,563.1L37.3,564.0L37.2,564.9L37.2,565.9L37.3,566.8L37.5,567.7L37.7,568.6L38.1,569.4L38.4,570.3L38.8,571.1L39.1,572.0L39.4,572.9L39.7,573.8L39.9,574.8L40.2,575.7L40.6,576.6L41.1,577.5L41.7,578.3L42.4,579.0L43.2,579.6L44.1,580.2L45.0,580.7L45.9,581.1L46.9,581.6L47.7,582.0L48.6,582.5L49.5,583.0L50.3,583.5L51.2,583.9L52.1,584.4L53.0,584.8L53.9,585.1L54.8,585.4L55.7,585.7L56.7,586.1L57.6,586.4L58.4,586.8L59.3,587.3L60.2,587.8L61.0,588.4L61.9,588.9L62.9,589.4L63.8,589.7L64.9,589.9L65.9,590.0L66.9,589.9L68.0,589.7L69.0,589.5L70.0,589.2L71.0,588.9L72.0,588.6L72.9,588.3L73.9,588.0L74.8,587.7L75.7,587.4L76.6,587.1L77.5,586.6L78.3,586.2L79.1,585.6L79.9,585.1L80.7,584.6L81.5,584.2L82.3,583.8L83.1,583.4L83.9,583.1L84.8,582.8L85.7,582.5L86.5,582.2L87.3,581.7L88.0,581.2L88.7,580.6L89.2,580.0L89.8,579.3L90.3,578.6L90.9,577.9L91.4,577.3L92.1,576.7L92.7,576.2L93.4,575.7L94.2,575.2L94.9,574.7L95.7,574.2L96.4,573.6L97.0,573.0L97.6,572.3L98.2,571.6L98.8,571.0L99.3,570.3L99.9,569.6L100.5,568.9L101.2,568.2L101.7,567.4L102.2,566.6L102.6,565.8L102.8,564.9L102.9,564.0L102.8,563.1L102.5,562.2L102.2,561.3L101.8,560.4L101.5,559.5L101.1,558.6L100.8,557.8Z", "terr": {"pls": {"d": "M100.6,557.0L100.4,556.2L100.3,555.4L100.1,554.6L99.9,553.8L99.7,553.1L99.4,552.3L99.2,551.6L98.9,550.8L98.6,550.1L98.4,549.3L98.2,548.6L98.1,547.8L98.1,546.9L98.0,546.1L97.9,545.3L97.8,544.4L97.6,543.6L97.2,542.9L96.8,542.1L96.4,541.4L95.9,540.7L95.4,540.0L95.0,539.3L94.6,538.5L94.3,537.7L94.0,536.8L93.7,535.8L93.4,534.8L93.1,533.9L92.7,532.9L92.2,532.0L91.6,531.2L91.0,530.4L90.3,529.7L89.6,529.0L88.8,528.3L88.0,527.6L87.2,527.0L86.4,526.4L85.5,525.8L84.6,525.3L83.6,524.9L82.6,524.6L81.5,524.5L80.4,524.5L79.3,524.5L78.2,524.6L77.1,524.7L76.1,524.8L75.0,524.8L74.0,524.7L73.0,524.6L72.0,524.4L71.0,524.2L70.0,524.1L69.0,524.0L67.9,524.0L66.9,524.0L65.9,524.2L64.9,524.3L63.9,524.6L62.9,524.8L61.9,525.0L60.9,525.2L59.9,525.5L59.0,525.7L58.0,526.1L57.1,526.5L56.2,527.0L55.4,527.7L54.7,528.4L54.0,529.2L53.4,530.0L52.8,530.7L52.2,531.5L51.5,532.1L50.9,532.8L50.2,533.4L49.5,533.9L48.8,534.5L48.2,535.2L47.7,535.9L47.2,536.6L46.9,537.5L46.6,538.3L46.4,539.2L46.2,540.1L46.0,541.0L45.9,541.8L45.7,542.6L45.5,543.4L45.3,544.2L45.2,545.0L45.1,545.7L45.0,546.5L45.0,547.3L45.0,548.1L45.0,548.8L45.0,549.5L44.8,550.2L44.6,550.9L44.2,551.5L43.7,552.1L43.0,552.7L42.3,553.3L41.6,554.0L40.9,554.7L40.3,555.4L39.8,556.2L39.3,557.0L39.0,557.8L38.7,558.6L38.4,559.5L38.2,560.4L37.9,561.2L37.7,562.1L37.5,563.1L37.3,564.0L37.2,564.9L37.2,565.9L37.3,566.8L37.5,567.7L37.7,568.6L38.1,569.4L38.4,570.3L38.8,571.1L39.1,572.0L39.4,572.9L39.7,573.8L39.9,574.8L40.2,575.7L40.6,576.6L41.1,577.5L41.7,578.3L42.4,579.0L43.2,579.6L44.1,580.2L45.0,580.7L45.9,581.1L46.9,581.6L47.7,582.0L48.6,582.5L49.5,583.0L50.3,583.5L51.2,583.9L52.1,584.4L53.0,584.8L53.9,585.1L54.8,585.4L55.7,585.7L56.7,586.1L57.6,586.4L58.4,586.8L59.3,587.3L60.2,587.8L61.0,588.4L61.9,588.9L62.9,589.4L63.8,589.7L64.9,589.9L65.9,590.0L66.9,589.9L68.0,589.7L69.0,589.5L70.0,589.2L71.0,588.9L72.0,588.6L72.9,588.3L73.9,588.0L74.8,587.7L75.7,587.4L76.6,587.1L77.5,586.6L78.3,586.2L79.1,585.6L79.9,585.1L80.7,584.6L81.5,584.2L82.3,583.8L83.1,583.4L83.9,583.1L84.8,582.8L85.7,582.5L86.5,582.2L87.3,581.7L88.0,581.2L88.7,580.6L89.2,580.0L89.8,579.3L90.3,578.6L90.9,577.9L91.4,577.3L92.1,576.7L92.7,576.2L93.4,575.7L94.2,575.2L94.9,574.7L95.7,574.2L96.4,573.6L97.0,573.0L97.6,572.3L98.2,571.6L98.8,571.0L99.3,570.3L99.9,569.6L100.5,568.9L101.2,568.2L101.7,567.4L102.2,566.6L102.6,565.8L102.8,564.9L102.9,564.0L102.8,563.1L102.5,562.2L102.2,561.3L101.8,560.4L101.5,559.5L101.1,558.6L100.8,557.8Z", "x": 71.8, "y": 557.2}}, "top": 524.0, "bottom": 590.0, "cx": 70}, "islets": ["M386.1,330.0L385.8,329.0L385.0,328.0L383.8,327.4L382.9,326.8L382.4,326.1L381.8,325.5L381.0,325.1L380.3,324.5L379.8,323.9L379.1,323.4L378.6,322.6L378.0,321.6L377.1,320.9L376.1,320.8L375.0,320.7L373.9,320.6L372.8,320.7L371.7,320.5L370.2,320.2L368.9,320.2L367.8,320.9L366.8,321.6L365.8,322.4L365.3,323.5L364.9,324.6L364.6,325.8L365.0,327.0L366.0,328.2L366.7,329.2L367.1,330.0L367.3,330.7L367.3,331.5L367.0,332.4L367.0,333.3L367.5,334.0L367.8,334.8L368.1,335.7L368.6,336.5L369.3,337.2L370.0,338.0L370.9,338.4L372.0,338.4L373.0,338.7L373.9,339.5L375.0,340.0L376.2,340.2L377.4,340.4L378.5,340.0L379.4,339.1L380.2,338.3L381.2,337.8L381.9,337.1L382.5,336.2L383.2,335.5L383.8,334.6L384.1,333.7L384.7,332.9L385.7,332.1L386.2,331.1Z", "M51.2,170.0L52.1,168.8L52.6,167.5L53.2,166.1L53.8,164.4L53.5,162.8L52.3,161.8L51.0,160.9L49.8,160.0L48.4,159.4L47.2,158.6L46.0,157.5L44.6,156.9L43.0,157.0L41.5,157.2L40.0,157.3L38.6,157.8L37.3,158.5L36.1,158.9L35.0,159.8L34.4,161.1L33.7,162.0L32.6,162.5L31.5,162.9L30.2,163.5L28.7,164.0L27.8,165.0L27.7,166.3L27.6,167.6L27.4,168.8L27.5,170.0L28.0,171.2L28.2,172.3L28.8,173.4L29.7,174.2L30.0,175.3L29.8,176.8L29.9,178.4L30.5,179.8L31.2,181.1L32.4,182.1L34.0,182.4L35.5,182.7L36.9,183.4L38.4,183.6L40.0,183.4L41.5,183.3L43.0,182.8L44.2,182.0L45.5,181.3L46.9,180.9L47.9,180.0L48.4,178.6L48.6,177.1L48.6,175.7L48.2,174.4L48.2,173.4L49.1,172.7L49.9,171.9L50.4,171.0Z", "M208.8,560.0L208.3,559.2L208.1,558.4L208.0,557.6L207.5,556.9L206.9,556.3L206.4,555.7L205.7,555.3L205.1,554.8L204.8,554.0L204.5,552.9L203.8,552.2L202.9,551.9L201.9,551.6L201.0,551.7L200.0,552.0L199.1,552.1L198.2,552.0L197.3,552.4L196.5,552.8L195.6,553.1L194.7,553.3L193.7,553.6L192.5,553.8L191.1,554.1L190.4,554.9L190.2,556.0L190.0,557.0L190.1,558.1L190.4,559.1L190.6,560.0L190.7,560.9L191.3,561.7L192.2,562.3L192.7,563.0L193.1,563.7L193.7,564.2L194.2,564.8L194.7,565.4L195.6,565.6L196.6,565.5L197.2,565.7L197.8,566.2L198.4,566.7L199.1,567.5L200.0,568.4L201.0,568.9L202.1,569.0L203.3,569.3L204.6,569.4L205.7,569.0L206.6,568.4L207.4,567.6L207.7,566.4L207.6,565.1L207.9,564.2L208.4,563.4L208.6,562.6L208.8,561.7L209.0,560.9Z", "M128.0,20.0L128.0,19.2L127.9,18.5L127.6,17.7L126.9,17.2L126.3,16.6L126.0,16.0L125.6,15.4L125.0,14.9L124.3,14.5L123.5,14.3L122.6,14.6L121.8,15.0L121.1,15.0L120.6,15.1L120.0,15.3L119.5,15.2L118.9,15.1L118.3,15.1L117.6,15.0L116.6,14.6L115.6,14.4L114.7,14.6L113.9,15.0L113.3,15.5L113.0,16.3L112.8,17.1L112.4,17.7L112.0,18.4L112.1,19.2L112.1,20.0L112.3,20.7L112.6,21.4L113.0,22.1L113.2,22.8L113.6,23.4L114.4,23.7L115.3,23.9L116.0,24.1L116.6,24.3L117.2,24.5L117.5,25.1L118.0,25.7L118.6,26.0L119.3,26.1L120.0,26.4L120.7,26.4L121.4,26.3L122.2,26.2L122.9,25.9L123.3,25.2L123.6,24.6L124.2,24.2L124.7,23.9L125.3,23.6L126.2,23.3L127.0,22.9L127.3,22.2L127.6,21.5L127.9,20.8Z", "M391.4,575.0L391.0,574.4L390.3,574.0L389.8,573.6L389.7,573.1L389.7,572.5L389.6,571.9L389.6,571.2L389.5,570.4L389.1,569.8L388.7,569.1L388.3,568.2L387.7,567.5L386.8,567.3L385.9,567.2L385.0,567.4L384.2,568.0L383.5,568.4L382.7,568.5L381.9,568.7L381.3,569.1L380.7,569.6L380.1,570.0L379.8,570.7L379.5,571.3L379.0,571.8L378.7,572.4L378.8,573.1L378.9,573.8L378.9,574.4L379.0,575.0L378.9,575.6L378.5,576.3L378.3,577.0L378.6,577.6L379.0,578.2L379.4,578.7L380.0,579.1L380.7,579.4L381.1,579.9L381.7,580.2L382.5,580.3L383.1,580.4L383.6,580.9L384.3,581.3L385.0,581.8L385.9,582.5L386.8,582.7L387.6,582.4L388.4,582.0L389.1,581.6L389.8,581.0L390.3,580.4L390.8,579.8L391.1,579.1L391.1,578.2L391.1,577.5L391.3,576.9L391.5,576.3L391.4,575.6Z", "M221.7,300.0L221.5,299.4L221.2,298.8L221.0,298.2L221.0,297.5L220.8,296.9L220.6,296.3L220.6,295.4L220.6,294.3L220.2,293.4L219.6,292.7L218.8,292.1L217.9,291.9L216.9,291.9L215.9,291.7L215.0,291.3L214.0,291.3L213.0,291.5L212.1,291.8L211.3,292.3L210.7,293.1L210.1,293.8L209.5,294.4L209.3,295.3L209.5,296.3L209.5,297.1L209.6,297.8L209.6,298.4L209.2,298.9L208.3,299.4L207.8,300.0L207.6,300.7L207.4,301.5L207.3,302.3L207.5,303.1L207.7,303.9L207.9,304.7L208.6,305.3L209.5,305.6L210.2,306.0L210.9,306.6L211.6,307.0L212.3,307.6L213.1,308.3L214.0,308.4L215.0,308.0L215.9,307.8L216.8,307.6L217.5,307.2L218.3,306.8L219.1,306.5L219.7,306.0L220.1,305.2L220.8,304.8L221.6,304.4L222.2,303.8L222.7,303.1L223.0,302.4L222.7,301.5L222.1,300.7Z"]};
+const COLORS = { he: '#ffc94a', rock: '#ff7a59', metal: '#b9c3cf', rap: '#7cc6ff', pop: '#ff8fd1', pls: '#6fe3a5' };
+const CONTS = ['he', 'rock', 'metal', 'rap', 'pop'];
+const MAP = {"he": {"coast": "M377.6,150.0L377.3,147.0L376.8,144.0L376.3,141.0L375.9,138.0L375.6,135.0L375.6,131.9L375.8,128.8L376.1,125.6L376.4,122.3L376.5,119.1L376.4,115.8L375.9,112.6L374.9,109.6L373.6,106.6L371.9,103.8L370.0,101.1L367.9,98.6L365.7,96.1L363.5,93.7L361.1,91.4L358.6,89.2L356.0,87.2L353.0,85.4L349.8,83.9L346.3,82.8L342.6,81.9L338.8,81.3L335.0,80.9L331.4,80.5L327.9,80.0L324.7,79.4L321.8,78.6L319.2,77.6L316.7,76.4L314.4,75.0L312.0,73.7L309.6,72.4L307.2,71.3L304.6,70.3L302.0,69.5L299.3,68.8L296.6,68.2L294.0,67.5L291.4,66.7L288.9,65.8L286.3,64.8L283.8,63.7L281.2,62.7L278.6,61.8L275.9,61.2L273.1,60.7L270.4,60.5L267.6,60.4L264.8,60.3L262.0,60.1L259.2,59.8L256.4,59.2L253.4,58.4L250.4,57.4L247.3,56.3L244.2,55.2L240.9,54.3L237.7,53.7L234.4,53.5L231.3,53.7L228.2,54.2L225.2,55.0L222.2,56.0L219.3,57.0L216.4,58.1L213.4,59.1L210.5,60.1L207.5,61.1L204.5,62.3L201.6,63.5L198.8,64.9L196.1,66.5L193.5,68.3L191.0,70.1L188.4,71.9L185.8,73.6L182.9,75.2L179.9,76.6L176.5,77.8L173.0,79.0L169.3,80.3L165.6,81.6L162.0,83.2L158.7,85.0L155.8,87.2L153.2,89.6L150.9,92.3L149.0,95.2L147.3,98.1L145.8,101.2L144.3,104.3L142.9,107.4L141.6,110.5L140.4,113.7L139.5,116.9L138.8,120.2L138.5,123.6L138.6,127.0L139.0,130.4L139.7,133.8L140.6,137.2L141.5,140.5L142.3,143.7L143.0,146.9L143.6,150.0L144.2,153.1L144.8,156.2L145.6,159.2L146.8,162.2L148.3,165.0L150.3,167.8L152.7,170.4L155.4,172.8L158.2,175.1L161.1,177.3L163.9,179.3L166.4,181.4L168.7,183.4L170.8,185.5L172.7,187.5L174.4,189.6L176.1,191.7L177.9,193.7L179.6,195.7L181.4,197.7L183.1,199.6L184.8,201.6L186.2,203.8L187.5,206.1L188.6,208.5L189.5,211.2L190.4,214.1L191.3,216.9L192.4,219.7L193.8,222.4L195.5,224.8L197.6,226.9L199.9,228.6L202.5,230.1L205.2,231.4L207.9,232.5L210.6,233.7L213.3,234.8L216.0,236.1L218.6,237.5L221.2,238.9L223.8,240.2L226.5,241.4L229.4,242.4L232.2,243.2L235.2,243.8L238.2,244.3L241.1,244.8L244.1,245.3L247.0,245.8L250.0,246.6L252.9,247.4L255.9,248.3L258.9,249.1L262.0,249.7L265.1,250.0L268.2,249.9L271.3,249.5L274.3,248.8L277.3,247.8L280.2,246.8L283.1,245.7L286.0,244.9L288.9,244.3L292.0,243.9L295.1,243.7L298.3,243.6L301.6,243.5L304.9,243.3L308.2,243.0L311.4,242.4L314.6,241.7L317.7,240.8L320.8,239.8L324.0,238.7L327.1,237.6L330.3,236.5L333.6,235.4L336.8,234.1L339.9,232.7L342.7,230.9L345.3,228.9L347.5,226.5L349.3,223.7L350.8,220.8L351.9,217.6L352.9,214.5L353.8,211.4L354.8,208.4L356.0,205.6L357.3,202.9L358.8,200.3L360.3,197.7L361.9,195.2L363.4,192.6L364.8,190.0L366.0,187.2L367.0,184.5L367.9,181.7L368.8,178.8L369.7,176.0L370.8,173.3L371.9,170.5L373.2,167.7L374.5,164.9L375.7,162.0L376.7,159.1L377.3,156.1L377.7,153.0Z", "terr": {"he_6070": {"d": "M295.2,73.1L295.4,73.8L292.8,80.5L289.5,81.6L289.1,82.1L283.7,83.3L279.1,93.1L278.7,93.4L278.7,99.2L275.2,108.6L278.3,110.9L280.0,115.7L284.4,117.6L285.5,123.9L291.7,123.2L289.4,135.9L290.3,136.1L294.5,136.8L296.1,141.5L303.1,150.0L303.8,150.4L305.7,150.9L309.6,146.2L311.5,144.0L316.2,143.9L319.9,140.9L329.5,144.2L330.2,145.5L340.1,144.5L341.6,142.3L341.3,134.4L354.8,137.6L357.9,133.5L363.5,132.0L368.3,132.5L370.6,130.9L374.2,124.8L374.8,124.2L376.2,124.8L376.4,122.3L376.5,119.1L376.4,115.8L375.9,112.6L374.9,109.6L373.6,106.6L371.9,103.8L370.0,101.1L367.9,98.6L365.7,96.1L363.5,93.7L361.1,91.4L358.6,89.2L356.0,87.2L353.0,85.4L349.8,83.9L346.3,82.8L342.6,81.9L338.8,81.3L335.0,80.9L331.4,80.5L327.9,80.0L324.7,79.4L321.8,78.6L319.2,77.6L316.7,76.4L314.4,75.0L312.0,73.7L309.6,72.4L307.2,71.3L304.6,70.3L302.0,69.5L299.3,68.8L297.6,68.4Z", "x": 320.7, "y": 110.0}, "he_80s": {"d": "M253.1,243.2L250.6,239.7L251.1,237.9L254.0,232.7L249.4,227.6L250.8,225.0L253.4,223.3L256.5,217.4L257.6,216.4L267.4,214.5L268.1,213.4L268.1,212.5L266.3,208.3L256.1,202.4L254.6,201.0L257.4,192.6L260.8,189.7L257.7,179.7L256.1,179.8L242.8,188.5L240.5,181.1L244.9,174.1L244.7,172.7L235.4,170.4L233.9,165.1L232.5,164.2L227.5,165.5L225.3,158.5L221.5,158.8L218.6,155.2L214.5,155.6L212.8,157.8L212.7,159.0L209.0,162.1L203.3,161.9L201.3,164.8L201.2,164.9L201.0,165.2L199.4,169.7L194.3,172.6L193.5,174.0L192.3,175.4L189.4,177.1L186.8,175.6L184.3,174.3L183.2,173.5L168.7,177.8L168.7,177.8L169.9,182.5L168.4,183.2L168.7,183.4L170.8,185.5L172.7,187.5L174.4,189.6L176.1,191.7L177.9,193.7L179.6,195.7L181.4,197.7L183.1,199.6L184.8,201.6L186.2,203.8L187.5,206.1L188.6,208.5L189.5,211.2L190.4,214.1L191.3,216.9L192.4,219.7L193.8,222.4L195.5,224.8L197.6,226.9L199.9,228.6L202.5,230.1L205.2,231.4L207.9,232.5L210.6,233.7L213.3,234.8L216.0,236.1L218.6,237.5L221.2,238.9L223.8,240.2L226.5,241.4L229.4,242.4L232.2,243.2L235.2,243.8L238.2,244.3L241.1,244.8L244.1,245.3L247.0,245.8L247.4,245.9Z", "x": 218.5, "y": 205.1}, "he_90s": {"d": "M169.9,182.5L168.7,177.8L168.7,177.8L183.2,173.5L184.3,174.3L186.8,175.6L189.4,177.1L192.3,175.4L193.5,174.0L194.3,172.6L199.4,169.7L201.0,165.2L201.2,164.9L201.3,164.8L203.3,161.9L209.0,162.1L212.7,159.0L212.8,157.8L214.5,155.6L218.6,155.2L221.0,153.4L222.1,150.9L219.8,144.7L221.9,143.3L222.0,142.3L219.0,132.4L224.3,128.7L224.2,128.4L212.8,116.7L213.1,113.7L214.9,111.4L215.0,111.2L214.9,109.4L212.1,99.7L205.8,100.2L204.4,99.8L199.8,99.1L201.1,90.3L199.2,90.7L189.6,89.0L190.3,87.4L189.1,75.8L186.9,72.9L185.8,73.6L182.9,75.2L179.9,76.6L176.5,77.8L173.0,79.0L169.3,80.3L165.6,81.6L162.0,83.2L158.7,85.0L155.8,87.2L153.2,89.6L150.9,92.3L149.0,95.2L147.3,98.1L145.8,101.2L144.3,104.3L142.9,107.4L141.6,110.5L140.4,113.7L139.5,116.9L138.8,120.2L138.5,123.6L138.6,127.0L139.0,130.4L139.7,133.8L140.6,137.2L141.5,140.5L142.3,143.7L143.0,146.9L143.6,150.0L144.2,153.1L144.8,156.2L145.6,159.2L146.8,162.2L148.3,165.0L150.3,167.8L152.7,170.4L155.4,172.8L158.2,175.1L161.1,177.3L163.9,179.3L166.4,181.4L168.4,183.2Z", "x": 178.6, "y": 133.0}, "he_00s": {"d": "M299.3,167.0L300.9,168.0L305.1,176.7L303.3,181.6L300.0,186.0L301.0,186.8L307.9,191.3L312.4,192.4L314.3,193.6L314.7,197.9L323.3,202.6L325.7,206.5L325.8,207.6L327.0,210.3L325.1,217.8L327.9,219.1L335.8,217.2L340.7,220.3L341.0,223.7L339.8,225.4L336.1,234.4L336.8,234.1L339.9,232.7L342.7,230.9L345.3,228.9L347.5,226.5L349.3,223.7L350.8,220.8L351.9,217.6L352.9,214.5L353.8,211.4L354.8,208.4L356.0,205.6L357.3,202.9L358.8,200.3L360.3,197.7L361.9,195.2L363.4,192.6L364.8,190.0L366.0,187.2L367.0,184.5L367.9,181.7L368.8,178.8L369.7,176.0L370.8,173.3L371.9,170.5L373.2,167.7L374.5,164.9L375.7,162.0L376.7,159.1L377.3,156.1L377.7,153.0L377.6,150.0L377.3,147.0L376.8,144.0L376.3,141.0L375.9,138.0L375.6,135.0L375.6,131.9L375.8,128.8L376.1,125.6L376.2,124.8L374.8,124.2L374.2,124.8L370.6,130.9L368.3,132.5L363.5,132.0L357.9,133.5L354.8,137.6L341.3,134.4L341.6,142.3L340.1,144.5L330.2,145.5L329.5,144.2L319.9,140.9L316.2,143.9L311.5,144.0L309.6,146.2L305.7,150.9L306.6,154.5Z", "x": 338.3, "y": 175.2}, "he_10s": {"d": "M235.5,124.8L225.0,129.1L224.3,128.7L219.0,132.4L222.0,142.3L221.9,143.3L219.8,144.7L222.1,150.9L221.0,153.4L218.6,155.2L221.5,158.8L225.3,158.5L227.5,165.5L232.5,164.2L233.9,165.1L235.4,170.4L244.7,172.7L244.9,174.1L240.5,181.1L242.8,188.5L256.1,179.8L257.7,179.7L260.8,189.7L267.7,192.0L275.8,183.9L278.3,183.4L282.2,179.3L291.9,181.1L298.3,167.1L299.3,167.0L306.6,154.5L305.7,150.9L303.8,150.4L303.1,150.0L296.1,141.5L294.5,136.8L290.3,136.1L289.4,135.9L291.7,123.2L285.5,123.9L284.4,117.6L280.0,115.7L278.3,110.9L275.2,108.6L264.3,110.6L264.3,111.0L254.3,121.8L249.6,119.0L249.1,119.2L246.1,121.6L246.1,121.6L244.9,127.7L243.6,128.6L236.1,121.9Z", "x": 264.3, "y": 150.7}, "he_rock": {"d": "M189.1,75.8L190.3,87.4L189.6,89.0L199.2,90.7L201.1,90.3L199.8,99.1L204.4,99.8L205.8,100.2L212.1,99.7L214.9,109.4L215.0,111.2L214.9,111.4L213.1,113.7L212.8,116.7L224.2,128.4L224.3,128.7L225.0,129.1L235.5,124.8L236.1,121.9L243.6,128.6L244.9,127.7L246.1,121.6L246.1,121.6L249.1,119.2L249.6,119.0L254.3,121.8L264.3,111.0L264.3,110.6L275.2,108.6L278.7,99.2L278.7,93.4L279.1,93.1L283.7,83.3L289.1,82.1L289.5,81.6L292.8,80.5L295.4,73.8L295.2,73.1L297.6,68.4L296.6,68.2L294.0,67.5L291.4,66.7L288.9,65.8L286.3,64.8L283.8,63.7L281.2,62.7L278.6,61.8L275.9,61.2L273.1,60.7L270.4,60.5L267.6,60.4L264.8,60.3L262.0,60.1L259.2,59.8L256.4,59.2L253.4,58.4L250.4,57.4L247.3,56.3L244.2,55.2L240.9,54.3L237.7,53.7L234.4,53.5L231.3,53.7L228.2,54.2L225.2,55.0L222.2,56.0L219.3,57.0L216.4,58.1L213.4,59.1L210.5,60.1L207.5,61.1L204.5,62.3L201.6,63.5L198.8,64.9L196.1,66.5L193.5,68.3L191.0,70.1L188.4,71.9L186.9,72.9Z", "x": 242.0, "y": 88.1}, "he_med": {"d": "M268.1,212.5L268.1,213.4L267.4,214.5L257.6,216.4L256.5,217.4L253.4,223.3L250.8,225.0L249.4,227.6L254.0,232.7L251.1,237.9L250.6,239.7L253.1,243.2L247.4,245.9L250.0,246.6L252.9,247.4L255.9,248.3L258.9,249.1L262.0,249.7L265.1,250.0L268.2,249.9L271.3,249.5L274.3,248.8L277.3,247.8L280.2,246.8L283.1,245.7L286.0,244.9L288.9,244.3L292.0,243.9L295.1,243.7L298.3,243.6L301.6,243.5L304.9,243.3L308.2,243.0L311.4,242.4L314.6,241.7L317.7,240.8L320.8,239.8L324.0,238.7L327.1,237.6L330.3,236.5L333.6,235.4L336.1,234.4L339.8,225.4L341.0,223.7L340.7,220.3L335.8,217.2L327.9,219.1L325.1,217.8L327.0,210.3L325.8,207.6L325.7,206.5L323.3,202.6L314.7,197.9L314.3,193.6L312.4,192.4L307.9,191.3L301.0,186.8L300.0,186.0L303.3,181.6L305.1,176.7L300.9,168.0L299.3,167.0L298.3,167.1L291.9,181.1L282.2,179.3L278.3,183.4L275.8,183.9L267.7,192.0L260.8,189.7L257.4,192.6L254.6,201.0L256.1,202.4L266.3,208.3Z", "x": 295.0, "y": 216.5}}, "top": 53.5, "bottom": 250.0, "cx": 262}, "rock": {"coast": "M211.8,420.0L211.8,417.4L211.8,414.8L211.6,412.1L211.3,409.5L210.8,406.9L210.1,404.4L209.2,401.9L208.2,399.4L207.4,396.9L206.7,394.4L206.2,391.8L206.1,389.1L206.3,386.2L206.8,383.2L207.3,380.0L207.7,376.7L207.9,373.4L207.9,370.2L207.5,367.0L206.7,364.0L205.6,361.1L204.3,358.3L202.9,355.5L201.4,352.7L199.9,349.9L198.4,347.0L196.9,344.1L195.4,341.1L193.6,338.2L191.7,335.4L189.5,332.8L187.1,330.4L184.5,328.2L181.7,326.2L178.9,324.3L176.0,322.4L173.1,320.5L170.2,318.5L167.4,316.4L164.4,314.4L161.4,312.5L158.2,310.9L154.8,309.6L151.3,308.8L147.6,308.5L143.8,308.8L139.9,309.4L136.1,310.4L132.4,311.6L128.8,312.8L125.2,313.9L121.8,315.0L118.5,315.9L115.2,316.8L112.0,317.7L108.9,318.7L105.8,319.7L102.7,320.9L99.8,322.1L96.9,323.3L94.0,324.4L91.1,325.3L88.2,325.9L85.2,326.3L82.2,326.5L79.0,326.6L75.8,326.6L72.6,326.8L69.4,327.3L66.4,328.0L63.5,329.2L60.8,330.7L58.2,332.4L55.8,334.2L53.4,336.1L51.0,338.0L48.6,339.7L46.1,341.4L43.5,343.0L40.9,344.5L38.3,346.2L35.9,347.9L33.5,349.8L31.4,352.0L29.5,354.2L27.7,356.6L26.0,359.0L24.3,361.4L22.6,363.7L20.8,366.1L19.0,368.4L17.2,370.7L15.5,373.2L14.1,375.7L13.0,378.4L12.4,381.3L12.1,384.2L12.3,387.3L12.7,390.3L13.2,393.3L13.7,396.2L14.0,399.0L14.0,401.7L13.8,404.4L13.3,406.9L12.6,409.5L11.8,412.1L11.1,414.7L10.5,417.3L10.0,420.0L9.7,422.7L9.4,425.4L9.1,428.1L8.8,430.9L8.4,433.7L7.9,436.6L7.4,439.5L7.0,442.5L6.7,445.5L6.8,448.4L7.3,451.3L8.2,454.1L9.6,456.7L11.4,459.1L13.4,461.4L15.5,463.7L17.6,465.8L19.5,468.1L21.3,470.3L22.9,472.7L24.3,475.2L25.7,477.7L27.2,480.2L28.8,482.6L30.6,484.9L32.6,487.0L34.8,489.1L37.0,491.0L39.3,492.9L41.6,494.7L43.8,496.7L46.0,498.8L48.1,500.9L50.3,503.0L52.5,505.1L54.9,507.1L57.5,508.8L60.2,510.3L63.1,511.6L66.0,512.7L68.9,513.7L71.9,514.8L74.7,516.1L77.5,517.6L80.3,519.4L83.0,521.5L85.8,523.8L88.6,526.2L91.6,528.5L94.7,530.7L98.0,532.6L101.3,534.1L104.8,535.3L108.4,536.2L112.0,536.8L115.6,537.3L119.3,537.7L123.0,537.9L126.7,538.0L130.4,537.8L134.1,537.3L137.6,536.4L141.1,535.0L144.4,533.2L147.4,531.0L150.3,528.5L153.0,525.8L155.6,523.0L158.1,520.4L160.6,517.9L163.1,515.6L165.6,513.5L168.2,511.6L170.7,509.6L173.2,507.6L175.4,505.3L177.5,502.9L179.3,500.3L180.9,497.5L182.3,494.7L183.6,491.8L184.9,489.0L186.1,486.3L187.5,483.7L188.8,481.2L190.2,478.8L191.4,476.4L192.6,473.9L193.6,471.3L194.4,468.7L195.0,466.1L195.6,463.4L196.1,460.8L196.8,458.4L197.7,456.0L198.9,453.8L200.4,451.7L202.2,449.6L204.2,447.6L206.1,445.4L208.0,443.2L209.5,440.9L210.7,438.4L211.5,435.8L211.9,433.2L212.1,430.6L212.1,427.9L212.0,425.3L211.9,422.6Z", "terr": {"r_classic": {"d": "M130.1,319.2L128.5,322.3L128.0,330.4L127.6,331.8L128.1,333.0L129.5,334.9L127.0,346.3L126.9,346.4L120.7,348.1L119.8,348.9L119.8,357.7L123.0,361.2L129.6,363.7L130.0,365.2L132.0,368.6L131.4,377.5L134.6,379.8L136.6,384.9L137.2,385.4L148.7,385.4L150.1,391.3L155.3,394.2L158.8,395.4L160.8,397.9L163.5,397.9L170.9,389.9L174.8,391.5L178.5,392.0L179.8,393.1L182.1,393.1L182.4,393.1L187.4,394.0L187.5,393.9L191.1,381.1L195.3,381.8L195.5,381.9L203.2,386.5L206.4,385.4L206.5,385.4L206.8,383.2L207.3,380.0L207.7,376.7L207.9,373.4L207.9,370.2L207.5,367.0L206.7,364.0L205.6,361.1L204.3,358.3L202.9,355.5L201.4,352.7L199.9,349.9L198.4,347.0L196.9,344.1L195.4,341.1L193.6,338.2L191.7,335.4L189.5,332.8L187.1,330.4L184.5,328.2L181.7,326.2L178.9,324.3L176.0,322.4L173.1,320.5L170.2,318.5L167.4,316.4L164.4,314.4L161.4,312.5L158.2,310.9L154.8,309.6L151.3,308.8L147.6,308.5L143.8,308.8L139.9,309.4L136.1,310.4L132.4,311.6L128.8,312.8L125.2,313.9L125.2,313.9Z", "x": 163.5, "y": 355.0}, "r_80s": {"d": "M8.4,444.5L15.5,445.9L18.4,443.0L21.9,441.9L28.4,433.1L32.9,436.5L34.0,436.9L35.7,436.9L39.9,435.3L41.2,435.0L46.4,431.5L49.7,432.4L52.6,433.7L54.3,433.6L59.9,435.1L61.9,433.3L65.5,427.9L67.6,426.9L71.4,426.3L80.5,431.3L83.2,428.7L77.9,415.6L79.6,414.0L86.9,413.1L82.7,403.0L82.7,402.9L82.2,399.3L85.3,394.2L86.4,393.8L78.3,384.9L74.7,384.0L74.0,382.2L75.4,374.5L74.6,371.7L74.6,369.0L68.0,369.5L57.0,368.2L56.4,365.8L51.1,360.9L53.7,354.7L47.2,343.8L45.4,343.8L42.7,343.5L40.9,344.5L38.3,346.2L35.9,347.9L35.7,348.0L33.5,349.8L31.4,352.0L29.5,354.2L27.7,356.6L26.0,359.0L24.3,361.4L22.6,363.7L20.8,366.1L19.0,368.4L17.2,370.7L15.5,373.2L14.1,375.7L13.0,378.4L12.4,381.3L12.1,384.2L12.3,387.3L12.7,390.3L13.2,393.3L13.7,396.2L14.0,399.0L14.0,401.7L13.8,404.4L13.3,406.9L12.6,409.5L11.8,412.1L11.1,414.7L10.5,417.3L10.0,420.0L9.7,422.7L9.4,425.4L9.1,428.1L8.8,430.9L8.4,433.7L7.9,436.6L7.4,439.5L7.0,442.5L6.7,445.5L6.7,445.7Z", "x": 46.2, "y": 399.3}, "r_90s": {"d": "M159.2,401.1L148.8,405.0L148.8,405.2L151.6,410.7L151.0,412.4L152.9,416.5L148.9,421.4L147.9,427.9L147.9,428.0L148.6,437.5L146.9,440.4L147.6,443.2L140.2,448.6L140.7,456.2L145.6,457.7L145.6,457.8L146.0,462.6L146.8,465.4L149.1,469.1L152.1,469.8L157.0,466.7L163.8,468.4L165.8,474.9L165.8,476.6L170.8,479.5L172.9,478.4L177.2,478.0L184.9,487.3L185.2,487.4L185.7,487.3L186.1,486.3L187.5,483.7L188.8,481.2L190.2,478.8L191.4,476.4L192.6,473.9L193.6,471.3L194.4,468.7L195.0,466.1L195.6,463.4L196.1,460.8L196.8,458.4L197.7,456.0L198.9,453.8L200.4,451.7L202.2,449.6L204.2,447.6L206.1,445.4L208.0,443.2L209.5,440.9L210.7,438.4L211.5,435.8L211.9,433.2L212.1,430.6L212.1,427.9L212.0,425.3L211.9,422.6L211.8,420.0L211.8,417.4L211.8,414.8L211.6,412.1L211.3,409.5L210.8,406.9L210.1,404.4L209.2,401.9L208.2,399.4L207.4,396.9L206.7,394.4L206.2,391.8L206.1,389.1L206.3,386.2L206.5,385.4L206.4,385.4L203.2,386.5L195.5,381.9L195.3,381.8L191.1,381.1L187.5,393.9L187.4,394.0L182.4,393.1L182.1,393.1L179.8,393.1L178.5,392.0L174.8,391.5L170.9,389.9L163.5,397.9L160.8,397.9L160.1,399.9Z", "x": 181.5, "y": 427.2}, "r_00s": {"d": "M101.2,478.4L103.8,483.4L103.8,483.6L103.5,484.2L102.2,485.2L96.3,492.4L96.3,492.5L94.2,503.6L92.1,504.8L89.1,504.8L85.1,511.3L87.2,518.4L83.4,521.9L85.8,523.8L88.6,526.2L91.6,528.5L94.7,530.7L98.0,532.6L101.3,534.1L104.8,535.3L108.4,536.2L112.0,536.8L115.6,537.3L119.3,537.7L123.0,537.9L126.7,538.0L130.4,537.8L134.1,537.3L137.6,536.4L141.1,535.0L144.4,533.2L147.4,531.0L150.3,528.5L153.0,525.8L155.6,523.0L158.1,520.4L160.6,517.9L163.1,515.6L165.6,513.5L168.2,511.6L170.7,509.6L173.2,507.6L175.4,505.3L177.5,502.9L179.3,500.3L180.9,497.5L182.3,494.7L183.6,491.8L184.9,489.0L185.7,487.3L185.2,487.4L184.9,487.3L177.2,478.0L172.9,478.4L170.8,479.5L165.8,476.6L165.8,474.9L163.8,468.4L157.0,466.7L152.1,469.8L149.1,469.1L146.8,465.4L146.0,462.6L145.6,457.8L145.6,457.7L140.7,456.2L134.6,457.3L132.1,460.4L123.8,462.4L123.1,460.3L117.0,450.4L113.2,448.9L110.9,453.9L103.1,462.1L100.3,462.3L99.5,464.4L104.4,473.2Z", "x": 133.1, "y": 498.8}, "r_alt": {"d": "M87.2,518.4L85.1,511.3L89.1,504.8L92.1,504.8L94.2,503.6L96.3,492.5L96.3,492.4L102.2,485.2L103.5,484.2L103.8,483.6L103.8,483.4L101.2,478.4L104.4,473.2L99.5,464.4L100.3,462.3L98.8,460.1L97.2,456.7L97.7,448.5L99.5,444.7L97.9,440.4L84.5,440.9L80.2,432.9L80.5,431.3L71.4,426.3L67.6,426.9L65.5,427.9L61.9,433.3L59.9,435.1L54.3,433.6L52.6,433.7L49.7,432.4L46.4,431.5L41.2,435.0L39.9,435.3L35.7,436.9L34.0,436.9L32.9,436.5L28.4,433.1L21.9,441.9L18.4,443.0L15.5,445.9L8.4,444.5L6.7,445.7L6.8,448.4L7.3,451.3L8.2,454.1L9.6,456.7L11.4,459.1L13.4,461.4L15.5,463.7L17.6,465.8L19.5,468.1L21.3,470.3L22.9,472.7L24.3,475.2L25.7,477.7L27.2,480.2L28.8,482.6L30.6,484.9L32.6,487.0L34.8,489.1L37.0,491.0L39.3,492.9L41.6,494.7L43.8,496.7L46.0,498.8L48.1,500.9L50.3,503.0L52.5,505.1L54.9,507.1L57.5,508.8L60.2,510.3L63.1,511.6L66.0,512.7L68.9,513.7L71.9,514.8L74.7,516.1L77.5,517.6L80.3,519.4L83.0,521.5L83.4,521.9Z", "x": 64.9, "y": 469.3}, "r_brit": {"d": "M45.4,343.8L47.2,343.8L53.7,354.7L51.1,360.9L56.4,365.8L57.0,368.2L68.0,369.5L74.6,369.0L74.6,371.7L75.4,374.5L74.0,382.2L74.7,384.0L78.3,384.9L86.4,393.8L87.2,393.7L89.9,384.0L90.2,383.7L101.1,389.3L102.1,382.8L102.3,382.3L105.0,377.9L114.2,379.6L114.2,379.6L124.8,377.6L128.5,378.7L131.4,377.5L132.0,368.6L130.0,365.2L129.6,363.7L123.0,361.2L119.8,357.7L119.8,348.9L120.7,348.1L126.9,346.4L127.0,346.3L129.5,334.9L128.1,333.0L127.6,331.8L128.0,330.4L128.5,322.3L130.1,319.2L125.2,313.9L121.8,315.0L118.5,315.9L115.2,316.8L112.0,317.7L108.9,318.7L105.8,319.7L102.7,320.9L99.8,322.1L96.9,323.3L94.0,324.4L91.1,325.3L88.2,325.9L85.2,326.3L82.2,326.5L79.0,326.6L75.8,326.6L72.6,326.8L69.4,327.3L66.4,328.0L63.5,329.2L60.8,330.7L58.2,332.4L55.8,334.2L53.4,336.1L51.0,338.0L48.6,339.7L46.1,341.4L43.5,343.0L42.7,343.5Z", "x": 93.9, "y": 351.4}, "r_punk": {"d": "M101.1,389.3L90.2,383.7L89.9,384.0L87.2,393.7L86.4,393.8L85.3,394.2L82.2,399.3L82.7,402.9L82.7,403.0L86.9,413.1L79.6,414.0L77.9,415.6L83.2,428.7L80.5,431.3L80.2,432.9L84.5,440.9L97.9,440.4L99.5,444.7L97.7,448.5L97.2,456.7L98.8,460.1L100.3,462.3L103.1,462.1L110.9,453.9L113.2,448.9L117.0,450.4L123.1,460.3L123.8,462.4L132.1,460.4L134.6,457.3L140.7,456.2L140.2,448.6L147.6,443.2L146.9,440.4L148.6,437.5L147.9,428.0L147.9,427.9L148.9,421.4L152.9,416.5L151.0,412.4L151.6,410.7L148.8,405.2L148.8,405.0L159.2,401.1L160.1,399.9L160.8,397.9L158.8,395.4L155.3,394.2L150.1,391.3L148.7,385.4L137.2,385.4L136.6,384.9L134.6,379.8L131.4,377.5L128.5,378.7L124.8,377.6L114.2,379.6L114.2,379.6L105.0,377.9L102.3,382.3L102.1,382.8Z", "x": 118.0, "y": 416.0}}, "top": 308.5, "bottom": 538.0, "cx": 112}, "metal": {"coast": "M385.1,405.0L385.8,403.3L386.6,401.5L387.2,399.7L387.7,397.9L388.1,396.0L388.4,394.1L388.7,392.2L389.0,390.2L389.4,388.2L389.7,386.2L389.9,384.1L390.1,382.0L390.1,379.9L389.8,377.9L389.3,375.9L388.4,374.0L387.3,372.3L386.0,370.7L384.6,369.2L383.1,367.7L381.7,366.2L380.3,364.7L379.0,363.2L377.8,361.6L376.5,359.9L375.3,358.3L373.9,356.8L372.4,355.4L370.8,354.1L369.0,353.0L367.1,352.0L365.1,351.1L363.1,350.4L361.1,349.6L359.2,348.9L357.2,348.2L355.3,347.5L353.3,346.9L351.4,346.3L349.3,345.9L347.2,345.7L345.1,345.7L343.0,345.8L340.8,346.0L338.8,346.2L336.7,346.4L334.8,346.5L332.9,346.4L331.1,346.1L329.3,345.7L327.5,345.1L325.6,344.6L323.8,344.2L321.9,343.9L320.0,343.8L318.1,344.0L316.2,344.3L314.4,344.7L312.6,345.3L310.8,345.9L309.0,346.6L307.3,347.2L305.6,347.9L303.9,348.6L302.3,349.4L300.7,350.4L299.3,351.6L297.9,352.9L296.7,354.3L295.5,355.7L294.4,357.1L293.3,358.4L292.1,359.6L290.8,360.5L289.4,361.3L287.9,361.9L286.4,362.4L284.7,362.9L283.1,363.5L281.5,364.1L280.0,364.9L278.6,365.8L277.3,366.8L275.9,367.8L274.6,368.8L273.2,369.8L271.8,370.8L270.2,371.7L268.5,372.6L266.8,373.5L265.1,374.5L263.4,375.6L261.8,376.8L260.3,378.0L258.9,379.3L257.6,380.7L256.2,382.1L254.7,383.6L253.1,385.0L251.4,386.5L249.6,388.0L247.7,389.5L245.9,391.2L244.2,392.9L242.8,394.8L241.7,396.7L240.9,398.7L240.5,400.8L240.4,402.9L240.6,405.0L240.9,407.1L241.4,409.1L241.9,411.2L242.5,413.2L243.1,415.2L243.8,417.1L244.6,419.1L245.5,420.9L246.7,422.7L248.0,424.5L249.4,426.1L250.8,427.7L252.2,429.3L253.5,430.8L254.7,432.4L255.8,434.1L256.7,435.7L257.5,437.5L258.4,439.2L259.3,440.9L260.4,442.5L261.6,444.0L263.1,445.4L264.8,446.6L266.5,447.6L268.4,448.6L270.2,449.5L272.0,450.5L273.7,451.5L275.3,452.5L276.9,453.5L278.4,454.6L280.0,455.6L281.7,456.5L283.4,457.4L285.2,458.1L287.0,458.7L288.9,459.3L290.7,459.8L292.5,460.4L294.2,461.1L296.0,461.8L297.7,462.5L299.4,463.3L301.2,464.0L303.0,464.5L304.9,464.8L306.8,464.9L308.8,464.7L310.7,464.2L312.7,463.6L314.6,462.9L316.4,462.2L318.2,461.6L320.0,461.1L321.7,460.8L323.5,460.6L325.2,460.4L326.9,460.3L328.6,460.2L330.4,460.0L332.1,459.8L333.8,459.6L335.5,459.3L337.3,459.2L339.1,459.1L341.0,459.1L342.9,459.2L345.0,459.4L347.1,459.5L349.2,459.6L351.3,459.5L353.3,459.2L355.2,458.6L356.9,457.8L358.5,456.9L360.0,455.7L361.5,454.5L362.9,453.3L364.3,452.1L365.8,450.9L367.3,449.8L368.9,448.7L370.5,447.6L372.0,446.5L373.4,445.2L374.7,443.8L375.8,442.3L376.8,440.8L377.7,439.1L378.5,437.5L379.4,435.8L380.2,434.2L381.0,432.6L381.9,431.0L382.7,429.4L383.4,427.7L384.0,426.0L384.3,424.2L384.4,422.4L384.3,420.5L384.0,418.7L383.6,416.9L383.3,415.1L383.1,413.3L383.1,411.7L383.3,410.0L383.7,408.4L384.4,406.7Z", "terr": {"r_metal": {"d": "M315.9,412.4L314.0,416.2L314.1,416.9L310.7,423.0L307.4,422.7L305.7,424.2L304.1,425.2L303.1,427.6L303.5,429.4L300.4,432.8L300.3,433.6L303.0,436.1L300.6,437.7L299.4,439.2L299.6,440.8L300.9,443.1L297.5,445.1L292.9,444.9L292.0,449.4L291.3,450.2L290.7,451.7L290.5,452.1L292.2,455.8L290.8,459.9L292.5,460.4L294.2,461.1L296.0,461.8L297.7,462.5L299.4,463.3L301.2,464.0L303.0,464.5L304.9,464.8L306.8,464.9L308.8,464.7L310.7,464.2L312.7,463.6L314.6,462.9L316.4,462.2L318.2,461.6L320.0,461.1L321.7,460.8L323.5,460.6L325.2,460.4L326.9,460.3L328.6,460.2L330.4,460.0L332.1,459.8L333.8,459.6L335.5,459.3L337.3,459.2L339.1,459.1L341.0,459.1L342.9,459.2L345.0,459.4L347.1,459.5L349.2,459.6L351.3,459.5L353.3,459.2L355.2,458.6L356.9,457.8L358.5,456.9L360.0,455.7L361.5,454.5L362.9,453.3L364.3,452.1L365.8,450.9L367.3,449.8L368.9,448.7L370.5,447.6L372.0,446.5L373.4,445.2L374.7,443.8L375.8,442.3L376.8,440.8L377.7,439.1L378.5,437.5L379.4,435.8L380.2,434.2L381.0,432.6L381.9,431.0L382.7,429.4L383.4,427.7L384.0,426.0L384.3,424.2L384.4,422.4L384.3,420.5L384.0,418.7L383.6,416.9L383.3,415.1L383.1,413.3L383.1,411.7L383.1,411.4L381.2,411.3L375.9,414.7L372.5,412.3L371.8,412.1L370.1,405.0L360.6,410.0L360.4,410.3L359.9,411.3L351.1,407.8L350.4,405.0L349.8,404.8L345.8,404.5L344.2,405.5L338.2,405.0L337.1,405.6L336.7,405.4L336.2,405.1L335.3,402.0L332.4,397.0L329.1,400.7L325.8,401.2L324.9,400.5L323.7,396.9L323.5,396.8L321.9,396.4L319.5,395.5L317.3,396.1L314.2,400.1L316.0,402.3L317.0,406.4L315.3,410.9Z", "x": 336.7, "y": 432.4}, "r_nu": {"d": "M306.5,350.1L303.0,354.2L303.5,356.4L301.5,362.7L304.0,363.7L305.2,364.5L308.4,365.2L309.2,371.7L308.3,373.1L309.1,375.1L308.1,380.2L309.3,382.8L311.8,385.5L312.7,385.5L313.3,385.8L315.2,392.1L315.6,392.5L317.3,396.1L319.5,395.5L321.9,396.4L323.5,396.8L323.7,396.9L324.9,400.5L325.8,401.2L329.1,400.7L332.4,397.0L335.3,402.0L336.2,405.1L336.7,405.4L337.1,405.6L338.2,405.0L344.2,405.5L345.8,404.5L349.8,404.8L350.4,405.0L351.1,407.8L359.9,411.3L360.4,410.3L360.6,410.0L370.1,405.0L371.8,412.1L372.5,412.3L375.9,414.7L381.2,411.3L383.1,411.4L383.3,410.0L383.7,408.4L384.4,406.7L385.1,405.0L385.8,403.3L386.6,401.5L387.2,399.7L387.7,397.9L388.1,396.0L388.4,394.1L388.7,392.2L389.0,390.2L389.4,388.2L389.7,386.2L389.9,384.1L390.1,382.0L390.1,379.9L389.8,377.9L389.3,375.9L388.4,374.0L387.3,372.3L386.0,370.7L384.6,369.2L383.1,367.7L381.7,366.2L380.3,364.7L379.0,363.2L377.8,361.6L376.5,359.9L375.3,358.3L373.9,356.8L372.4,355.4L370.8,354.1L369.0,353.0L367.1,352.0L365.1,351.1L363.1,350.4L361.1,349.6L359.2,348.9L357.2,348.2L355.3,347.5L353.3,346.9L351.4,346.3L349.3,345.9L347.2,345.7L345.1,345.7L343.0,345.8L340.8,346.0L338.8,346.2L336.7,346.4L334.8,346.5L332.9,346.4L331.1,346.1L329.3,345.7L327.5,345.1L325.6,344.6L323.8,344.2L321.9,343.9L320.0,343.8L318.1,344.0L316.2,344.3L314.4,344.7L312.6,345.3L310.8,345.9L309.0,346.6L307.3,347.2L305.6,347.9L304.6,348.3Z", "x": 351.7, "y": 376.1}, "r_heavy": {"d": "M292.2,455.8L290.5,452.1L290.7,451.7L291.3,450.2L292.0,449.4L292.9,444.9L297.5,445.1L300.9,443.1L299.6,440.8L299.4,439.2L300.6,437.7L303.0,436.1L300.3,433.6L300.4,432.8L303.5,429.4L303.1,427.6L304.1,425.2L305.7,424.2L307.4,422.7L310.7,423.0L314.1,416.9L314.0,416.2L315.9,412.4L315.3,410.9L317.0,406.4L316.0,402.3L314.2,400.1L317.3,396.1L315.6,392.5L315.2,392.1L313.3,385.8L312.7,385.5L311.8,385.5L309.3,382.8L308.1,380.2L309.1,375.1L308.3,373.1L309.2,371.7L308.4,365.2L305.2,364.5L304.0,363.7L301.5,362.7L303.5,356.4L303.0,354.2L306.5,350.1L304.6,348.3L303.9,348.6L302.3,349.4L300.7,350.4L299.3,351.6L297.9,352.9L296.7,354.3L295.5,355.7L294.4,357.1L293.3,358.4L292.1,359.6L290.8,360.5L289.4,361.3L287.9,361.9L286.4,362.4L284.7,362.9L283.1,363.5L281.5,364.1L280.0,364.9L278.6,365.8L277.3,366.8L275.9,367.8L274.6,368.8L273.2,369.8L271.8,370.8L270.2,371.7L268.5,372.6L266.8,373.5L265.1,374.5L263.4,375.6L261.8,376.8L260.3,378.0L258.9,379.3L257.6,380.7L256.2,382.1L254.7,383.6L253.1,385.0L251.4,386.5L249.6,388.0L247.7,389.5L245.9,391.2L244.2,392.9L242.8,394.8L241.7,396.7L240.9,398.7L240.5,400.8L240.4,402.9L240.6,405.0L240.9,407.1L241.4,409.1L241.9,411.2L242.5,413.2L243.1,415.2L243.8,417.1L244.6,419.1L245.5,420.9L246.7,422.7L248.0,424.5L249.4,426.1L250.8,427.7L252.2,429.3L253.5,430.8L254.7,432.4L255.8,434.1L256.7,435.7L257.5,437.5L258.4,439.2L259.3,440.9L260.4,442.5L261.6,444.0L263.1,445.4L264.8,446.6L266.5,447.6L268.4,448.6L270.2,449.5L272.0,450.5L273.7,451.5L275.3,452.5L276.9,453.5L278.4,454.6L280.0,455.6L281.7,456.5L283.4,457.4L285.2,458.1L287.0,458.7L288.9,459.3L290.7,459.8L290.8,459.9Z", "x": 276.4, "y": 407.8}}, "top": 343.8, "bottom": 464.9, "cx": 320}, "rap": {"coast": "M357.8,600.0L357.9,598.5L358.1,596.9L358.2,595.4L358.2,593.9L358.0,592.3L357.6,590.8L357.0,589.4L356.1,588.0L355.2,586.7L354.2,585.4L353.2,584.1L352.3,582.8L351.5,581.6L350.8,580.3L350.1,578.9L349.5,577.6L348.9,576.3L348.2,575.0L347.3,573.7L346.4,572.6L345.4,571.4L344.4,570.3L343.4,569.2L342.5,568.1L341.5,566.9L340.7,565.6L339.9,564.4L339.0,563.1L338.1,561.8L337.1,560.6L335.9,559.6L334.6,558.7L333.2,558.0L331.7,557.4L330.2,556.8L328.7,556.2L327.3,555.6L325.9,554.8L324.6,553.9L323.4,552.8L322.2,551.6L321.0,550.3L319.8,548.9L318.5,547.6L317.2,546.3L315.7,545.0L314.2,543.9L312.6,542.7L311.0,541.6L309.3,540.4L307.6,539.2L305.8,538.0L303.9,536.8L302.0,535.7L300.0,534.8L298.0,534.1L295.9,533.7L293.8,533.6L291.7,533.7L289.7,534.1L287.7,534.7L285.8,535.4L283.8,536.1L281.9,536.8L280.0,537.4L278.1,538.0L276.2,538.5L274.3,539.2L272.4,539.9L270.6,540.8L268.9,541.8L267.3,543.1L265.9,544.4L264.5,545.8L263.2,547.3L261.9,548.7L260.7,550.2L259.4,551.6L258.2,553.0L257.1,554.4L256.0,555.9L255.1,557.5L254.3,559.1L253.7,560.9L253.2,562.7L252.8,564.5L252.4,566.3L252.1,568.0L251.6,569.5L250.9,571.0L250.1,572.3L249.1,573.6L248.1,574.8L246.9,576.0L245.8,577.2L244.8,578.5L243.8,579.9L243.1,581.3L242.4,582.8L241.9,584.3L241.4,585.8L241.0,587.4L240.5,588.9L240.1,590.5L239.7,592.0L239.4,593.6L239.3,595.2L239.3,596.8L239.5,598.4L240.0,600.0L240.7,601.6L241.5,603.1L242.3,604.6L243.0,606.0L243.7,607.4L244.2,608.9L244.5,610.4L244.7,611.8L244.8,613.4L244.9,614.9L245.1,616.4L245.4,617.9L245.8,619.4L246.5,620.8L247.2,622.2L248.0,623.5L248.9,624.8L249.7,626.2L250.4,627.5L251.1,628.9L251.8,630.3L252.6,631.7L253.3,633.1L254.2,634.4L255.2,635.7L256.3,636.9L257.5,638.0L258.7,639.1L259.9,640.2L261.1,641.3L262.2,642.5L263.2,643.9L264.2,645.4L265.1,646.9L266.1,648.5L267.2,650.0L268.5,651.4L269.8,652.6L271.4,653.6L273.0,654.3L274.8,654.9L276.6,655.3L278.4,655.6L280.3,655.9L282.1,656.1L283.9,656.3L285.7,656.4L287.5,656.6L289.4,656.6L291.2,656.5L293.0,656.3L294.8,655.9L296.6,655.5L298.3,655.0L300.0,654.6L301.7,654.3L303.4,654.2L305.1,654.3L306.8,654.5L308.6,654.8L310.4,655.2L312.2,655.5L314.1,655.8L316.0,655.8L317.8,655.7L319.6,655.5L321.4,655.1L323.1,654.6L324.9,654.1L326.6,653.6L328.4,653.2L330.3,652.8L332.2,652.4L334.1,652.0L336.0,651.6L337.9,651.0L339.7,650.3L341.4,649.4L343.1,648.4L344.7,647.4L346.2,646.4L347.8,645.3L349.5,644.3L351.2,643.2L352.9,642.2L354.6,641.1L356.2,639.9L357.7,638.6L358.9,637.1L359.9,635.4L360.6,633.6L361.0,631.7L361.2,629.7L361.1,627.7L361.0,625.6L360.9,623.7L360.8,621.8L360.7,619.9L360.6,618.1L360.5,616.3L360.4,614.6L360.2,612.9L359.9,611.2L359.5,609.5L359.0,607.8L358.6,606.2L358.2,604.6L357.9,603.0L357.8,601.5Z", "terr": {"rap_old": {"d": "M253.9,632.3L254.2,631.9L256.1,626.9L261.2,625.3L262.9,625.2L263.4,625.4L265.7,624.8L271.2,617.2L276.5,618.6L277.2,617.9L278.8,613.0L284.5,614.2L286.5,611.6L286.6,611.6L292.7,607.0L295.0,607.7L296.4,606.6L294.9,599.4L296.8,599.2L300.9,596.4L301.8,592.3L306.1,593.4L309.2,591.1L310.9,590.5L313.0,591.0L315.6,588.8L313.6,582.9L321.5,582.6L322.4,581.8L322.4,581.3L322.3,580.6L322.6,577.9L323.7,576.3L324.0,575.4L326.9,572.6L328.6,573.6L332.6,576.6L335.5,575.9L336.7,570.9L336.9,570.7L337.1,569.8L337.1,566.9L340.6,565.5L339.9,564.4L339.0,563.1L338.1,561.8L337.1,560.6L335.9,559.6L334.6,558.7L333.2,558.0L331.7,557.4L330.2,556.8L328.7,556.2L327.3,555.6L325.9,554.8L324.6,553.9L323.4,552.8L322.2,551.6L321.0,550.3L319.8,548.9L318.5,547.6L317.2,546.3L315.7,545.0L314.2,543.9L312.6,542.7L311.0,541.6L309.3,540.4L307.6,539.2L305.8,538.0L303.9,536.8L302.0,535.7L300.0,534.8L298.0,534.1L295.9,533.7L293.8,533.6L291.7,533.7L289.7,534.1L287.7,534.7L285.8,535.4L283.8,536.1L281.9,536.8L280.0,537.4L278.1,538.0L276.2,538.5L274.3,539.2L272.4,539.9L270.6,540.8L268.9,541.8L267.3,543.1L265.9,544.4L264.5,545.8L263.2,547.3L261.9,548.7L260.7,550.2L259.4,551.6L258.2,553.0L257.1,554.4L256.0,555.9L255.1,557.5L254.3,559.1L253.7,560.9L253.2,562.7L252.8,564.5L252.4,566.3L252.1,568.0L251.6,569.5L250.9,571.0L250.1,572.3L249.1,573.6L248.1,574.8L246.9,576.0L245.8,577.2L244.8,578.5L243.8,579.9L243.1,581.3L242.4,582.8L241.9,584.3L241.4,585.8L241.0,587.4L240.5,588.9L240.1,590.5L239.7,592.0L239.4,593.6L239.3,595.2L239.3,596.8L239.5,598.4L240.0,600.0L240.7,601.6L241.5,603.1L242.3,604.6L243.0,606.0L243.7,607.4L244.2,608.9L244.5,610.4L244.7,611.8L244.8,613.4L244.9,614.9L245.1,616.4L245.4,617.9L245.8,619.4L246.5,620.8L247.2,622.2L248.0,623.5L248.9,624.8L249.7,626.2L250.4,627.5L251.1,628.9L251.8,630.3L252.6,631.7L253.3,633.1L253.7,633.6Z", "x": 286.0, "y": 567.0}, "rap_new": {"d": "M253.9,632.3L253.7,633.6L254.2,634.4L255.2,635.7L256.3,636.9L257.5,638.0L258.7,639.1L259.9,640.2L261.1,641.3L262.2,642.5L263.2,643.9L264.2,645.4L265.1,646.9L266.1,648.5L267.2,650.0L268.5,651.4L269.8,652.6L271.4,653.6L273.0,654.3L274.8,654.9L276.6,655.3L278.4,655.6L280.3,655.9L282.1,656.1L283.9,656.3L285.7,656.4L287.5,656.6L289.4,656.6L291.2,656.5L293.0,656.3L294.8,655.9L296.6,655.5L298.3,655.0L300.0,654.6L301.7,654.3L303.4,654.2L305.1,654.3L306.8,654.5L308.6,654.8L310.4,655.2L312.2,655.5L314.1,655.8L316.0,655.8L317.8,655.7L319.6,655.5L321.4,655.1L323.1,654.6L324.9,654.1L326.6,653.6L328.4,653.2L330.3,652.8L332.2,652.4L334.1,652.0L336.0,651.6L337.9,651.0L339.7,650.3L341.4,649.4L343.1,648.4L344.7,647.4L346.2,646.4L347.8,645.3L349.5,644.3L351.2,643.2L352.9,642.2L354.6,641.1L356.2,639.9L357.7,638.6L358.9,637.1L359.9,635.4L360.6,633.6L361.0,631.7L361.2,629.7L361.1,627.7L361.0,625.6L360.9,623.7L360.8,621.8L360.7,619.9L360.6,618.1L360.5,616.3L360.4,614.6L360.2,612.9L359.9,611.2L359.5,609.5L359.0,607.8L358.6,606.2L358.2,604.6L357.9,603.0L357.8,601.5L357.8,600.0L357.9,598.5L358.1,596.9L358.2,595.4L358.2,593.9L358.0,592.3L357.6,590.8L357.0,589.4L356.1,588.0L355.2,586.7L354.2,585.4L353.2,584.1L352.3,582.8L351.5,581.6L350.8,580.3L350.1,578.9L349.5,577.6L348.9,576.3L348.2,575.0L347.3,573.7L346.4,572.6L345.4,571.4L344.4,570.3L343.4,569.2L342.5,568.1L341.5,566.9L340.7,565.6L340.6,565.5L337.1,566.9L337.1,569.8L336.9,570.7L336.7,570.9L335.5,575.9L332.6,576.6L328.6,573.6L326.9,572.6L324.0,575.4L323.7,576.3L322.6,577.9L322.3,580.6L322.4,581.3L322.4,581.8L321.5,582.6L313.6,582.9L315.6,588.8L313.0,591.0L310.9,590.5L309.2,591.1L306.1,593.4L301.8,592.3L300.9,596.4L296.8,599.2L294.9,599.4L296.4,606.6L295.0,607.7L292.7,607.0L286.6,611.6L286.5,611.6L284.5,614.2L278.8,613.0L277.2,617.9L276.5,618.6L271.2,617.2L265.7,624.8L263.4,625.4L262.9,625.2L261.2,625.3L256.1,626.9L254.2,631.9Z", "x": 326.5, "y": 620.5}}, "top": 533.6, "bottom": 656.6, "cx": 300}, "pop": {"coast": "M209.7,680.0L210.2,677.8L210.6,675.5L210.9,673.2L211.2,670.9L211.6,668.5L212.0,666.1L212.5,663.7L212.9,661.2L213.3,658.6L213.5,656.1L213.4,653.6L213.0,651.1L212.2,648.8L211.0,646.6L209.6,644.5L207.9,642.5L206.2,640.6L204.5,638.7L202.9,636.8L201.3,634.9L199.8,632.9L198.3,631.0L196.7,629.1L195.1,627.3L193.2,625.6L191.1,624.2L188.9,622.9L186.5,621.8L184.0,620.9L181.4,620.1L178.9,619.4L176.4,618.7L173.9,618.1L171.4,617.5L169.0,617.0L166.5,616.7L164.0,616.5L161.4,616.6L158.7,616.9L156.1,617.4L153.4,618.1L150.9,618.8L148.5,619.3L146.3,619.7L144.2,619.9L142.2,619.8L140.3,619.4L138.5,618.8L136.7,618.1L134.8,617.3L132.9,616.6L131.0,616.0L129.0,615.5L127.0,615.1L125.0,614.8L123.0,614.5L120.9,614.2L118.8,613.8L116.7,613.4L114.5,612.9L112.3,612.5L110.1,612.3L107.9,612.3L105.7,612.5L103.6,612.9L101.5,613.6L99.5,614.4L97.6,615.2L95.6,616.0L93.6,616.7L91.4,617.2L89.2,617.6L86.8,617.8L84.4,618.1L81.9,618.4L79.5,618.8L77.1,619.4L74.9,620.2L72.8,621.3L70.8,622.5L68.9,623.8L67.1,625.2L65.2,626.6L63.4,628.0L61.4,629.3L59.5,630.7L57.6,632.2L55.7,633.7L54.0,635.3L52.4,637.1L50.9,638.9L49.6,640.8L48.4,642.8L47.2,644.8L45.8,646.7L44.3,648.6L42.7,650.5L40.8,652.4L38.9,654.2L36.9,656.2L35.0,658.2L33.3,660.4L32.0,662.7L31.0,665.0L30.4,667.5L30.2,670.0L30.2,672.5L30.4,675.0L30.8,677.5L31.3,680.0L31.8,682.4L32.5,684.9L33.3,687.2L34.2,689.6L35.4,691.8L36.9,694.0L38.6,696.1L40.5,698.1L42.4,700.0L44.3,701.8L46.2,703.6L47.8,705.3L49.2,707.1L50.5,709.0L51.6,710.8L52.6,712.7L53.8,714.6L55.0,716.4L56.4,718.0L58.1,719.6L59.9,721.0L61.8,722.3L63.7,723.5L65.7,724.6L67.5,725.9L69.2,727.1L70.8,728.5L72.2,729.9L73.7,731.4L75.2,732.9L76.7,734.4L78.3,735.7L79.9,737.1L81.7,738.3L83.4,739.5L85.2,740.8L86.8,742.2L88.5,743.6L90.1,745.3L91.7,747.0L93.4,748.7L95.2,750.4L97.1,751.9L99.2,753.2L101.4,754.1L103.7,754.7L106.1,754.9L108.5,754.8L111.0,754.5L113.4,754.1L115.8,753.7L118.2,753.3L120.5,753.0L122.7,752.7L125.0,752.4L127.2,752.1L129.5,751.6L131.6,751.0L133.8,750.3L135.9,749.6L137.9,748.8L140.0,748.1L142.1,747.5L144.2,747.1L146.3,746.8L148.6,746.7L150.8,746.6L153.1,746.5L155.4,746.3L157.7,745.8L159.8,745.1L161.8,744.2L163.7,743.0L165.5,741.7L167.2,740.4L168.9,739.1L170.7,737.9L172.6,736.8L174.6,735.8L176.7,734.8L178.8,733.9L180.9,732.9L182.9,731.8L184.9,730.6L186.7,729.2L188.4,727.7L190.1,726.2L191.8,724.6L193.4,723.0L195.1,721.5L196.9,719.9L198.7,718.3L200.4,716.6L202.0,714.8L203.4,712.9L204.5,710.9L205.2,708.7L205.6,706.5L205.8,704.1L205.7,701.8L205.6,699.5L205.5,697.2L205.6,695.0L205.9,692.9L206.4,690.8L207.0,688.7L207.7,686.5L208.5,684.4L209.1,682.2Z", "terr": {"p_legends": {"d": "M58.1,711.8L60.1,714.2L65.4,714.7L70.1,711.9L70.6,711.3L71.1,711.1L73.4,702.0L73.4,701.9L77.7,701.0L80.2,695.9L90.5,698.0L90.7,698.2L96.0,697.2L96.7,697.2L100.8,691.6L99.9,689.7L104.4,683.8L105.2,684.2L110.4,684.6L111.4,681.8L114.0,679.4L116.0,672.2L118.5,672.2L119.1,672.0L119.7,671.8L124.6,666.6L128.4,665.9L128.8,665.6L131.4,656.6L129.7,654.3L125.6,652.4L126.4,647.1L124.7,643.3L125.1,643.0L128.8,636.0L128.4,635.2L129.8,632.1L132.1,630.5L132.2,626.7L132.7,626.0L133.2,621.4L133.4,620.8L133.6,620.6L133.6,616.9L132.9,616.6L131.0,616.0L129.0,615.5L127.0,615.1L125.0,614.8L123.0,614.5L120.9,614.2L118.8,613.8L116.7,613.4L114.5,612.9L112.3,612.5L110.1,612.3L107.9,612.3L105.7,612.5L103.6,612.9L101.5,613.6L99.5,614.4L97.6,615.2L95.6,616.0L93.6,616.7L91.4,617.2L89.2,617.6L86.8,617.8L84.4,618.1L81.9,618.4L79.5,618.8L77.1,619.4L74.9,620.2L72.8,621.3L70.8,622.5L68.9,623.8L67.1,625.2L65.2,626.6L63.4,628.0L61.4,629.3L59.5,630.7L57.6,632.2L55.7,633.7L54.0,635.3L52.4,637.1L50.9,638.9L49.6,640.8L48.4,642.8L47.2,644.8L45.8,646.7L44.3,648.6L42.7,650.5L40.8,652.4L38.9,654.2L36.9,656.2L35.0,658.2L33.3,660.4L32.0,662.7L31.0,665.0L30.4,667.5L30.2,670.0L30.2,672.5L30.4,675.0L30.8,677.5L31.3,680.0L31.8,682.4L32.5,684.9L33.3,687.2L34.2,689.6L35.4,691.8L36.9,694.0L38.6,696.1L40.5,698.1L42.4,700.0L44.3,701.8L46.2,703.6L47.8,705.3L49.2,707.1L50.5,709.0L51.6,710.8L52.6,712.7L53.4,714.1Z", "x": 78.7, "y": 660.3}, "p_now": {"d": "M133.6,620.6L133.4,620.8L133.2,621.4L132.7,626.0L132.2,626.7L132.1,630.5L129.8,632.1L128.4,635.2L128.8,636.0L125.1,643.0L124.7,643.3L126.4,647.1L125.6,652.4L129.7,654.3L131.4,656.6L128.8,665.6L128.4,665.9L124.6,666.6L119.7,671.8L127.8,676.9L129.7,683.9L132.6,684.6L133.8,684.0L139.9,683.3L140.1,684.6L138.5,696.7L138.5,696.8L138.7,697.0L145.1,696.6L147.7,698.7L152.9,698.4L154.6,698.2L156.4,703.7L156.9,703.8L164.1,708.5L164.6,708.9L161.3,713.6L165.4,720.8L164.9,723.0L165.2,725.2L168.2,725.8L174.5,719.5L177.7,719.8L172.3,726.1L177.4,728.0L179.8,731.6L179.7,732.4L181.0,732.8L182.9,731.8L184.9,730.6L186.7,729.2L188.4,727.7L190.1,726.2L191.8,724.6L193.4,723.0L195.1,721.5L196.9,719.9L198.7,718.3L200.4,716.6L202.0,714.8L203.4,712.9L204.5,710.9L205.2,708.7L205.6,706.5L205.8,704.1L205.7,701.8L205.6,699.5L205.5,697.2L205.6,695.0L205.9,692.9L206.4,690.8L207.0,688.7L207.7,686.5L208.5,684.4L209.1,682.2L209.7,680.0L210.2,677.8L210.6,675.5L210.9,673.2L211.2,670.9L211.6,668.5L212.0,666.1L212.5,663.7L212.9,661.2L213.3,658.6L213.5,656.1L213.4,653.6L213.0,651.1L212.2,648.8L211.0,646.6L209.6,644.5L207.9,642.5L206.2,640.6L204.5,638.7L202.9,636.8L201.3,634.9L199.8,632.9L198.3,631.0L196.7,629.1L195.1,627.3L193.2,625.6L191.1,624.2L188.9,622.9L186.5,621.8L184.0,620.9L181.4,620.1L178.9,619.4L176.4,618.7L173.9,618.1L171.4,617.5L169.0,617.0L166.5,616.7L164.0,616.5L161.4,616.6L158.7,616.9L156.1,617.4L153.4,618.1L150.9,618.8L148.5,619.3L146.3,619.7L144.2,619.9L142.2,619.8L140.3,619.4L138.5,618.8L136.7,618.1L134.8,617.3L133.6,616.9Z", "x": 172.3, "y": 661.3}, "p_dance": {"d": "M179.7,732.4L179.8,731.6L177.4,728.0L172.3,726.1L177.7,719.8L174.5,719.5L168.2,725.8L165.2,725.2L164.9,723.0L165.4,720.8L161.3,713.6L164.6,708.9L164.1,708.5L156.9,703.8L156.4,703.7L154.6,698.2L152.9,698.4L147.7,698.7L145.1,696.6L138.7,697.0L138.5,696.8L138.5,696.7L140.1,684.6L139.9,683.3L133.8,684.0L132.6,684.6L129.7,683.9L127.8,676.9L119.7,671.8L119.1,672.0L118.5,672.2L116.0,672.2L114.0,679.4L111.4,681.8L110.4,684.6L105.2,684.2L104.4,683.8L99.9,689.7L100.8,691.6L96.7,697.2L96.0,697.2L90.7,698.2L90.5,698.0L80.2,695.9L77.7,701.0L73.4,701.9L73.4,702.0L71.1,711.1L70.6,711.3L70.1,711.9L65.4,714.7L60.1,714.2L58.1,711.8L53.4,714.1L53.8,714.6L55.0,716.4L56.4,718.0L58.1,719.6L59.9,721.0L61.8,722.3L63.7,723.5L65.7,724.6L67.5,725.9L69.2,727.1L70.8,728.5L72.2,729.9L73.7,731.4L75.2,732.9L76.7,734.4L78.3,735.7L79.9,737.1L81.7,738.3L83.4,739.5L85.2,740.8L86.8,742.2L88.5,743.6L90.1,745.3L91.7,747.0L93.4,748.7L95.2,750.4L97.1,751.9L99.2,753.2L101.4,754.1L103.7,754.7L106.1,754.9L108.5,754.8L111.0,754.5L113.4,754.1L115.8,753.7L118.2,753.3L120.5,753.0L122.7,752.7L125.0,752.4L127.2,752.1L129.5,751.6L131.6,751.0L133.8,750.3L135.9,749.6L137.9,748.8L140.0,748.1L142.1,747.5L144.2,747.1L146.3,746.8L148.6,746.7L150.8,746.6L153.1,746.5L155.4,746.3L157.7,745.8L159.8,745.1L161.8,744.2L163.7,743.0L165.5,741.7L167.2,740.4L168.9,739.1L170.7,737.9L172.6,736.8L174.6,735.8L176.7,734.8L178.8,733.9L180.9,732.9L181.0,732.8Z", "x": 118.0, "y": 721.1}}, "top": 612.3, "bottom": 754.9, "cx": 125}, "pls": {"coast": "M351.7,738.0L351.5,737.2L351.3,736.5L351.2,735.7L351.0,734.9L350.8,734.2L350.5,733.5L350.3,732.7L350.0,732.0L349.7,731.3L349.5,730.6L349.4,729.8L349.3,729.0L349.2,728.2L349.2,727.4L349.1,726.6L349.0,725.8L348.7,725.0L348.4,724.3L348.0,723.6L347.6,722.9L347.1,722.2L346.6,721.5L346.2,720.8L345.8,720.1L345.5,719.2L345.2,718.4L345.0,717.4L344.7,716.5L344.4,715.6L344.0,714.6L343.5,713.8L343.0,713.0L342.4,712.2L341.7,711.5L341.0,710.8L340.2,710.2L339.5,709.5L338.7,708.9L337.9,708.3L337.0,707.7L336.1,707.3L335.2,706.9L334.2,706.6L333.1,706.5L332.1,706.4L331.0,706.5L329.9,706.6L328.9,706.7L327.9,706.8L326.9,706.8L325.9,706.7L324.9,706.6L324.0,706.4L323.0,706.2L322.0,706.1L321.0,706.0L320.0,706.0L319.0,706.0L318.0,706.2L317.1,706.3L316.1,706.5L315.1,706.8L314.2,707.0L313.2,707.2L312.2,707.4L311.3,707.7L310.4,708.0L309.5,708.4L308.7,709.0L307.9,709.6L307.2,710.3L306.5,711.0L305.9,711.8L305.3,712.5L304.7,713.2L304.1,713.9L303.4,714.5L302.8,715.1L302.1,715.6L301.5,716.2L300.9,716.8L300.3,717.5L299.9,718.2L299.6,719.0L299.3,719.9L299.1,720.8L298.9,721.6L298.8,722.5L298.6,723.3L298.4,724.1L298.3,724.8L298.1,725.6L297.9,726.3L297.8,727.1L297.8,727.8L297.8,728.6L297.8,729.3L297.8,730.0L297.7,730.7L297.6,731.4L297.3,732.0L297.0,732.6L296.5,733.2L295.8,733.8L295.2,734.5L294.5,735.1L293.8,735.8L293.2,736.5L292.7,737.2L292.3,738.0L291.9,738.8L291.6,739.6L291.4,740.4L291.2,741.3L290.9,742.1L290.7,743.0L290.5,743.9L290.3,744.8L290.2,745.7L290.2,746.6L290.3,747.5L290.4,748.4L290.7,749.2L291.0,750.0L291.4,750.9L291.7,751.7L292.0,752.5L292.3,753.4L292.6,754.3L292.9,755.2L293.1,756.1L293.5,757.0L294.0,757.9L294.5,758.7L295.2,759.3L296.0,759.9L296.9,760.5L297.8,761.0L298.7,761.4L299.6,761.8L300.4,762.3L301.3,762.7L302.1,763.2L302.9,763.7L303.7,764.1L304.6,764.6L305.5,764.9L306.4,765.3L307.3,765.6L308.2,765.9L309.1,766.2L309.9,766.5L310.8,766.9L311.6,767.4L312.5,767.9L313.3,768.4L314.2,768.9L315.1,769.4L316.0,769.7L317.0,769.9L318.0,770.0L319.0,769.9L320.0,769.7L321.0,769.5L322.0,769.2L323.0,768.9L323.9,768.6L324.8,768.3L325.8,768.1L326.7,767.8L327.5,767.5L328.4,767.1L329.3,766.7L330.1,766.3L330.9,765.8L331.6,765.3L332.4,764.8L333.1,764.3L333.9,763.9L334.7,763.6L335.5,763.3L336.4,763.0L337.2,762.7L338.0,762.4L338.7,762.0L339.4,761.5L340.1,760.9L340.7,760.3L341.2,759.6L341.7,758.9L342.2,758.3L342.8,757.7L343.4,757.1L344.0,756.6L344.7,756.1L345.5,755.6L346.2,755.2L346.9,754.6L347.6,754.1L348.2,753.5L348.8,752.9L349.3,752.2L349.9,751.5L350.4,750.9L351.0,750.2L351.6,749.5L352.2,748.8L352.8,748.1L353.2,747.3L353.6,746.5L353.8,745.7L353.9,744.8L353.8,743.9L353.6,743.0L353.2,742.1L352.9,741.3L352.5,740.4L352.2,739.6L351.9,738.8Z", "terr": {"pls": {"d": "M351.7,738.0L351.5,737.2L351.3,736.5L351.2,735.7L351.0,734.9L350.8,734.2L350.5,733.5L350.3,732.7L350.0,732.0L349.7,731.3L349.5,730.6L349.4,729.8L349.3,729.0L349.2,728.2L349.2,727.4L349.1,726.6L349.0,725.8L348.7,725.0L348.4,724.3L348.0,723.6L347.6,722.9L347.1,722.2L346.6,721.5L346.2,720.8L345.8,720.1L345.5,719.2L345.2,718.4L345.0,717.4L344.7,716.5L344.4,715.6L344.0,714.6L343.5,713.8L343.0,713.0L342.4,712.2L341.7,711.5L341.0,710.8L340.2,710.2L339.5,709.5L338.7,708.9L337.9,708.3L337.0,707.7L336.1,707.3L335.2,706.9L334.2,706.6L333.1,706.5L332.1,706.4L331.0,706.5L329.9,706.6L328.9,706.7L327.9,706.8L326.9,706.8L325.9,706.7L324.9,706.6L324.0,706.4L323.0,706.2L322.0,706.1L321.0,706.0L320.0,706.0L319.0,706.0L318.0,706.2L317.1,706.3L316.1,706.5L315.1,706.8L314.2,707.0L313.2,707.2L312.2,707.4L311.3,707.7L310.4,708.0L309.5,708.4L308.7,709.0L307.9,709.6L307.2,710.3L306.5,711.0L305.9,711.8L305.3,712.5L304.7,713.2L304.1,713.9L303.4,714.5L302.8,715.1L302.1,715.6L301.5,716.2L300.9,716.8L300.3,717.5L299.9,718.2L299.6,719.0L299.3,719.9L299.1,720.8L298.9,721.6L298.8,722.5L298.6,723.3L298.4,724.1L298.3,724.8L298.1,725.6L297.9,726.3L297.8,727.1L297.8,727.8L297.8,728.6L297.8,729.3L297.8,730.0L297.7,730.7L297.6,731.4L297.3,732.0L297.0,732.6L296.5,733.2L295.8,733.8L295.2,734.5L294.5,735.1L293.8,735.8L293.2,736.5L292.7,737.2L292.3,738.0L291.9,738.8L291.6,739.6L291.4,740.4L291.2,741.3L290.9,742.1L290.7,743.0L290.5,743.9L290.3,744.8L290.2,745.7L290.2,746.6L290.3,747.5L290.4,748.4L290.7,749.2L291.0,750.0L291.4,750.9L291.7,751.7L292.0,752.5L292.3,753.4L292.6,754.3L292.9,755.2L293.1,756.1L293.5,757.0L294.0,757.9L294.5,758.7L295.2,759.3L296.0,759.9L296.9,760.5L297.8,761.0L298.7,761.4L299.6,761.8L300.4,762.3L301.3,762.7L302.1,763.2L302.9,763.7L303.7,764.1L304.6,764.6L305.5,764.9L306.4,765.3L307.3,765.6L308.2,765.9L309.1,766.2L309.9,766.5L310.8,766.9L311.6,767.4L312.5,767.9L313.3,768.4L314.2,768.9L315.1,769.4L316.0,769.7L317.0,769.9L318.0,770.0L319.0,769.9L320.0,769.7L321.0,769.5L322.0,769.2L323.0,768.9L323.9,768.6L324.8,768.3L325.8,768.1L326.7,767.8L327.5,767.5L328.4,767.1L329.3,766.7L330.1,766.3L330.9,765.8L331.6,765.3L332.4,764.8L333.1,764.3L333.9,763.9L334.7,763.6L335.5,763.3L336.4,763.0L337.2,762.7L338.0,762.4L338.7,762.0L339.4,761.5L340.1,760.9L340.7,760.3L341.2,759.6L341.7,758.9L342.2,758.3L342.8,757.7L343.4,757.1L344.0,756.6L344.7,756.1L345.5,755.6L346.2,755.2L346.9,754.6L347.6,754.1L348.2,753.5L348.8,752.9L349.3,752.2L349.9,751.5L350.4,750.9L351.0,750.2L351.6,749.5L352.2,748.8L352.8,748.1L353.2,747.3L353.6,746.5L353.8,745.7L353.9,744.8L353.8,743.9L353.6,743.0L353.2,742.1L352.9,741.3L352.5,740.4L352.2,739.6L351.9,738.8Z", "x": 323.8, "y": 738.2}}, "top": 706.0, "bottom": 770.0, "cx": 322}, "islets": ["M51.2,170.0L52.1,168.8L52.6,167.5L53.2,166.1L53.8,164.4L53.5,162.8L52.3,161.8L51.0,160.9L49.8,160.0L48.4,159.4L47.2,158.6L46.0,157.5L44.6,156.9L43.0,157.0L41.5,157.2L40.0,157.3L38.6,157.8L37.3,158.5L36.1,158.9L35.0,159.8L34.4,161.1L33.7,162.0L32.6,162.5L31.5,162.9L30.2,163.5L28.7,164.0L27.8,165.0L27.7,166.3L27.6,167.6L27.4,168.8L27.5,170.0L28.0,171.2L28.2,172.3L28.8,173.4L29.7,174.2L30.0,175.3L29.8,176.8L29.9,178.4L30.5,179.8L31.2,181.1L32.4,182.1L34.0,182.4L35.5,182.7L36.9,183.4L38.4,183.6L40.0,183.4L41.5,183.3L43.0,182.8L44.2,182.0L45.5,181.3L46.9,180.9L47.9,180.0L48.4,178.6L48.6,177.1L48.6,175.7L48.2,174.4L48.2,173.4L49.1,172.7L49.9,171.9L50.4,171.0Z", "M128.0,22.0L128.0,21.2L127.9,20.5L127.6,19.7L126.9,19.2L126.3,18.6L126.0,18.0L125.6,17.4L125.0,16.9L124.3,16.5L123.5,16.3L122.6,16.6L121.8,17.0L121.1,17.0L120.6,17.1L120.0,17.3L119.5,17.2L118.9,17.1L118.3,17.1L117.6,17.0L116.6,16.6L115.6,16.4L114.7,16.6L113.9,17.0L113.3,17.5L113.0,18.3L112.8,19.1L112.4,19.7L112.0,20.4L112.1,21.2L112.1,22.0L112.3,22.7L112.6,23.4L113.0,24.1L113.2,24.8L113.6,25.4L114.4,25.7L115.3,25.9L116.0,26.1L116.6,26.3L117.2,26.5L117.5,27.1L118.0,27.7L118.6,28.0L119.3,28.1L120.0,28.4L120.7,28.4L121.4,28.3L122.2,28.2L122.9,27.9L123.3,27.2L123.6,26.6L124.2,26.2L124.7,25.9L125.3,25.6L126.2,25.3L127.0,24.9L127.3,24.2L127.6,23.5L127.9,22.8Z", "M395.0,300.0L394.7,299.1L394.0,298.2L392.9,297.6L392.1,297.1L391.7,296.4L391.1,295.9L390.4,295.6L389.8,295.1L389.3,294.5L388.7,294.1L388.2,293.4L387.7,292.4L386.9,291.8L385.9,291.7L385.0,291.6L384.0,291.5L383.1,291.6L382.0,291.5L380.7,291.1L379.5,291.2L378.5,291.8L377.6,292.4L376.7,293.2L376.2,294.1L375.9,295.2L375.7,296.2L376.0,297.3L376.9,298.4L377.6,299.3L377.9,300.0L378.1,300.7L378.1,301.4L377.8,302.2L377.8,303.0L378.2,303.6L378.5,304.3L378.8,305.2L379.2,305.9L379.9,306.5L380.5,307.2L381.3,307.5L382.3,307.6L383.2,307.9L384.0,308.5L385.0,309.0L386.1,309.2L387.2,309.4L388.2,309.0L389.0,308.2L389.7,307.5L390.6,307.0L391.3,306.4L391.8,305.6L392.4,304.9L392.9,304.2L393.2,303.3L393.7,302.6L394.6,301.9L395.1,301.0Z", "M33.8,560.0L33.3,559.2L33.1,558.4L33.0,557.6L32.5,556.9L31.9,556.3L31.4,555.7L30.7,555.3L30.1,554.8L29.8,554.0L29.5,552.9L28.8,552.2L27.9,551.9L26.9,551.6L26.0,551.7L25.0,552.0L24.1,552.1L23.2,552.0L22.3,552.4L21.5,552.8L20.6,553.1L19.7,553.3L18.7,553.6L17.5,553.8L16.1,554.1L15.4,554.9L15.2,556.0L15.0,557.0L15.1,558.1L15.4,559.1L15.6,560.0L15.7,560.9L16.3,561.7L17.2,562.3L17.7,563.0L18.1,563.7L18.7,564.2L19.2,564.8L19.7,565.4L20.6,565.6L21.6,565.5L22.2,565.7L22.8,566.2L23.4,566.7L24.1,567.5L25.0,568.4L26.0,568.9L27.1,569.0L28.3,569.3L29.6,569.4L30.7,569.0L31.6,568.4L32.4,567.6L32.7,566.4L32.6,565.1L32.9,564.2L33.4,563.4L33.6,562.6L33.8,561.7L34.0,560.9Z", "M236.7,560.0L236.5,559.4L236.2,558.8L236.0,558.2L236.0,557.5L235.8,556.9L235.6,556.3L235.6,555.4L235.6,554.3L235.2,553.4L234.6,552.7L233.8,552.1L232.9,551.9L231.9,551.9L230.9,551.7L230.0,551.3L229.0,551.3L228.0,551.5L227.1,551.8L226.3,552.3L225.7,553.1L225.1,553.8L224.5,554.4L224.3,555.3L224.5,556.3L224.5,557.1L224.6,557.8L224.6,558.4L224.2,558.9L223.3,559.4L222.8,560.0L222.6,560.7L222.4,561.5L222.3,562.3L222.5,563.1L222.7,563.9L222.9,564.7L223.6,565.3L224.5,565.6L225.2,566.0L225.9,566.6L226.6,567.0L227.3,567.6L228.1,568.3L229.0,568.4L230.0,568.0L230.9,567.8L231.8,567.6L232.5,567.2L233.3,566.8L234.1,566.5L234.7,566.0L235.1,565.2L235.8,564.8L236.6,564.4L237.2,563.8L237.7,563.1L238.0,562.4L237.7,561.5L237.1,560.7Z", "M391.4,640.0L391.0,639.4L390.3,639.0L389.8,638.6L389.7,638.1L389.7,637.5L389.6,636.9L389.6,636.2L389.5,635.4L389.1,634.8L388.7,634.1L388.3,633.2L387.7,632.5L386.8,632.3L385.9,632.2L385.0,632.4L384.2,633.0L383.5,633.4L382.7,633.5L381.9,633.7L381.3,634.1L380.7,634.6L380.1,635.0L379.8,635.7L379.5,636.3L379.0,636.8L378.7,637.4L378.8,638.1L378.9,638.8L378.9,639.4L379.0,640.0L378.9,640.6L378.5,641.3L378.3,642.0L378.6,642.6L379.0,643.2L379.4,643.7L380.0,644.1L380.7,644.4L381.1,644.9L381.7,645.2L382.5,645.3L383.1,645.4L383.6,645.9L384.3,646.3L385.0,646.8L385.9,647.5L386.8,647.7L387.6,647.4L388.4,647.0L389.1,646.6L389.8,646.0L390.3,645.4L390.8,644.8L391.1,644.1L391.1,643.2L391.1,642.5L391.3,641.9L391.5,641.3L391.4,640.6Z", "M237.9,770.0L238.1,769.2L238.0,768.4L238.2,767.6L238.4,766.5L238.4,765.5L238.3,764.5L238.0,763.3L237.2,762.7L235.9,762.5L234.8,762.4L233.8,762.1L232.8,762.1L231.9,761.9L231.0,761.5L230.0,761.4L229.1,761.7L228.1,761.7L227.0,761.5L226.0,761.7L225.1,762.1L224.2,762.7L223.7,763.6L223.6,764.7L223.4,765.6L222.9,766.2L222.5,766.9L222.3,767.7L221.9,768.4L221.8,769.2L222.1,770.0L222.2,770.8L222.0,771.6L222.2,772.3L222.7,773.0L223.1,773.7L223.5,774.3L224.1,774.9L224.3,775.8L224.4,777.1L224.8,778.3L225.6,779.2L226.5,779.9L227.6,780.3L228.8,780.2L230.0,780.1L231.1,780.0L232.2,779.4L233.0,778.4L233.6,777.5L234.2,776.7L234.6,775.9L235.2,775.4L236.1,775.0L236.6,774.4L236.8,773.6L236.9,772.8L237.1,772.1L237.1,771.4L237.3,770.7Z", "M48.0,290.0L47.8,289.2L47.4,288.6L46.7,288.0L46.2,287.4L46.1,286.8L45.8,286.1L45.2,285.7L44.7,285.2L44.3,284.6L43.7,284.2L43.0,283.8L42.4,283.3L41.6,283.2L40.7,283.6L40.0,284.1L39.4,284.5L38.8,285.0L38.3,285.2L37.7,285.2L37.0,285.3L36.5,285.6L36.0,285.9L35.2,286.1L34.6,286.4L33.9,286.8L33.2,287.2L32.7,287.8L32.7,288.6L32.6,289.3L32.2,290.0L32.0,290.8L31.8,291.6L31.7,292.5L31.9,293.3L32.7,293.9L33.5,294.4L34.2,294.8L35.0,295.1L36.0,295.1L36.8,295.1L37.6,295.0L38.4,294.6L39.0,294.5L39.4,294.9L40.0,295.3L40.6,295.6L41.3,295.8L42.1,295.9L42.7,295.5L43.3,295.2L44.1,295.1L44.8,294.9L45.3,294.4L45.8,293.9L46.3,293.3L46.6,292.7L47.0,292.1L47.7,291.5L48.1,290.8Z"], "h": 800};
 for (const g of Object.values(LIB)) for (const [k, s] of Object.entries(g.subs))
-  s.list = s.songs.trim().split('\n').map(l => { const [a, t, y] = l.split('|'); return { a: a.trim(), t: t.trim(), y: +y, key: k + ':' + a.trim() + '|' + t.trim() }; });
+  s.list = s.songs.trim().split('\n').map(l => { const [a, t, y, al, ay] = l.split('|'); const o = { a: a.trim(), t: t.trim(), y: +y, key: k + ':' + a.trim() + '|' + t.trim() }; if (al) { o.alb = al; o.ay = +ay; } return o; });
 // האלבום המקורי של כל שיר (רק אלבומי אולפן, בלי אוספים): זמר|שיר|אלבום|שנה
 const ALB = new Map(`כוורת|יו יה|סיפורי פוגי|1973
 כוורת|ילד מזדקן|סיפורי פוגי|1973
@@ -1019,12 +1483,14 @@ const PCOL = ['#ff6b57', '#7cc6ff', '#c39bff', '#3ddc97', '#ffc94a', '#ff8fd1', 
 
 /* ============ שפות ============ */
 const NAMES = {
-  he: { he: 'עברית', rock: 'רוק', rap: 'ראפ', pls: 'האי שלי',
+  he: { he: 'עברית', rock: 'רוק', metal: 'מטאל', rap: 'ראפ', pop: 'פופ', pls: 'האי שלי',
+    r_alt: 'אלטרנטיב', r_brit: 'רוק בריטי', r_punk: 'פאנק', r_nu: 'ניו מטאל', r_heavy: 'מטאל כבד', p_legends: 'אגדות פופ', p_now: 'פופ עכשווי', p_dance: 'אלקטרוני',
     he_6070: 'עד 1979', he_80s: 'שנות ה־80', he_90s: 'שנות ה־90', he_00s: 'שנות האלפיים', he_10s: '2010 והלאה', he_rock: 'רוק ישראלי', he_med: 'מזרחית',
-    r_classic: 'רוק קלאסי', r_80s: 'שנות ה־80', r_metal: 'מטאל', r_90s: 'גראנג׳ 90', r_00s: '2000 והלאה', rap_old: 'ראפ קלאסי', rap_new: '2000 והלאה' },
-  en: { he: 'Hebrew', rock: 'Rock', rap: 'Rap', pls: 'My Island',
+    r_classic: 'רוק קלאסי', r_80s: 'שנות ה־80', r_metal: 'הארד רוק', r_90s: 'גראנג׳ 90', r_00s: '2000 והלאה', rap_old: 'ראפ קלאסי', rap_new: '2000 והלאה' },
+  en: { he: 'Hebrew', rock: 'Rock', metal: 'Metal', rap: 'Rap', pop: 'Pop', pls: 'My Island',
+    r_alt: 'Alternative', r_brit: 'UK rock', r_punk: 'Punk', r_nu: 'Nu metal', r_heavy: 'Heavy metal', p_legends: 'Pop legends', p_now: 'Pop today', p_dance: 'Electronic',
     he_6070: 'Up to 1979', he_80s: '80s', he_90s: '90s', he_00s: '2000s', he_10s: '2010 on', he_rock: 'Israeli rock', he_med: 'Mizrahi',
-    r_classic: 'Classic rock', r_80s: '80s', r_metal: 'Metal', r_90s: '90s grunge', r_00s: '2000 on', rap_old: 'Classic rap', rap_new: '2000 on' }
+    r_classic: 'Classic', r_80s: '80s', r_metal: 'Hard rock', r_90s: 'Grunge', r_00s: '2000 on', rap_old: 'Classic rap', rap_new: '2000 on' }
 };
 const TX = {
 he: {
@@ -1368,13 +1834,14 @@ $('addP').onclick = () => { ST.players.push(TX[LANG].playerN.replace('{n}', ST.p
 /* ============ המפה ============ */
 // אותה מפה משמשת גם לבחירת שטחים וגם למסך המערכה
 function drawMap(svg, camp) {
-  const conts = [['he', nm('he')], ['rock', nm('rock')], ['rap', nm('rap')], ['pls', nm('pls')]];
+  const conts = [...CONTS, 'pls'].map(c => [c, nm(c)]), H = MAP.h;
+  svg.setAttribute('viewBox', `0 0 400 ${H}`);
   let h = `<defs>
     <pattern id="waves" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M2 14q5-6 10 0t10 0" fill="none" stroke="#164756" stroke-width="1.4" stroke-linecap="round"/><path d="M22 4q4-4 8 0" fill="none" stroke="#123d4a" stroke-width="1.2" stroke-linecap="round"/></pattern>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#04141a" flood-opacity=".7"/></filter>
   </defs>
-  <rect width="400" height="600" rx="18" fill="#0d3341"/><rect width="400" height="600" rx="18" fill="url(#waves)"/>
-  <g stroke="#1a4b5b" stroke-width=".8" stroke-dasharray="2 5">${[100, 200, 300].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="600"/>`).join('')}${[150, 300, 450].map(y => `<line x1="0" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g>
+  <rect width="400" height="${H}" rx="18" fill="#0d3341"/><rect width="400" height="${H}" rx="18" fill="url(#waves)"/>
+  <g stroke="#1a4b5b" stroke-width=".8" stroke-dasharray="2 5">${[100, 200, 300].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`).join('')}${[160, 320, 480, 640].map(y => `<line x1="0" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g>
   <g transform="translate(52 56)" opacity=".85"><circle r="22" fill="none" stroke="#3f7a8b" stroke-width="1.2"/><path d="M0-30L5 0 0 30-5 0z" fill="#3f7a8b"/><path d="M0-30L5 0H-5z" fill="#ffc94a"/><path d="M-30 0L0-4 30 0 0 4z" fill="#3f7a8b" opacity=".6"/><text y="-34" text-anchor="middle" font-size="11" fill="#9fc0c9" font-family="Rubik">N</text></g>
   ${MAP.islets.map(d => `<path d="${d}" fill="#2a5b52" stroke="#4d8b7d" stroke-width="1"/>`).join('')}`;
   for (const [ck, cname] of conts) {
